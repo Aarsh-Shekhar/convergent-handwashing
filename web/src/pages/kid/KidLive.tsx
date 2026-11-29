@@ -1,5 +1,7 @@
 // Live wash: what the station sees right now, from the wash software's live feed.
 // Built on Andrew's Live page. Stages: off -> ready (no hands) -> scrubbing -> result (a wash was just saved).
+import { ClipPlayer, Opened } from "../../wash";
+import type { WashDetail } from "../../api";
 import { useApi, ZONE_NAMES, type Child, type Zone } from "../../api";
 import { Creature, germFor } from "../../components/Creature";
 import { Icon } from "../../components/icons";
@@ -18,6 +20,7 @@ export default function KidLive() {
   const { data: kid } = useApi<Child | null>("/api/v1/app/child");
   const score = live?.score;
   const goal = score?.total_min_s ?? 20;
+  const { data: detail } = useApi<WashDetail>(stage === "result" && saved ? `/api/v1/app/washes/${encodeURIComponent(saved.wash_id)}` : null);
 
   return (
     <div className="page">
@@ -38,7 +41,8 @@ export default function KidLive() {
             {saved.capped && <span className="tag">Daily goal done. More points tomorrow</span>}
             <span className="tag">{Math.round(saved.seconds_total)} seconds</span>
           </div>
-          <Button onClick={() => go(`/kid/wash/${encodeURIComponent(saved.wash_id)}`)}>See my hands</Button>
+          {detail && <Opened wash={detail} kid />}
+          <Button tone={detail?.opened ? "quiet" : "primary"} onClick={() => go(`/kid/wash/${encodeURIComponent(saved.wash_id)}`)}>See my hands</Button>
         </section>
       ) : stage === "off" ? (
         <section className="card result">
@@ -55,6 +59,7 @@ export default function KidLive() {
         </section>
       ) : (
         <div className="stack">
+          {live?.clip && <ClipPlayer url={live.clip.url} rate={live.clip.rate} label="Camera at the sink" note={`Recorded clip${live.clip.rate !== 1 ? `, ${live.clip.rate}x speed` : ""}`} />}
           <section className="card live-now">
             <Ring value={(score?.total_s ?? 0) / goal} size={108} stroke={12} color="var(--blue)" label={`${Math.round(score?.total_s ?? 0)} of ${goal} seconds`}>
               <div><b className="num" style={{ font: "900 24px/1 var(--font)" }}>{Math.round(score?.total_s ?? 0)}s</b><div className="muted">of {goal}s</div></div>
@@ -84,7 +89,7 @@ export default function KidLive() {
           </section>
         </div>
       )}
-      <p className="muted center" style={{ marginTop: 14 }}>Shows scrubbing recognized by the station, about a second behind. No video is sent to this screen.</p>
+      <p className="muted center" style={{ marginTop: 14 }}>{live?.clip ? "This clip was recorded earlier and is played here for the demo. The station itself sends numbers, not video." : "Shows scrubbing recognized by the station, about a second behind. No video is sent to this screen."}</p>
     </div>
   );
 }

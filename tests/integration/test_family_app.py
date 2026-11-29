@@ -358,3 +358,11 @@ def test_a_wash_from_a_recorded_clip_is_tagged_and_only_lists_clips_placed_next_
     assert client.get("/api/v1/app/washes/sinkwash").json()["clips"] == []
     sync = client.get("/api/v1/app/sync").json()
     assert (sync["from_station"], sync["from_recording"], sync["from_demo"]) == (1, 1, 0)
+
+
+def test_a_wash_knows_its_map_level_and_the_place_it_opened(client):
+    for i in range(10):
+        assert post(client, f"m{i}", now() - timedelta(days=9 - i, minutes=1)).status_code == 201
+    first, tenth = (client.get(f"/api/v1/app/washes/m{i}").json() for i in (0, 9))
+    assert (first["level"], first["opened"]) == (1, None)
+    assert tenth["level"] == 10 and tenth["opened"] == {"id": "germ_jungle", "name": "Germ Jungle", "germs": ["sneezel", "prickle"]}

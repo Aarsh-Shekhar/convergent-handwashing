@@ -67,7 +67,7 @@ function WashToast() {
   return (
     <Link to={view === "kid" ? `/kid/wash/${encodeURIComponent(shown.wash_id)}` : `/washes/${encodeURIComponent(shown.wash_id)}`} className="toast" role="status">
       <Creature id={shown.missed.length && shown.stars ? germFor(shown.missed[0]) : "bubbles"} size={44} />
-      <span><b>New wash from the sink</b>Score {shown.points}, {missed}</span>
+      <span><b>New wash saved</b>Score {shown.points}, {missed}</span>
     </Link>
   );
 }

@@ -3,7 +3,7 @@ import { send, useApi, ZONE_MOVES, ZONE_NAMES, ZONES, type ApiError, type WashDe
 import { WashHands, zoneState } from "../../components/HandFigure";
 import { Button, EmptyState, InlineError, PageHead, Pending, Stars } from "../../components/ui";
 import { go } from "../../router";
-import { Clips, clock, SourceTag, when } from "../../wash";
+import { Clips, clock, Opened, SourceTag, when } from "../../wash";
 
 /** The zone to practise next: the least-washed one. None when everything reached its full time. */
 export function weakest(w: Pick<Detail, "coverage">): Zone | null {
@@ -53,6 +53,7 @@ export default function WashDetail({ id }: { id: string }) {
         <div className="kpi"><dt>Earned</dt><dd>{w.reward_points}<small>points</small></dd><p>{w.capped ? "Daily goal was already met" : `${w.zaps} zaps`}</p></div>
       </dl>
 
+      {w.opened && <div style={{ marginBottom: 16 }}><Opened wash={w} /></div>}
       {w.clips.length > 0 && <div style={{ marginBottom: 16 }}><Clips clips={w.clips} /></div>}
 
       <div className="grid2">

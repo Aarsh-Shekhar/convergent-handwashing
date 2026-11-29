@@ -1,13 +1,13 @@
 import { Creature, germFor } from "../../components/Creature";
 import { useState } from "react";
-import { useApi, type Home, type Insights, type RewardsPage, type Station, type WashView } from "../../api";
+import { useApi, type Home, type Insights, type RewardsPage, type Station, type WashDetail, type WashView } from "../../api";
 import { DayBars, ScoreLine } from "../../components/charts";
 import { HandFigure, heatFill } from "../../components/HandFigure";
 import { KidPicker } from "../../components/Nav";
-import { Button, EmptyState, PageHead, Pending, SegmentedTabs, StationStatus } from "../../components/ui";
+import { Button, EmptyState, PageHead, Pending, SegmentedTabs, Stars, StationStatus } from "../../components/ui";
 import { useWashStage } from "../../live";
 import { go, Link } from "../../router";
-import { isDemoId, MissedTags, SourceTag } from "../../wash";
+import { ClipPlayer, isDemoId, MissedTags, Opened, SourceTag, when } from "../../wash";
 
 export const RANGES = [["7", "7 days"], ["14", "14 days"], ["30", "30 days"]] as const;
 export type Range = (typeof RANGES)[number][0];
@@ -15,6 +15,25 @@ export const pct = (part: number, whole: number) => (whole ? `${Math.round((part
 
 function Kpi({ label, value, unit, children }: { label: string; value: string; unit?: string; children?: React.ReactNode }) {
   return <div className="kpi"><dt>{label}</dt><dd>{value}{unit && <small>{unit}</small>}</dd>{children && <p>{children}</p>}</div>;
+}
+
+/** The newest wash, up front: what happened, what it earned, and the recording when one sits next to it. */
+function LatestWash({ w }: { w: WashDetail }) {
+  const sink = w.clips.find((c) => c.kind === "side") ?? w.clips.find((c) => c.kind === "sink");  // the side view shows more of the sink
+  return (
+    <section className={sink ? "card latest has-clip" : "card latest"}>
+      {sink && <ClipPlayer url={sink.url} label="At the sink" note="Recorded clip, added for the demo" />}
+      <div className="latest-body">
+        <div className="sec" style={{ margin: 0 }}><h2 className="h2" style={{ margin: 0 }}>Latest wash</h2><SourceTag source={w.source} /></div>
+        <p className="muted">{w.label}, {when(w.ended)}</p>
+        <div className="latest-score"><b className="num">{w.points}</b><span>/ 100<Stars n={w.stars} size={18} /></span></div>
+        <p>{Math.round(w.seconds_total)} s of scrubbing recognized, {w.steps_done} of 7 steps done.</p>
+        <MissedTags w={w} max={3} />
+        <Opened wash={w} />
+        <Button onClick={() => go(`/washes/${encodeURIComponent(w.wash_id)}`)}>Open the analysis</Button>
+      </div>
+    </section>
+  );
 }
 
 export function HeatHands({ ins }: { ins: Insights }) {
@@ -37,6 +56,7 @@ export default function Overview() {
   const { data: rewards } = useApi<RewardsPage>("/api/v1/app/family-rewards");
   const { stage, live, now } = useWashStage();
   const kid = home?.child?.name;
+  const { data: latest } = useApi<WashDetail>(washes?.length ? `/api/v1/app/washes/${encodeURIComponent(washes[0].wash_id)}` : null);
   const waiting = rewards?.requests.filter((q) => q.status === "requested") ?? [];
   const weakest = ins ? [...ins.zones].filter((z) => z.coverage !== null).sort((a, b) => a.coverage! - b.coverage!).slice(0, 3) : [];
 
@@ -61,6 +81,7 @@ export default function Overview() {
         </EmptyState>
       ) : (
         <>
+          {latest && <LatestWash w={latest} />}
           <dl className="kpis">
             <Kpi label="Washes" value={String(ins.n)}>{(ins.n / ins.days).toFixed(1)} a day, goal {ins.goal}</Kpi>
             <Kpi label="Average score" value={ins.score.mean === null ? "–" : ins.score.mean.toFixed(0)} unit="/ 100">

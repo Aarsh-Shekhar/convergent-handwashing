@@ -10,6 +10,8 @@ import type { WashView } from "./api";
 
 export type LiveMsg = {
   ts: number; hands: number;
+  /** demo only: a recorded clip that is being replayed through the pipeline, so the screen can show it */
+  clip?: { url: string; rate: number } | null;
   fused?: { status: string; technique: string | null; confidence: number | null };
   active?: { technique: string; supported_s: number; validated: boolean } | null;
   score?: { steps: { technique: string; seconds: number; done: boolean }[]; steps_done: number; total_s: number; points: number; stars: number; finished: boolean; step_min_s: number; total_min_s?: number } | null;

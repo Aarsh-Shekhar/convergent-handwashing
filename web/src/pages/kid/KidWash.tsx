@@ -1,5 +1,5 @@
 // One wash, for the kid: stars, the hands, and the one thing to try next time.
-import { SourceTag } from "../../wash";
+import { ClipPlayer, Opened, SourceTag } from "../../wash";
 import { useApi, ZONE_MOVES, ZONE_NAMES, type WashDetail } from "../../api";
 import { Creature, germFor } from "../../components/Creature";
 import { WashHands } from "../../components/HandFigure";
@@ -15,10 +15,12 @@ export default function KidWash({ id }: { id: string }) {
       : <Pending error={error} retry={reload} blocks={2} />}</div>;
   }
   const recognized = w.stars > 0;
+  const sink = w.clips.find((c) => c.kind === "side") ?? w.clips.find((c) => c.kind === "sink");  // the side view shows more of the sink
   const weak = recognized ? weakest(w) : null;
   return (
     <div className="page">
       <button type="button" className="back" onClick={() => go("/kid")}>Back home</button>
+      {sink && <div style={{ marginBottom: 12 }}><ClipPlayer url={sink.url} label="Watch this wash" note="Recorded at the sink, added for the demo" /></div>}
       <div className="kid-grid" style={{ marginTop: 0 }}>
         <section className="card result">
           <Creature id={!recognized ? "smudge" : weak ? germFor(weak) : "bubbles"} size={104} />
@@ -31,6 +33,7 @@ export default function KidWash({ id }: { id: string }) {
             {w.capped && <span className="tag">Daily goal done. More tomorrow</span>}
             {w.source !== "station" && <SourceTag source={w.source} />}
           </div>
+          <Opened wash={w} kid />
           {w.high_fived && <p className="banner" style={{ marginTop: 6 }}>Your grown-up gave you a high-five!</p>}
         </section>
         <div className="stack">

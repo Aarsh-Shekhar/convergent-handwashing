@@ -1,5 +1,8 @@
 // Small pieces every wash list shares: how a wash's result and origin are worded.
-import type { Clip, WashSource } from "./api";
+import { useEffect, useRef } from "react";
+import type { Clip, WashDetail, WashSource } from "./api";
+import { Creature } from "./components/Creature";
+import { go } from "./router";
 import { ZONE_NAMES, type WashView } from "./api";
 
 /** What a wash missed, in words. "Nothing recognized" is never shown as six misses or as a perfect wash. */
@@ -30,7 +33,7 @@ export function Clips({ clips }: { clips: Clip[] }) {
       <h2 className="h2">Recording of this wash</h2>
       <div className="clips">
         {clips.map((c) => (
-          <figure className="clip" key={c.kind}><video src={`${c.url}#t=3`} controls muted loop playsInline preload="metadata" aria-label={c.label} /><figcaption>{c.label}</figcaption></figure>
+          <figure className="clip" key={c.kind}><video src={c.url} controls autoPlay muted loop playsInline preload="metadata" aria-label={c.label} /><figcaption>{c.label}</figcaption></figure>
         ))}
       </div>
       <p className="note">Added by hand for the demo. The station sends numbers only and never uploads video.</p>
@@ -41,3 +44,29 @@ export function Clips({ clips }: { clips: Clip[] }) {
 export const isDemoId = (washId: string) => washId.startsWith("demo-");
 export const when = (iso: string) => new Date(iso).toLocaleString(undefined, { weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
 export const clock = (iso: string) => new Date(iso).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit", second: "2-digit" });
+
+
+/** One clip playing by itself, muted, at a given speed. Used where the recording sits inside a screen. */
+export function ClipPlayer({ url, rate = 1, label, note }: { url: string; rate?: number; label: string; note: string }) {
+  const ref = useRef<HTMLVideoElement>(null);
+  useEffect(() => { if (ref.current) ref.current.playbackRate = rate; }, [rate, url]);
+  return (
+    <figure className="clip-player">
+      <video ref={ref} src={url} autoPlay muted playsInline loop aria-label={label} />
+      <figcaption><b>{label}</b><span>{note}</span></figcaption>
+    </figure>
+  );
+}
+
+/** What a wash opened on the map. Only shown for the wash that reached a place's wash count. */
+export function Opened({ wash, kid }: { wash: Pick<WashDetail, "opened" | "level">; kid?: boolean }) {
+  if (!wash.opened) return null;
+  const o = wash.opened;
+  return (
+    <section className={kid ? "opened kid" : "opened"} data-place={o.id}>
+      <span className="crew">{o.germs.map((g) => <Creature key={g} id={g} size={kid ? 54 : 40} />)}</span>
+      <span className="txt"><small>{kid ? "New place unlocked!" : `Level ${wash.level} on the map`}</small><b>{kid ? o.name : `This wash opened ${o.name}`}</b></span>
+      {kid && <button type="button" className="btn gold" onClick={() => go(`/kid/map/${o.id}`)}>Explore</button>}
+    </section>
+  );
+}

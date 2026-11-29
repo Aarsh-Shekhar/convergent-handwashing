@@ -187,3 +187,13 @@ body:has(.app[data-view="parent"]) { background: #f2f4fc; }
 [data-view="parent"] .tag.clip-tag, .tag.clip-tag { background: #ece6ff; color: #47309c; }
 .app[data-layout="phone"][data-view="parent"] .strip .brand { font-size: 18px; }
 @media (max-width: 359px) { .app[data-layout="phone"][data-view="parent"] .strip .brand { font-size: 0; gap: 0; } }
+
+.latest { display: grid; gap: 18px; margin-bottom: 16px; }
+.app[data-layout="desktop"] .latest.has-clip { grid-template-columns: minmax(0, 420px) minmax(0, 1fr); align-items: stretch; }
+.latest .clip-player { align-self: center; }
+.latest .clip-player video { height: 250px; aspect-ratio: auto; }
+.latest-body { display: grid; gap: 8px; align-content: center; justify-items: start; }
+.latest-body .sec { width: 100%; }
+.latest-score { display: flex; align-items: flex-end; gap: 8px; }
+.latest-score b { font: 900 46px/1 var(--display); color: var(--ink); }
+.latest-score > span { display: grid; gap: 4px; justify-items: start; color: var(--ink-3); font: 700 14px/1 var(--display); padding-bottom: 5px; }

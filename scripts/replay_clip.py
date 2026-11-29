@@ -40,6 +40,7 @@ def main() -> int:
     ap.add_argument("--side", help="optional third clip (another camera angle)")
     ap.add_argument("--url", default="http://127.0.0.1:8010")
     ap.add_argument("--fast", action="store_true", help="do not wait between frames")
+    ap.add_argument("--speed", type=float, default=1.0, help="play faster than the clip (2 = twice as fast). The app shows the clip at the same speed and says so")
     ap.add_argument("--save-feed", help="also write every live message and the wash record to this file")
     ap.add_argument("--feed", help="do not run the pipeline: send a file written by --save-feed, with its timing")
     args = ap.parse_args()
@@ -59,18 +60,25 @@ def main() -> int:
             if src:
                 shutil.copyfile(src, clips / f"{wash_id}.{kind}.mp4")
 
+    def show(session_id: str) -> dict:
+        """Copy the clip where the app can play it while it is analysed, and say so in every live message."""
+        clips.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(args.side or args.video, clips / f"{session_id}.live.mp4")  # the side view shows more of the sink
+        return {"url": f"/clips/{session_id}.live.mp4", "rate": args.speed}
+
     if args.feed:
-        return play_feed(client, json.loads(Path(args.feed).read_text(encoding="utf-8")), keep_clips)
+        return play_feed(client, json.loads(Path(args.feed).read_text(encoding="utf-8")), keep_clips, show, args.speed)
     pipe = Pipeline(cfg, backend_client=client, deterministic=True)
+    clip = show(pipe.session_id)
     feed: list[dict] = []
     send_live, send_wash = client.post_live, client.post_wash
 
     def live(session_id, update):  # type: ignore[no-untyped-def]
-        feed.append({"t": round(time.monotonic() - began[0], 3) if began else 0.0, "live": update})
-        return send_live(session_id, update)
+        feed.append({"t": round((time.monotonic() - began[0]) * args.speed, 3) if began else 0.0, "live": update})
+        return send_live(session_id, {**update, "clip": clip})
 
     def wash(record, retries=2):  # type: ignore[no-untyped-def]
-        feed.append({"t": round(time.monotonic() - began[0], 3) if began else 0.0, "wash": record})
+        feed.append({"t": round((time.monotonic() - began[0]) * args.speed, 3) if began else 0.0, "wash": record})
         return send_wash(record, retries)
 
     client.post_live, client.post_wash = live, wash  # type: ignore[method-assign]
@@ -82,7 +90,7 @@ def main() -> int:
             first.append(res.frame.capture_ts)
             began.append(time.monotonic())
             print("first frame", flush=True)  # a recording script can start the clip's video on this line
-        wait = (res.frame.capture_ts - first[0]) - (time.monotonic() - began[0])
+        wait = (res.frame.capture_ts - first[0]) / args.speed - (time.monotonic() - began[0])
         if wait > 0 and not args.fast:
             time.sleep(wait)
 
@@ -103,18 +111,19 @@ def main() -> int:
     return 0
 
 
-def play_feed(client: BackendClient, feed: dict, keep_clips) -> int:  # type: ignore[no-untyped-def]
+def play_feed(client: BackendClient, feed: dict, keep_clips, show, speed: float) -> int:  # type: ignore[no-untyped-def]
     """Send a saved feed again with its own timing, under a new session and wash ID."""
     session = f"ses_{uuid.uuid4().hex}"
     src = feed["config"]["source"]
     client.create_session(session, f"video:{feed['source']}", src["width"], src["height"], src["target_fps"], None, feed["config"], feed["models"],
                           "video_pts", None, False, None)
+    clip = show(session)
     print("first frame", flush=True)
     began = time.monotonic()
     for msg in feed["messages"]:
-        time.sleep(max(0.0, msg["t"] - (time.monotonic() - began)))
+        time.sleep(max(0.0, msg["t"] / speed - (time.monotonic() - began)))
         if "live" in msg:
-            client.post_live(session, msg["live"])
+            client.post_live(session, {**msg["live"], "clip": clip})
             continue
         end = time.time()
         rec = {**msg["wash"], "session_id": session, "wash_id": f"{session}-w001"}

@@ -159,7 +159,15 @@ def wash_detail(wash_id: str, db: DbSession = Depends(get_db)) -> dict[str, Any]
             "received": A._utc(row.created_utc).isoformat(), "model": (rec.get("models") or {}).get("temporal_v2"),
             "high_fived": None if fived is None else fived.isoformat(), "steps": steps,
             "time_points": round(w.points - sum(st["points"] for st in steps), 1), "started": rec["started_utc"],
-            "lag_s": round((A._utc(row.created_utc) - w.ended).total_seconds(), 1), "clips": _clips(wash_id)}
+            "lag_s": round((A._utc(row.created_utc) - w.ended).total_seconds(), 1), "clips": _clips(wash_id), **_on_the_map(db, wash_id)}
+
+
+def _on_the_map(db: DbSession, wash_id: str) -> dict[str, Any]:
+    """Which map level this wash is, and the place it opened if it was the one that reached a place's wash count."""
+    adv = P.adventure(A.washes(db))
+    level = next((lv["n"] for lv in adv["levels"] if lv["wash_id"] == wash_id), None)
+    opened = next(({"id": st["id"], "name": st["name"], "germs": st["germs"]} for st in adv["stages"] if level and st["unlock_at"] == level), None)
+    return {"level": level, "opened": opened}
 
 
 CLIP_LABELS = {"sink": "At the sink", "screen": "What the station saw", "side": "Second angle"}

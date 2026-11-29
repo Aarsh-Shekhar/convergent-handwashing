@@ -71,6 +71,11 @@ For the pitch video and for talking over a recording. Uses the 18 s clips record
 4. Switch to Grown-up, Desktop. The top wash is tagged "Recorded clip". Open it: the clips, the score arithmetic,
    the zones.
 
+The clip plays inside the Live screen while it is analysed. This wash is Mia's level 25, so it opens Soap Canyon:
+the result shows "New place unlocked", and the grown-up Overview opens with the same wash, its clip and
+"This wash opened Soap Canyon". For a 39 second video use `SCRUBBLE_SPEED=3 bash PLAY_DEMO_WASH.command`
+(the screen says "3x speed").
+
 What is true about this wash, say it this way:
 
 - The numbers are our pipeline's real output for the overhead clip: palm to palm 2.8 s, back of hand 5.8 s,

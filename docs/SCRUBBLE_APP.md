@@ -103,7 +103,7 @@ Run on 2026-11-24 in a Linux container. No camera, Pi, projector or sample video
 | Command | Result |
 | --- | --- |
 | `.venv/bin/ruff check src tests scripts` | All checks passed |
-| `.venv/bin/python -m pytest -q tests --deselect tests/unit/test_show_window.py` | 305 passed, 6 skipped, 4 deselected |
+| `.venv/bin/python -m pytest -q tests --deselect tests/unit/test_show_window.py` | 306 passed, 6 skipped, 4 deselected |
 | `cd web && npm run typecheck` | exit 0 |
 | `cd web && npm test` | 11 passed |
 | `cd web && npm run build` | exit 0 |

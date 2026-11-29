@@ -9,7 +9,7 @@ CLIPS="${SCRUBBLE_CLIPS:-demo_clips}"
 [ -f "$CLIPS/demo18_angle1.mp4" ] || { echo "Put demo18_angle1.mp4, demo18_angle2.mp4 and demo18_screen.mp4 in the folder $CLIPS first."; exit 1; }
 [ -f .scrubble_demo_token ] || { echo "Start the demo first: bash START_SCRUBBLE_DEMO.command"; exit 1; }
 export CONVERGENT_API_TOKEN="$(cat .scrubble_demo_token)"
-FEED="--feed docs/demo/feed_demo18.json"
+FEED="--feed docs/demo/feed_demo18.json --speed ${SCRUBBLE_SPEED:-1}"   # SCRUBBLE_SPEED=3 plays the 18 s clip in 6 s
 [ "$1" = "--analyse" ] && FEED=""
 .venv/bin/python scripts/replay_clip.py --url "http://127.0.0.1:${SCRUBBLE_PORT:-8010}" \
   --video "$CLIPS/demo18_angle1.mp4" --screen "$CLIPS/demo18_screen.mp4" --side "$CLIPS/demo18_angle2.mp4" $FEED

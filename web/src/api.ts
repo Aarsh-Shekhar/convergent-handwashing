@@ -32,6 +32,8 @@ export type WashView = {
 export type WashDetail = WashView & {
   seconds: Record<string, number>; duration_s: number; soap_seen: boolean | null; step_min_s: number; total_min_s: number;
   steps_required: number; session_id: string; source: WashSource; received: string; clips: Clip[];
+  /** the map level this wash is (rewarded washes only), and the place it opened if it was the one that reached that place */
+  level: number | null; opened: { id: Stage["id"]; name: string; germs: string[] } | null;
   model: { version?: string } | null; high_fived: string | null;
   steps: { technique: string; name: string; seconds: number; done: boolean; points: number }[]; time_points: number; started: string; lag_s: number;
 };
@@ -129,13 +131,15 @@ export const send = <T,>(method: "POST" | "PUT" | "DELETE", path: string, body?:
  * Load a page's data. It loads again when the station saves a wash, when the active child changes,
  * and when the live connection comes back. A slower answer to an older request never replaces a newer one.
  */
-export function useApi<T>(path: string) {
+/** `path` null = nothing to load yet. */
+export function useApi<T>(path: string | null) {
   const { epoch } = useLive();
   const [data, setData] = useState<T | null>(null);
   const [error, setError] = useState<ApiError | null>(null);
   const seq = useRef(0);
   const load = useCallback(() => {
     const mine = ++seq.current;
+    if (path === null) { setData(null); return; }
     api<T>(path).then(
       (d) => { if (mine === seq.current) { setData(d); setError(null); } },
       (e: ApiError) => { if (mine === seq.current) setError(e); },

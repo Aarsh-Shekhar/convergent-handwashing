@@ -102,7 +102,7 @@ test("a wash is followed live, lands in both views without a reload, and its num
   expect(ack.status()).toBe(201);
   const saved = await ack.json();
   expect(saved).toMatchObject({ wash_id: record.wash_id, duplicate: false, missed: ["thumbs"], capped: false });
-  await expect(page.getByRole("status").filter({ hasText: "New wash from the sink" })).toBeVisible();
+  await expect(page.getByRole("status").filter({ hasText: "New wash saved" })).toBeVisible();
   await expect.poll(() => kidHomeCount(page)).toBe(before.today + 1);
   expect(await tile(page, "points")).toBe(before.points + saved.reward_points);
   expect(await tile(page, "zaps")).toBe(before.zaps + saved.zaps);
