@@ -34,7 +34,7 @@ read as plain. This one sits between them.
 | `/kid/live` | Kid | Waiting, scrubbing (step tiles fill from the live feed), result |
 | `/kid/wash/:id` | Kid | Stars, hands with washed and missed zones, what it earned |
 | `/kid` (also) | Kid | "Your next wash is Level N in Place", three daily quests |
-| `/kid/buddy` | Kid | Dress up: the buddy in a scene, seven things to wear (locked ones show what opens them), pick a buddy, save |
+| `/kid/buddy` | Kid | Locker: the buddy in a scene, seven things to wear in four tiers (locked ones show the stars, germs or streak that opens them, with progress), pick a buddy, save |
 | `/kid/learn` | Kid | Learn to scrub: the six moves on the hand, each Mastered, Practicing or Needs practice, how to do it |
 | `/kid/map` | Kid | Adventure map. Tap a place on the drawing or in the list to go in. Places open at 0, 10, 25, 50 rewarded washes |
 | `/kid/map/:place` | Kid | The place's path: one level per rewarded wash, with its stars. Tap a finished level to see that wash. A chest marks every fifth level. Who lives there, moves to practise. Locked places can be looked at |

@@ -447,8 +447,8 @@ test("design team's pages: dress up the buddy, learn the moves, and the parent's
   await page.goto("/kid");
   await page.getByRole("link", { name: /Dress up/ }).click();
   await expect(page.getByText("5 of 7 unlocked")).toBeVisible();
-  await expect(page.getByRole("button", { name: /^Crown, opens at 50 washes/ })).toBeDisabled();
-  await page.getByRole("button", { name: "Bow tie", exact: true }).click();
+  await expect(page.getByRole("button", { name: /^Crown, Legendary, locked. Earn 150 stars/ })).toBeDisabled();
+  await page.getByRole("button", { name: /^Bow tie, Common/ }).click();
   await page.getByRole("radio", { name: "Prickle" }).click();
   await page.getByRole("button", { name: "Save my look" }).click();
   await expect(page.getByRole("button", { name: "Look saved" })).toBeVisible();

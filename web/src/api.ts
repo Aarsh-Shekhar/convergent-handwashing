@@ -23,8 +23,8 @@ export const ZONE_MOVES: Record<Zone, string> = {
 
 export type AgeBand = "3-4" | "5-6" | "7-8" | "9+";
 export type Child = { id: number; name: string; buddy: string; age_band: AgeBand; active?: boolean; look?: string[] };
-/** Dress-up: what the buddy can wear. Items open from rewarded washes or days in a row, never from payment. */
-export type WearItem = { id: string; name: string; slot: "head" | "eyes" | "neck"; goal: "start" | "washes" | "streak"; target: number; have: number; unlocked: boolean };
+/** Dress-up locker: what the buddy can wear. Items open from stars earned, germs caught or days in a row, never from payment. */
+export type WearItem = { id: string; name: string; slot: "head" | "eyes" | "neck"; rarity: "common" | "rare" | "epic" | "legendary"; goal: "start" | "stars" | "germs" | "streak"; target: number; have: number; unlocked: boolean };
 export type Wardrobe = { items: WearItem[]; wearing: string[]; buddy: string };
 export type Boss = { germ: string; zone: Zone; done: number; target: number; won: boolean };
 export type WashView = {

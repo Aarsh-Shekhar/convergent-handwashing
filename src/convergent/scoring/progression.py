@@ -164,18 +164,21 @@ def adventure(washes: list[Wash]) -> dict[str, Any]:
             "next": None if upcoming is None else {"id": upcoming["id"], "name": upcoming["name"], "washes_left": upcoming["unlock_at"] - done}}
 
 
-# Dress-up: things the buddy can wear. Each opens from real washing, costs nothing and earns nothing.
-# (id, name, slot, kind of goal, target). One item per slot can be worn.
-WARDROBE = [("cap", "Cap", "head", "start", 0), ("shades", "Shades", "eyes", "washes", 5), ("bow", "Bow tie", "neck", "streak", 3),
-            ("party", "Party hat", "head", "washes", 10), ("star", "Star glasses", "eyes", "washes", 25),
-            ("scarf", "Scarf", "neck", "streak", 7), ("crown", "Crown", "head", "washes", 50)]
+# Dress-up, a locker: things the buddy can wear. Each opens from real washing, costs nothing and earns nothing.
+# (id, name, slot, rarity, what opens it, how many). One item per slot can be worn.
+#   stars  = stars earned across all washes       germs = germs caught for the collection
+#   streak = best run of days in a row
+WARDROBE = [("cap", "Cap", "head", "common", "start", 0), ("bow", "Bow tie", "neck", "common", "stars", 15),
+            ("shades", "Shades", "eyes", "rare", "germs", 2), ("party", "Party hat", "head", "rare", "stars", 40),
+            ("scarf", "Scarf", "neck", "epic", "streak", 7), ("star", "Star glasses", "eyes", "epic", "germs", 5),
+            ("crown", "Crown", "head", "legendary", "stars", 150)]
 
 
-def wardrobe(washes: list[Wash], tz: str) -> list[dict[str, Any]]:
-    """What the buddy can wear and how each item opens: rewarded washes so far, or the best run of days in a row."""
-    have = {"start": 0, "washes": sum(w.zaps > 0 or w.reward_points > 0 for w in washes), "streak": _runs(wash_days(washes, tz))[0]}
-    return [{"id": i, "name": name, "slot": slot, "goal": goal, "target": target, "have": min(have[goal], target), "unlocked": have[goal] >= target}
-            for i, name, slot, goal, target in WARDROBE]
+def wardrobe(washes: list[Wash], tz: str, germs_caught: int = 0) -> list[dict[str, Any]]:
+    """What the buddy can wear and what opens each item, with how far along the child is."""
+    have = {"start": 0, "stars": sum(w.stars for w in washes if counts(w)), "germs": germs_caught, "streak": _runs(wash_days(washes, tz))[0]}
+    return [{"id": i, "name": name, "slot": slot, "rarity": rarity, "goal": goal, "target": target, "have": min(have[goal], target), "unlocked": have[goal] >= target}
+            for i, name, slot, rarity, goal, target in WARDROBE]
 
 
 def wearable(wearing: list[str], items: list[dict[str, Any]]) -> list[str]:

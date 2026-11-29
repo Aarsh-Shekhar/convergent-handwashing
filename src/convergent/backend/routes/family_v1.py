@@ -209,7 +209,7 @@ class LookIn(BaseModel):
 
 def _wardrobe(db: DbSession) -> dict[str, Any]:
     kid = A.child(db)
-    items = P.wardrobe(A.washes(db), A.settings(db).timezone)
+    items = P.wardrobe(A.washes(db), A.settings(db).timezone, len(P._owned(A.unlocks(db))))
     return {"items": items, "wearing": P.wearable((kid.look or []) if kid else [], items), "buddy": kid.buddy if kid else "scrubby"}
 
 
@@ -224,7 +224,7 @@ def save_look(body: LookIn, db: DbSession = Depends(get_db)) -> dict[str, Any]:
     kid = A.child(db)
     if kid is None:
         raise HTTPException(status.HTTP_409_CONFLICT, detail="Add a child first")
-    kid.look = P.wearable(body.wearing, P.wardrobe(A.washes(db), A.settings(db).timezone))
+    kid.look = P.wearable(body.wearing, P.wardrobe(A.washes(db), A.settings(db).timezone, len(P._owned(A.unlocks(db)))))
     if body.buddy:
         kid.buddy = body.buddy
     db.commit()

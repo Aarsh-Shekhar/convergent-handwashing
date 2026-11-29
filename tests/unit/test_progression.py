@@ -285,3 +285,13 @@ def test_daily_quests_come_from_todays_washes_and_earn_nothing():
     assert good["all_done"] and good["done_today"] == 3 and good["full_days_this_week"] == 2 and good["today"][2]["zone"] == zone
     # a wash with nothing recognized finishes no quest
     assert P.quests([wash(at(4), stars=0, points=0)], at(4, 19), TZ)["done_today"] == 0
+
+
+def test_the_locker_opens_from_stars_germs_caught_and_days_in_a_row():
+    ws = [wash(at(1 + i), stars=4) for i in range(8)]                     # 32 stars, 8 days in a row
+    items = {i["id"]: i for i in P.wardrobe(ws, TZ, germs_caught=3)}
+    assert [k for k, v in items.items() if v["unlocked"]] == ["cap", "bow", "shades", "scarf"]
+    assert (items["party"]["have"], items["party"]["target"]) == (32, 40) and (items["star"]["have"], items["star"]["target"]) == (3, 5)
+    assert P.wearable(["cap", "party", "crown", "scarf", "bow"], list(items.values())) == ["cap", "bow"]   # locked dropped, last neck item wins
+    assert all(not v["unlocked"] for k, v in {i["id"]: i for i in P.wardrobe([], TZ)}.items() if k != "cap")
+    assert P.wardrobe([wash(at(1), stars=0, points=0)], TZ)[1]["have"] == 0   # a wash with nothing recognized earns no stars

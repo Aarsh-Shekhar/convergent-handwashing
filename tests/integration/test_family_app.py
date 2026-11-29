@@ -372,16 +372,19 @@ def test_dress_up_only_keeps_what_washing_has_opened_and_one_item_per_slot(clien
     client.post("/api/v1/app/children", json={"name": "Mia", "buddy": "scrubby", "age_band": "5-6"})
     w = client.get("/api/v1/app/wardrobe").json()
     assert [i["id"] for i in w["items"] if i["unlocked"]] == ["cap"] and w["wearing"] == []
+    assert {i["id"]: (i["rarity"], i["goal"], i["target"]) for i in w["items"]}["crown"] == ("legendary", "stars", 150)
     saved = client.put("/api/v1/app/wardrobe", json={"wearing": ["cap", "crown", "shades"], "buddy": "prickle"}).json()
     assert saved["wearing"] == ["cap"] and saved["buddy"] == "prickle"      # crown and shades are still locked
     for i in range(5):
         assert post(client, f"d{i}", now() - timedelta(days=4 - i, minutes=1)).status_code == 201
     w = client.get("/api/v1/app/wardrobe").json()
-    assert {i["id"] for i in w["items"] if i["unlocked"]} == {"cap", "shades", "bow"}   # 5 washes, 5 days in a row
-    assert client.put("/api/v1/app/wardrobe", json={"wearing": ["cap", "shades", "bow", "nope"]}).json()["wearing"] == ["cap", "shades", "bow"]
+    stars = sum(x["stars"] for x in client.get("/api/v1/app/washes").json())
+    bow = next(i for i in w["items"] if i["id"] == "bow")
+    assert stars >= 15 and bow["unlocked"] and bow["have"] == 15                 # the bow tie opens at 15 stars
+    assert not next(i for i in w["items"] if i["id"] == "shades")["unlocked"]    # shades need 2 germs caught
+    assert client.put("/api/v1/app/wardrobe", json={"wearing": ["cap", "shades", "bow", "nope"]}).json()["wearing"] == ["cap", "bow"]
     kids = client.get("/api/v1/app/children").json()
-    assert kids[0]["look"] == ["cap", "shades", "bow"] and kids[0]["buddy"] == "prickle"
-    assert client.put("/api/v1/app/wardrobe", json={"wearing": ["party", "cap"]}).json()["wearing"] == ["cap"]   # party hat needs 10 washes
+    assert kids[0]["look"] == ["cap", "bow"] and kids[0]["buddy"] == "prickle"
 
 
 def test_sick_days_are_marked_by_the_parent_kept_per_child_and_never_in_the_future(client):
