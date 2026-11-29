@@ -12,6 +12,8 @@ import KidGerms from "./pages/kid/KidGerms";
 import KidHome from "./pages/kid/KidHome";
 import KidLive from "./pages/kid/KidLive";
 import KidMap from "./pages/kid/KidMap";
+import KidBuddy from "./pages/kid/KidBuddy";
+import KidLearn from "./pages/kid/KidLearn";
 import KidPlace from "./pages/kid/KidPlace";
 import KidRewards from "./pages/kid/KidRewards";
 import KidWash from "./pages/kid/KidWash";
@@ -33,6 +35,8 @@ function Screen({ path }: { path: string }): ReactNode {
   const place = path.match(/^\/kid\/map\/([a-z_]+)$/);
   if (place) return <KidPlace id={place[1]} />;
   switch (path) {
+    case "/kid/buddy": return <KidBuddy />;
+    case "/kid/learn": return <KidLearn />;
     case "/": return <Overview />;
     case "/washes": return <Washes />;
     case "/insights": return <Insights />;

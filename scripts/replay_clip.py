@@ -29,8 +29,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from convergent.backend.client import BackendClient  # noqa: E402
-from convergent.common.config import PipelineConfig, load_settings, resolve_path  # noqa: E402
-from convergent.pipeline import Pipeline  # noqa: E402
+from convergent.common.config import load_settings, resolve_path  # noqa: E402
 
 
 def main() -> int:
@@ -47,10 +46,7 @@ def main() -> int:
     settings = load_settings()
     if not settings.api_token:
         raise SystemExit("CONVERGENT_API_TOKEN must be set")
-    cfg = PipelineConfig.load(resolve_path("configs/development.yaml"), {
-        "source": {"kind": "video", "path": args.video}, "wash_sessions": {"enabled": True},
-        "backend": {"enabled": True, "base_url": args.url, "wash_queue": False}})
-    client = BackendClient(args.url, settings.api_token, cfg.backend.timeout_s)
+    client = BackendClient(args.url, settings.api_token, 5.0)
     client.health()
     clips = resolve_path(settings.clips_dir)
 
@@ -63,11 +59,18 @@ def main() -> int:
     def show(session_id: str) -> dict:
         """Copy the clip where the app can play it while it is analysed, and say so in every live message."""
         clips.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(args.side or args.video, clips / f"{session_id}.live.mp4")  # the side view shows more of the sink
+        shutil.copyfile(args.video, clips / f"{session_id}.live.mp4")  # the clip being analysed (the view from above)
         return {"url": f"/clips/{session_id}.live.mp4", "rate": args.speed}
 
     if args.feed:
         return play_feed(client, json.loads(Path(args.feed).read_text(encoding="utf-8")), keep_clips, show, args.speed)
+    # the recognition models are only loaded when the clip is really analysed (playing a saved feed starts at once)
+    from convergent.common.config import PipelineConfig
+    from convergent.pipeline import Pipeline
+
+    cfg = PipelineConfig.load(resolve_path("configs/development.yaml"), {
+        "source": {"kind": "video", "path": args.video}, "wash_sessions": {"enabled": True},
+        "backend": {"enabled": True, "base_url": args.url, "wash_queue": False}})
     pipe = Pipeline(cfg, backend_client=client, deterministic=True)
     clip = show(pipe.session_id)
     feed: list[dict] = []

@@ -9,7 +9,7 @@ export const ABOUT = "About these numbers: Scrubble is a handwashing trainer at 
 const day = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
 
 /** The summary a parent can email, copy or print. `note` is the parent's own words and is never saved. */
-export function summaryText(ins: Insights, kid: string, to: "doctor" | "caregiver", note = ""): string {
+export function summaryText(ins: Insights, kid: string, to: "doctor" | "caregiver", note = "", sickDays: string[] = []): string {
   const lines = [`Handwashing summary for ${kid}`, `Period: ${day(ins.from)} to ${day(ins.to)} (${ins.days} days)`, ""];
   if (ins.n === 0) lines.push("No washes with recognized scrubbing were recorded in this period.");
   else {
@@ -23,6 +23,8 @@ export function summaryText(ins: Insights, kid: string, to: "doctor" | "caregive
       ...[...ins.zones].sort((a, b) => a.full - b.full).slice(0, 3).map((z) => `- ${z.name}: fully scrubbed in ${z.full} of ${z.n} washes`),
     );
   }
+  const sick = sickDays.filter((d) => d >= ins.from.slice(0, 10) && d <= ins.to.slice(0, 10));
+  if (to === "doctor" && sick.length) lines.push("", `Sick days marked by the family in this period (${sick.length}): ${sick.map((d) => day(d).replace(/, \d{4}$/, "")).join(", ")}`);
   if (note.trim()) lines.push("", `${to === "doctor" ? "What we have noticed at home" : "Note from the family"}: ${note.trim()}`);
   lines.push("", ABOUT);
   return lines.join("\n");

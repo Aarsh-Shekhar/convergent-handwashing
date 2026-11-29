@@ -64,7 +64,7 @@ export default function KidGerms() {
           </section>
 
           <div className="sec"><h2 className="h2">Germ playground</h2></div>
-          <Playground germs={dex.germs} buddy={kids?.find((k) => k.active)?.buddy ?? "bubbles"} />
+          <Playground germs={dex.germs} buddy={kids?.find((k) => k.active)?.buddy ?? "bubbles"} look={kids?.find((k) => k.active)?.look} />
 
           <div className="sec"><h2 className="h2">Your germs</h2>{shop && <span className="tag gold"><Icon name="bolt" size={14} />{shop.zaps} zaps to spend</span>}</div>
           <ul className="germ-grid">

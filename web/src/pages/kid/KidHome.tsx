@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { send, useApi, ZONE_MOVES, ZONE_NAMES, type Adventure, type Child, type Home, type Quest, type WeekProgress } from "../../api";
 import { BayScene } from "../../art/scenes";
-import { Creature, germFor } from "../../components/Creature";
+import { Buddy, Creature, germFor } from "../../components/Creature";
 import { Icon } from "../../components/icons";
 import { Bar, Button, EmptyState, Pending, Stars } from "../../components/ui";
 import { GERM_NAMES } from "../../germs";
@@ -36,7 +36,7 @@ export default function KidHome() {
         <h1>Hi {kid?.name ?? "there"}!</h1>
         <p role="status">{poked > 0 ? TIPS[(poked + new Date().getDate()) % TIPS.length] : h && h.today >= h.goal ? "You hit today's goal. Nice work!" : "Ready to zap some germs?"}</p>
         <button type="button" className={`buddy-btn ${poked ? "hop" : ""}`} aria-label="Your buddy. Tap for a scrub tip" onClick={() => { setPoked((n) => n + 1); window.setTimeout(() => setPoked(0), 2600); }}>
-          <Creature id={kid?.buddy ?? "bubbles"} size={132} className="buddy" bob />
+          <Buddy id={kid?.buddy ?? "bubbles"} look={kid?.look} size={132} className="buddy" bob />
         </button>
       </section>
 
@@ -60,6 +60,10 @@ export default function KidHome() {
       {!h ? <div style={{ marginTop: 12 }}><Pending error={error} retry={reload} blocks={2} /></div> : (
         <div className="kid-grid">
           <div className="stack">
+            <div className="home-tiles">
+              <Link to="/kid/buddy" className="home-tile dress"><Buddy id={kid?.buddy ?? "bubbles"} look={kid?.look?.length ? kid.look : ["party"]} size={50} /><span><b>Dress up</b><small>Hats, shades and more</small></span></Link>
+              <Link to="/kid/learn" className="home-tile learn"><Creature id="prickle" size={46} /><span><b>Learn the moves</b><small>Six ways to scrub</small></span></Link>
+            </div>
             {adv && place && (
               <Link to={placePath(place.id)} className="next-up" data-place={place.id}>
                 <Creature id={kid?.buddy ?? "bubbles"} size={46} />

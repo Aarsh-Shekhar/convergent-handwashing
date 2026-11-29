@@ -106,7 +106,10 @@ function Medal({ at, n, stage, current, onOpen }: { at: P3; n: number; stage: St
   );
 }
 
-export function WorldMap({ data, onOpen }: { data: Adventure; onOpen: (id: Stage["id"]) => void }) {
+/** Where a place sits in the picture, as percentages, so the page can zoom the camera into it. */
+export const placeOrigin = (id: Stage["id"]): string => { const [x, y] = pt(SPOTS[id]); return `${(((x - 12) / 366) * 100).toFixed(1)}% ${((y / 398) * 100).toFixed(1)}%`; };
+
+export function WorldMap({ data, onOpen, zoom = null }: { data: Adventure; onOpen: (id: Stage["id"]) => void; zoom?: Stage["id"] | null }) {
   const id = useId();
   const stage = (k: Stage["id"]) => data.stages.find((s) => s.id === k)!;
   const here = [...data.stages].reverse().find((s) => s.unlocked)?.id ?? "bubble_bay";
@@ -114,7 +117,7 @@ export function WorldMap({ data, onOpen }: { data: Adventure; onOpen: (id: Stage
   const summary = `Adventure map. Open: ${data.stages.filter((s) => s.unlocked).map((s) => s.name).join(", ")}. `
     + (data.next ? `${data.next.name} opens in ${data.next.washes_left} more rewarded ${data.next.washes_left === 1 ? "wash" : "washes"}.` : "Every place is open.");
   return (
-    <svg className="worldmap" viewBox="12 0 366 398" role="group" aria-label={summary}>
+    <svg className={zoom ? "worldmap zooming" : "worldmap"} style={zoom ? { transformOrigin: placeOrigin(zoom) } : undefined} viewBox="12 0 366 398" role="group" aria-label={summary}>
       <defs>
         <linearGradient id={`${id}w`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#58dcd8" /><stop offset="1" stopColor="#2a9fc4" /></linearGradient>
         <linearGradient id={`${id}g`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#8fe08a" /><stop offset="1" stopColor="#3fae78" /></linearGradient>

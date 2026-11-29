@@ -1,8 +1,9 @@
+import { useEffect, useRef, useState } from "react";
 import { useApi, type Adventure, type Stage } from "../../api";
 import { WorldMap } from "../../art/WorldMap";
 import { Bar, Pending } from "../../components/ui";
 import { Icon } from "../../components/icons";
-import { go, Link } from "../../router";
+import { go, Link, useQuery } from "../../router";
 
 export const placePath = (id: Stage["id"]) => `/kid/map/${id}`;
 /** The place the next wash lands in. */
@@ -10,6 +11,24 @@ export const currentPlace = (a: Adventure): Stage => [...a.stages].reverse().fin
 
 export default function KidMap() {
   const { data: a, error, reload } = useApi<Adventure>("/api/v1/app/adventure");
+  // Tapping a place flies the camera into it, then opens it (straight away when motion is turned down).
+  const [zoom, setZoom] = useState<Stage["id"] | null>(null);
+  const timer = useRef(0);
+  const fly = (id: Stage["id"]) => {
+    if (zoom) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return go(placePath(id));
+    setZoom(id);
+    timer.current = window.setTimeout(() => go(placePath(id)), 760);
+  };
+  // /kid/map?zoom=soap_canyon: arrive on the whole map, then fly into the place (used after a wash opens one)
+  const auto = useQuery("zoom") as Stage["id"] | null;
+  const ready = !!a;
+  useEffect(() => {
+    if (!ready || !auto || !a?.stages.some((st) => st.id === auto)) return;
+    const t = window.setTimeout(() => fly(auto), 900);
+    return () => clearTimeout(t);
+  }, [ready, auto]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => () => clearTimeout(timer.current), []);
   return (
     <div className="page">
       <h1 className="h1" style={{ marginBottom: 4 }}>Adventure map</h1>
@@ -17,12 +36,12 @@ export default function KidMap() {
       {!a ? <Pending error={error} retry={reload} /> : (
         <div className="stack">
           <section className="card map-card">
-            <WorldMap data={a} onOpen={(id) => go(placePath(id))} />
+            <WorldMap data={a} onOpen={fly} zoom={zoom} />
             <div className="place-list">
               {a.stages.map((s) => {
                 const total = s.last_level - s.unlock_at;
                 return (
-                  <Link key={s.id} to={placePath(s.id)} className={`place-chip ${s.unlocked ? "" : "shut"}`} data-place={s.id}>
+                  <Link key={s.id} to={placePath(s.id)} className={`place-chip ${s.unlocked ? "" : "shut"}`} data-place={s.id} onClick={(e) => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); fly(s.id); }}>
                     <b>{s.name}{!s.unlocked && <Icon name="lock" size={16} />}</b>
                     {s.unlocked ? <Bar value={s.levels_done / total} label={`${s.name} levels`} /> : null}
                     <span>{s.unlocked ? `${s.levels_done} of ${total} levels` : `Opens at ${s.unlock_at} washes`}</span>

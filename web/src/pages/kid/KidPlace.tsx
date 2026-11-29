@@ -79,7 +79,7 @@ export default function KidPlace({ id }: { id: string }) {
   const left = stage.unlock_at - a.rewarded_washes;
   const zones = [...new Set(stage.germs.map((g) => dex?.germs.find((d) => d.id === g)?.zone).filter((z) => !!z))] as (keyof typeof ZONE_NAMES)[];
   return (
-    <div className="page" data-place={stage.id}>
+    <div className="page place-in" data-place={stage.id}>
       <div className="place-nav">
         <Link to="/kid/map" className="back"><Icon name="back" size={20} />Map</Link>
         <span style={{ display: "inline-flex", gap: 6 }}>

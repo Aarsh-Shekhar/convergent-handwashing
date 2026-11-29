@@ -50,6 +50,9 @@ which the two views replace. The name on screen is Scrubble. His build said Scru
 | Doctor contact (Extensions) | `GET` and `PUT /api/v1/app/care`, migration `0004_care.py` |
 | A recorded clip through the real pipeline, at the clip's speed | `scripts/replay_clip.py`, `PLAY_DEMO_WASH.command`, saved output `docs/demo/feed_demo18.json` |
 | Clips next to a wash (demo only, copied by hand) | `settings.clips_dir` (`runs/clips`), `GET /clips/<wash>.<kind>.mp4`, `clips` in wash detail |
+| Dress-up and buddy choice | `progression.wardrobe()`, `GET` and `PUT /api/v1/app/wardrobe`, `web/src/pages/kid/KidBuddy.tsx`, migration `0005_look_and_sick_days.py` |
+| Sick days a parent marks | `GET` and `PUT /api/v1/app/sick-days`, calendar in `pages/parent/Tracking.tsx` |
+| Week in plain words, routines kept | `web/src/tracking.ts` |
 | Summary text, CSV, calendar file | `web/src/report.ts` (built in the browser, nothing is sent) |
 | Demo family, simulated wash | `scripts/seed_demo_family.py`, `scripts/send_test_wash.py` |
 
@@ -91,7 +94,7 @@ Changed in Andrew's code, on purpose:
 - `washes()`, `unlocks()`, `buy()`, `delete_history()` act on the active child.
 - `test_a_wash_is_saved_once_and_earns_zaps` now sends the identical record twice. A different record under
   the same id is a 409 now.
-- `tests/integration/test_backend_api.py` expects migration `0004_care`.
+- `tests/integration/test_backend_api.py` expects migration `0005_look_and_sick_days`.
 - His web pages were rewritten in the new visual style. His data hooks, router and live feed were kept and extended.
 - His later commits (Live page, rewards, Germ-dex, the zap rule `worth()`) were merged on 2026-11-24. The zap rule is
   his. The Live page was ported to `pages/kid/KidLive.tsx`. His other pages were replaced by the two-view pages.
@@ -103,11 +106,11 @@ Run on 2026-11-24 in a Linux container. No camera, Pi, projector or sample video
 | Command | Result |
 | --- | --- |
 | `.venv/bin/ruff check src tests scripts` | All checks passed |
-| `.venv/bin/python -m pytest -q tests --deselect tests/unit/test_show_window.py` | 306 passed, 6 skipped, 4 deselected |
+| `.venv/bin/python -m pytest -q tests --deselect tests/unit/test_show_window.py` | 308 passed, 6 skipped, 4 deselected |
 | `cd web && npm run typecheck` | exit 0 |
-| `cd web && npm test` | 11 passed |
+| `cd web && npm test` | 14 passed |
 | `cd web && npm run build` | exit 0 |
-| `cd web && npm run test:e2e` (Chrome, real backend) | 20 passed, run in America/Chicago and Asia/Tokyo |
+| `cd web && npm run test:e2e` (Chrome, real backend) | 21 passed, run in America/Chicago and Asia/Tokyo |
 
 `tests/unit/test_show_window.py` aborts here because it opens a window and there is no display. It aborts the
 same way on `andrew`. Run it on a Mac. The 6 skips need `data/samples/handwashing_missing_step.mp4`.

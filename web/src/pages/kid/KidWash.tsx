@@ -15,7 +15,7 @@ export default function KidWash({ id }: { id: string }) {
       : <Pending error={error} retry={reload} blocks={2} />}</div>;
   }
   const recognized = w.stars > 0;
-  const sink = w.clips.find((c) => c.kind === "side") ?? w.clips.find((c) => c.kind === "sink");  // the side view shows more of the sink
+  const sink = w.clips.find((c) => c.kind === "sink");  // the view from above, the one the pipeline analysed
   const weak = recognized ? weakest(w) : null;
   return (
     <div className="page">

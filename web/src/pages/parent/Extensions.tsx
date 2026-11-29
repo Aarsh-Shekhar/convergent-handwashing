@@ -32,7 +32,8 @@ export default function Extensions() {
   useEffect(() => { if (saved) setCare(saved); }, [saved]);
 
   const kid = home?.child?.name ?? "your child";
-  const text = ins ? summaryText(ins, kid, to, note) : "";
+  const { data: sick } = useApi<{ days: string[] }>("/api/v1/app/sick-days");
+  const text = ins ? summaryText(ins, kid, to, note, sick?.days) : "";
   const subject = `Handwashing summary for ${kid}`;
   const mail = `mailto:${to === "doctor" ? encodeURIComponent(saved?.email ?? "") : ""}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
   const dirty = !!saved && (Object.keys(blank) as (keyof Care)[]).some((k) => care[k].trim() !== saved[k]);

@@ -66,7 +66,7 @@ export function Opened({ wash, kid }: { wash: Pick<WashDetail, "opened" | "level
     <section className={kid ? "opened kid" : "opened"} data-place={o.id}>
       <span className="crew">{o.germs.map((g) => <Creature key={g} id={g} size={kid ? 54 : 40} />)}</span>
       <span className="txt"><small>{kid ? "New place unlocked!" : `Level ${wash.level} on the map`}</small><b>{kid ? o.name : `This wash opened ${o.name}`}</b></span>
-      {kid && <button type="button" className="btn gold" onClick={() => go(`/kid/map/${o.id}`)}>Explore</button>}
+      {kid && <button type="button" className="btn gold" onClick={() => go(`/kid/map?zoom=${o.id}`)}>Explore</button>}
     </section>
   );
 }

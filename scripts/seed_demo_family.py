@@ -127,6 +127,10 @@ def main() -> int:
         asked = call("POST", "/api/v1/app/redemptions", {"reward_id": rewards[1]["id"], "request_id": "demo-movie-night-1"})
         call("POST", f"/api/v1/app/redemptions/{asked['request']['id']}/decide", {"approve": True})
         call("POST", "/api/v1/app/rewards/buy", {"germ": "sneezel"})
+        # Mia's buddy wears what her washes have opened so far, and her parent marked two sick days (made up, like the rest)
+        call("PUT", "/api/v1/app/wardrobe", {"wearing": ["party", "shades"]})
+        for back in (9, 8):
+            call("PUT", "/api/v1/app/sick-days", {"date": (now.astimezone(tz).date() - timedelta(days=back)).isoformat(), "sick": True})
         latest = call("GET", "/api/v1/app/home")["latest"]
         call("POST", f"/api/v1/app/washes/{latest['wash_id']}/high-five")
         home, trip = call("GET", "/api/v1/app/home"), call("GET", "/api/v1/app/adventure")

@@ -90,3 +90,26 @@ describe("what a parent takes out of the app", () => {
     expect(ics).toContain("SUMMARY:Before lunch: Mia washes hands");
   });
 });
+
+import { plainSummary, routinesKept } from "../../src/tracking";
+
+describe("family tracking", () => {
+  const days = ["2026-11-22", "2026-11-23", "2026-11-24"];
+  const routines = [{ id: "lunch", name: "Before lunch", detail: "", time: "12:00", on: true }, { id: "bed", name: "Bedtime", detail: "", time: "19:30", on: false }, { id: "play", name: "After play", detail: "", time: null, on: true }];
+  it("counts a routine as kept only when a recognized wash lands within the hour", () => {
+    const washes = [{ day: "2026-11-22", time: "12:40", stars: 3 }, { day: "2026-11-23", time: "13:10", stars: 3 }, { day: "2026-11-24", time: "11:20", stars: 0 }];
+    expect(routinesKept(routines, washes, days)).toEqual([{ id: "lunch", name: "Before lunch", time: "12:00", kept: [true, false, false], count: 1 }]);
+  });
+  it("says the week in plain words from the numbers, and says so when there are none", () => {
+    const lines = plainSummary(INS, "Mia").map((l) => l.text);
+    expect(lines[0]).toBe("Some days missed: washed on 9 of 14 days, 1.7 washes a day.");
+    expect(lines).toContain("Scrubbing lasts 21 s on average. The goal is 20 s.");
+    expect(lines).toContain("Thumbs get skipped most: fully scrubbed in 10 of 24 washes.");
+    expect(plainSummary({ ...INS, n: 0 }, "Mia")).toEqual([{ tone: "watch", text: "No washes recorded for Mia in the last 14 days." }]);
+  });
+  it("lists the family's sick days in the doctor summary only, and only those inside the period", () => {
+    const t = summaryText(INS, "Mia", "doctor", "", ["2026-11-01", "2026-11-12", "2026-11-13"]);
+    expect(t).toContain("Sick days marked by the family in this period (2): Nov 12, Nov 13");
+    expect(summaryText(INS, "Mia", "caregiver", "", ["2026-11-12"])).not.toContain("Sick days");
+  });
+});

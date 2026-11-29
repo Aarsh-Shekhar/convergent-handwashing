@@ -69,7 +69,7 @@ def _refuse(exc: Exception, code: int = status.HTTP_409_CONFLICT) -> HTTPExcepti
 
 
 def _child(c: m.Child, active: int | None) -> dict[str, Any]:
-    return {"id": c.id, "name": c.name, "buddy": c.buddy, "age_band": c.age_band, "active": c.id == active}
+    return {"id": c.id, "name": c.name, "buddy": c.buddy, "age_band": c.age_band, "active": c.id == active, "look": c.look or []}
 
 
 def _reward(r: m.FamilyReward) -> dict[str, Any]:
@@ -199,6 +199,68 @@ def adventure(db: DbSession = Depends(get_db)) -> dict[str, Any]:
     washes = A.washes(db)
     return {**P.adventure(washes), "streak": P.streak(washes, _now(), s.timezone), "boss": P.boss_status(washes, _now(), s.timezone),
             "quests": P.quests(washes, _now(), s.timezone)}
+
+
+# ---- dress-up (kid view)
+class LookIn(BaseModel):
+    wearing: list[str] = Field(default_factory=list, max_length=8)
+    buddy: str | None = Field(default=None, pattern=r"^[a-z_]{2,24}$")
+
+
+def _wardrobe(db: DbSession) -> dict[str, Any]:
+    kid = A.child(db)
+    items = P.wardrobe(A.washes(db), A.settings(db).timezone)
+    return {"items": items, "wearing": P.wearable((kid.look or []) if kid else [], items), "buddy": kid.buddy if kid else "scrubby"}
+
+
+@router.get("/wardrobe")
+def wardrobe(db: DbSession = Depends(get_db)) -> dict[str, Any]:
+    return _wardrobe(db)
+
+
+@router.put("/wardrobe")
+def save_look(body: LookIn, db: DbSession = Depends(get_db)) -> dict[str, Any]:
+    """Save what the active child's buddy wears. Locked items are dropped, so the look can only show what was earned."""
+    kid = A.child(db)
+    if kid is None:
+        raise HTTPException(status.HTTP_409_CONFLICT, detail="Add a child first")
+    kid.look = P.wearable(body.wearing, P.wardrobe(A.washes(db), A.settings(db).timezone))
+    if body.buddy:
+        kid.buddy = body.buddy
+    db.commit()
+    return _wardrobe(db)
+
+
+# ---- sick days (grown-up view): dates a parent marks, kept with the child and shown on the calendar
+class SickDayIn(BaseModel):
+    date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    sick: bool
+
+
+@router.get("/sick-days", dependencies=[Depends(require_parent)])
+def sick_days(db: DbSession = Depends(get_db)) -> dict[str, Any]:
+    kid = A.child(db)
+    return {"days": sorted(kid.sick_days or []) if kid else []}
+
+
+@router.put("/sick-days", dependencies=[Depends(require_parent)])
+def mark_sick_day(body: SickDayIn, db: DbSession = Depends(get_db)) -> dict[str, Any]:
+    from datetime import date
+
+    kid = A.child(db)
+    if kid is None:
+        raise HTTPException(status.HTTP_409_CONFLICT, detail="Add a child first")
+    try:
+        day = date.fromisoformat(body.date)
+    except ValueError:
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, detail="Not a date") from None
+    if day > P.local_day(_now(), A.settings(db).timezone):
+        raise HTTPException(status.HTTP_422_UNPROCESSABLE_ENTITY, detail="That day has not happened yet")
+    days = set(kid.sick_days or [])
+    days.add(body.date) if body.sick else days.discard(body.date)
+    kid.sick_days = sorted(days)[-366:]
+    db.commit()
+    return {"days": kid.sick_days}
 
 
 # ---- care contact (grown-up view, Extensions)

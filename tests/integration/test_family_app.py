@@ -279,7 +279,7 @@ def test_upgrading_from_the_parent_app_schema_keeps_washes_and_germs(tmp_path):
         conn.execute(sa.text("INSERT INTO washes (wash_id, child_id, session_id, ended_utc, stars, points, finished, steps_done, zaps, seconds, record, created_utc) "
                              "VALUES ('demo-1', NULL, 's', '2026-11-20 12:00:00', 3, 80, 1, 5, 8, '{}', '{}', '2026-11-20 12:00:00')"))
         conn.execute(sa.text("INSERT INTO germ_unlocks (germ, spent, how, created_utc) VALUES ('sneezel', 50, 'bought', '2026-11-20 12:00:00')"))
-    assert run_migrations(url) == "0004_care"
+    assert run_migrations(url) == "0005_look_and_sick_days"
     with make_engine(url).connect() as conn:
         assert conn.execute(sa.text("SELECT child_id, source, reward_points FROM washes")).one() == (1, "demo", 0)
         assert conn.execute(sa.text("SELECT child_id, germ, spent FROM child_germs")).one() == (1, "sneezel", 50)
@@ -366,3 +366,33 @@ def test_a_wash_knows_its_map_level_and_the_place_it_opened(client):
     first, tenth = (client.get(f"/api/v1/app/washes/m{i}").json() for i in (0, 9))
     assert (first["level"], first["opened"]) == (1, None)
     assert tenth["level"] == 10 and tenth["opened"] == {"id": "germ_jungle", "name": "Germ Jungle", "germs": ["sneezel", "prickle"]}
+
+
+def test_dress_up_only_keeps_what_washing_has_opened_and_one_item_per_slot(client):
+    client.post("/api/v1/app/children", json={"name": "Mia", "buddy": "scrubby", "age_band": "5-6"})
+    w = client.get("/api/v1/app/wardrobe").json()
+    assert [i["id"] for i in w["items"] if i["unlocked"]] == ["cap"] and w["wearing"] == []
+    saved = client.put("/api/v1/app/wardrobe", json={"wearing": ["cap", "crown", "shades"], "buddy": "prickle"}).json()
+    assert saved["wearing"] == ["cap"] and saved["buddy"] == "prickle"      # crown and shades are still locked
+    for i in range(5):
+        assert post(client, f"d{i}", now() - timedelta(days=4 - i, minutes=1)).status_code == 201
+    w = client.get("/api/v1/app/wardrobe").json()
+    assert {i["id"] for i in w["items"] if i["unlocked"]} == {"cap", "shades", "bow"}   # 5 washes, 5 days in a row
+    assert client.put("/api/v1/app/wardrobe", json={"wearing": ["cap", "shades", "bow", "nope"]}).json()["wearing"] == ["cap", "shades", "bow"]
+    kids = client.get("/api/v1/app/children").json()
+    assert kids[0]["look"] == ["cap", "shades", "bow"] and kids[0]["buddy"] == "prickle"
+    assert client.put("/api/v1/app/wardrobe", json={"wearing": ["party", "cap"]}).json()["wearing"] == ["cap"]   # party hat needs 10 washes
+
+
+def test_sick_days_are_marked_by_the_parent_kept_per_child_and_never_in_the_future(client):
+    client.post("/api/v1/app/children", json={"name": "Mia", "buddy": "scrubby", "age_band": "5-6"})
+    today = now().astimezone().date()
+    assert client.get("/api/v1/app/sick-days").json() == {"days": []}
+    assert client.put("/api/v1/app/sick-days", json={"date": "2026-01-05", "sick": True}).json() == {"days": ["2026-01-05"]}
+    assert client.put("/api/v1/app/sick-days", json={"date": "2026-01-03", "sick": True}).json() == {"days": ["2026-01-03", "2026-01-05"]}
+    assert client.put("/api/v1/app/sick-days", json={"date": "2026-01-05", "sick": False}).json() == {"days": ["2026-01-03"]}
+    assert client.put("/api/v1/app/sick-days", json={"date": (today + timedelta(days=3)).isoformat(), "sick": True}).status_code == 422
+    assert client.put("/api/v1/app/sick-days", json={"date": "2026-13-40", "sick": True}).status_code == 422
+    other = client.post("/api/v1/app/children", json={"name": "Leo", "buddy": "minty", "age_band": "5-6"}).json()
+    client.post(f"/api/v1/app/children/{other['id']}/activate")
+    assert client.get("/api/v1/app/sick-days").json() == {"days": []}

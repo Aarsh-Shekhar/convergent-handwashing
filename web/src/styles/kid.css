@@ -223,3 +223,39 @@
 .live-checks li { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; background: var(--sunken); font-weight: 800; }
 .live-checks .tick { width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; border: 2.5px dashed #5f6fb5; color: transparent; }
 .live-checks li.ok .tick { border: 0; background: #49c796; color: #06301a; }
+
+/* ---------- buddy that wears things ---------- */
+.buddy-wear { position: relative; display: inline-block; flex: none; }
+.buddy-wear > svg { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.buddy-wear.bob { animation: bob 3.2s ease-in-out infinite; }
+.scene .buddy-btn .buddy-wear { display: block; width: min(132px, 34vw) !important; height: min(132px, 34vw) !important; }
+.scene .buddy-btn .buddy-wear .creature, .scene .buddy-btn .buddy-wear > svg { width: 100% !important; height: 100% !important; }
+.app[data-layout="desktop"] .scene .buddy-btn .buddy-wear { width: 150px !important; height: 150px !important; }
+.home-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.home-tile { display: flex; align-items: center; gap: 10px; min-height: 68px; padding: 8px 12px; border-radius: 16px; color: #fff; font-weight: 800; box-shadow: 0 4px 0 rgba(10, 12, 44, 0.45); }
+.home-tile.dress { background: #7a5be0; } .home-tile.learn { background: #1f9f8f; }
+.home-tile b { display: block; font: 900 16.5px/1.2 var(--font); } .home-tile small { font: 700 12px/1.2 var(--font); opacity: 0.9; }
+.dress-stage { position: relative; height: 250px; border-radius: 18px; overflow: hidden; border: 1px solid #4d68c6; box-shadow: var(--card-shadow); display: grid; place-items: end center; }
+.dress-stage > svg:first-child { position: absolute; inset: 0; }
+.dress-stage .buddy-wear { position: relative; margin-bottom: 10px; }
+.wear-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.wear { display: grid; justify-items: center; gap: 2px; padding: 8px 4px 10px; border-radius: 14px; border: 2.5px solid transparent; background: var(--sunken); color: var(--ink); cursor: pointer; min-height: 44px; }
+.wear svg { background: #dfe8ff; border-radius: 12px; }
+.wear b { font: 800 13.5px/1.2 var(--font); } .wear small { font: 700 11.5px/1.2 var(--font); color: var(--ink-3); display: inline-flex; align-items: center; gap: 3px; }
+.wear.on { border-color: var(--sun); background: #34428a; } .wear.on small { color: var(--sun); }
+.wear.locked { cursor: default; } .wear.locked svg { filter: grayscale(1) opacity(0.45); } .wear .bar { width: 80%; height: 5px; margin-top: 3px; }
+.buddy-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.buddy-row .buddy-pick { display: grid; justify-items: center; gap: 2px; padding: 8px 2px; font: 800 12.5px/1.2 var(--font); color: var(--ink); min-height: 44px; }
+/* ---------- learn the moves ---------- */
+.moves { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.move { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; border: 2.5px solid transparent; background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; box-shadow: var(--card-shadow); min-height: 56px; }
+.move .n { width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--sunken); font: 900 14px/1 var(--font); }
+.move b { display: block; font: 800 15px/1.2 var(--font); } .move small { font: 800 12px/1.2 var(--font); color: var(--ink-3); }
+.move.mastered small { color: #7fe0b4; } .move.practice small { color: #ff9d98; } .move.learning small { color: #ffd76a; }
+.move[aria-checked="true"] { border-color: var(--sun); }
+.how { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; animation: opened-pop 0.35s ease-out both; }
+/* ---------- the camera flies into a place ---------- */
+.worldmap { transition: transform 0.75s cubic-bezier(0.5, 0, 0.9, 0.5), opacity 0.3s ease-in 0.5s; }
+.worldmap.zooming { transform: scale(4.2); opacity: 0; }
+.place-in { animation: place-in 0.45s ease-out both; }
+@keyframes place-in { from { transform: scale(0.9); opacity: 0; } }

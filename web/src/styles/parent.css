@@ -197,3 +197,27 @@ body:has(.app[data-view="parent"]) { background: #f2f4fc; }
 .latest-score { display: flex; align-items: flex-end; gap: 8px; }
 .latest-score b { font: 900 46px/1 var(--display); color: var(--ink); }
 .latest-score > span { display: grid; gap: 4px; justify-items: start; color: var(--ink-3); font: 700 14px/1 var(--display); padding-bottom: 5px; }
+
+/* ---------- family tracking cards ---------- */
+.grid3 { display: grid; gap: 16px; margin-bottom: 16px; grid-template-columns: minmax(0, 1fr); }
+.app[data-layout="desktop"] .grid3 { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.plain { display: grid; gap: 10px; }
+.plain li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 14px; line-height: 1.45; color: var(--ink); }
+.plain .dot { width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: #e6ebfd; color: var(--accent); }
+.plain .good .dot { background: #dcf5ea; color: #1b7a55; } .plain .watch .dot { background: #ffe9e7; color: #b3322c; }
+.cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px 2px; justify-items: center; }
+.cal .dow { font: 600 11.5px/1.6 var(--font); color: var(--ink-3); }
+.cal .day { width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: none; display: grid; place-items: center; cursor: pointer; }
+.cal .day:hover { background: var(--sunken); }
+.cal .day text { font: 700 11.5px var(--font); fill: var(--ink-2); }
+.cal .day.sick { background: #ffe9e7; } .cal .day.sick text { fill: #b3322c; }
+.kept { display: grid; gap: 12px; }
+.kept li { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 12px; }
+.kept b { display: block; font-weight: 600; } .kept small { color: var(--ink-3); font-size: 12.5px; }
+.kept .dots { display: inline-flex; gap: 4px; }
+.kept .dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--sunken); box-shadow: inset 0 0 0 1.5px var(--line); }
+.kept .dots i.on { background: #49c796; box-shadow: none; }
+.kept .count { font: 800 14px/1 var(--display); color: var(--ink); min-width: 30px; text-align: right; }
+.buddy-wear { position: relative; display: inline-block; flex: none; }
+.buddy-wear > svg { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.kidtab .ava { overflow: visible; }

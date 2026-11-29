@@ -7,7 +7,7 @@ import { useParentGate } from "../parent";
 import { go, Link } from "../router";
 import { send } from "../api";
 import { type Home } from "../api";
-import { Creature } from "./Creature";
+import { Buddy } from "./Creature";
 import { Icon, type IconName } from "./icons";
 import { StationStatus } from "./ui";
 
@@ -143,7 +143,7 @@ export function FamilyBand() {
           <div className="kidtabs" role="group" aria-label="Child">
             {(kids ?? []).map((k) => (
               <button type="button" key={k.id} className="kidtab" aria-pressed={k.active} onClick={() => { if (!k.active) send("POST", `/api/v1/app/children/${k.id}/activate`).then(refresh, refresh); }}>
-                <span className="ava"><Creature id={k.buddy} size={44} /></span>{k.name}
+                <span className="ava"><Buddy id={k.buddy} look={k.look} size={44} /></span>{k.name}
               </button>
             ))}
             <button type="button" className="kidtab add" onClick={() => go("/settings")}><span className="ava"><Icon name="plus" size={22} /></span>Add child</button>
@@ -153,7 +153,7 @@ export function FamilyBand() {
           {home && active && (
             <p className="bubble"><b>{active.name}: {home.today} of {home.goal} washes today</b>{home.streak > 0 ? `${home.streak}-day streak. ` : ""}<StationStatus /></p>
           )}
-          <Creature id={active?.buddy ?? "bubbles"} size={104} className="mascot" bob />
+          <Buddy id={active?.buddy ?? "bubbles"} look={active?.look} size={104} className="mascot" bob />
         </div>
       </div>
     </section>

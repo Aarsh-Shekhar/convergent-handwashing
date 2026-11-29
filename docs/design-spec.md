@@ -34,6 +34,8 @@ read as plain. This one sits between them.
 | `/kid/live` | Kid | Waiting, scrubbing (step tiles fill from the live feed), result |
 | `/kid/wash/:id` | Kid | Stars, hands with washed and missed zones, what it earned |
 | `/kid` (also) | Kid | "Your next wash is Level N in Place", three daily quests |
+| `/kid/buddy` | Kid | Dress up: the buddy in a scene, seven things to wear (locked ones show what opens them), pick a buddy, save |
+| `/kid/learn` | Kid | Learn to scrub: the six moves on the hand, each Mastered, Practicing or Needs practice, how to do it |
 | `/kid/map` | Kid | Adventure map. Tap a place on the drawing or in the list to go in. Places open at 0, 10, 25, 50 rewarded washes |
 | `/kid/map/:place` | Kid | The place's path: one level per rewarded wash, with its stars. Tap a finished level to see that wash. A chest marks every fifth level. Who lives there, moves to practise. Locked places can be looked at |
 | `/kid/germs` | Kid | Collection, buy with zaps, boss |
@@ -68,6 +70,7 @@ Written so a judge can follow it without help. Top to bottom:
 - Levels, chests and quests are worked out from saved washes. They give no extra zaps or points.
 - A wash that came from a recorded clip run through the pipeline is tagged "Recorded clip", never "From the sink".
   Clips shown next to it were copied there by hand, and the caption says the station never uploads video.
+- Things to wear open from washing and cost nothing. Sick days are dates a parent marked. The app works nothing out from them.
 - Extensions: the app sends nothing by itself. Items that need a partner are in a separate table, each tagged "Not built".
 - The heatmap uses one blue from light to dark. Charts with one series have no legend.
 

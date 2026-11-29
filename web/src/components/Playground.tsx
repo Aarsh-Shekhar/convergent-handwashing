@@ -3,12 +3,12 @@
 import { useRef, useState } from "react";
 import { type GermDex } from "../api";
 import { HIDES } from "../germs";
-import { Creature } from "./Creature";
+import { Buddy, Creature } from "./Creature";
 
 // where germs stand (left %, bottom %), back row first so nearer ones overlap farther ones
 const SPOTS = [[12, 40], [70, 44], [42, 34], [86, 22], [26, 12], [58, 10], [6, 6], [76, 4]];
 
-export function Playground({ germs, buddy }: { germs: GermDex["germs"]; buddy: string }) {
+export function Playground({ germs, buddy, look }: { germs: GermDex["germs"]; buddy: string; look?: string[] }) {
   const owned = germs.filter((g) => g.owned);
   const [hop, setHop] = useState<string | null>(null);
   const timer = useRef(0);
@@ -18,7 +18,7 @@ export function Playground({ germs, buddy }: { germs: GermDex["germs"]; buddy: s
     <section className="playground" aria-label="Germ playground">
       <i className="pg-moon" /><i className="pg-hill h1" /><i className="pg-hill h2" /><i className="pg-shore" />
       <button type="button" className={`pg-germ ${hop === "_buddy" ? "hop" : ""}`} style={{ left: "44%", bottom: "50%" }} onClick={() => poke("_buddy")} aria-label="Your buddy. Tap to say hi">
-        <Creature id={buddy} size={70} bob />
+        <Buddy id={buddy} look={look} size={70} bob />
       </button>
       {owned.map((g, i) => {
         const [x, y] = SPOTS[i % SPOTS.length];

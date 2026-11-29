@@ -1,3 +1,4 @@
+import { MonthCalendar, PlainSummary, RoutinesKept } from "./Tracking";
 import { Creature, germFor } from "../../components/Creature";
 import { useState } from "react";
 import { useApi, type Home, type Insights, type RewardsPage, type Station, type WashDetail, type WashView } from "../../api";
@@ -91,6 +92,13 @@ export default function Overview() {
             <Kpi label="All zones washed" value={pct(ins.perfect, ins.n)}>{ins.perfect} of {ins.n} washes</Kpi>
             <Kpi label="Days with a wash" value={`${ins.days_with_wash}`} unit={`/ ${ins.days}`}>{home ? `${home.streak}-day streak now` : ""}</Kpi>
           </dl>
+
+          <div className="grid3">
+            <PlainSummary ins={ins} kid={home?.child?.name ?? "Your child"} buddy={home?.child?.buddy ?? "bubbles"} />
+            <MonthCalendar />
+            <RoutinesKept washes={washes ?? []} />
+          </div>
+
 
           <div className="grid-main">
             <div className="stack">

@@ -47,6 +47,14 @@ Parked: motion sensor wake-up. The camera already starts washes (`--auto-wash`).
 
 ## Log
 
+### 2026-11-29: design team's hi-fis folded in, parent tracking, faster demo (Aarsh)
+
+- From the design team's hi-fi board (kept our look): Dress up (`/kid/buddy`, hats, glasses, bow tie, scarf, crown; each opens from rewarded washes or days in a row, nothing is bought), pick a buddy including the germs, Learn to scrub (`/kid/learn`, the six moves with Mastered / Practicing / Needs practice from the last 14 days). Not taken: slow-mo how-to videos (none exist), germ skins for the projector, skipped-wash push alerts.
+- Map: tapping a place flies the camera into it. `/kid/map?zoom=<place>` does it on arrival, used after a wash opens a place.
+- Grown-up Overview: the week in plain words, a 30-day calendar where a parent marks sick days (kept per child, listed in the doctor summary), routines kept (a wash within an hour of the routine's time).
+- Kid side shows the overhead clip. `replay_clip.py --feed` no longer loads the models, so it starts at once.
+- Tests: pytest 308, vitest 14, Playwright 21.
+
 ### 2026-11-28: pitch demo with the recorded sink wash, grown-up view redrawn (Aarsh)
 
 - Hardware clips from the prototype (18 s, three views) run through the pipeline: overhead phone clip gives palm to palm 2.8 s, back of hand 5.8 s, 32 points, 1 star. The station's own screen recording gives nothing (10 fps, no step named). So recognition from the faucet camera is still the open problem.

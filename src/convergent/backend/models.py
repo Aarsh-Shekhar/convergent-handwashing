@@ -183,6 +183,8 @@ class Child(Base):
     buddy: Mapped[str] = mapped_column(String(32), default="scrubby")
     age_band: Mapped[str] = mapped_column(String(8), default="5-6")
     created_utc: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    look: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)       # what the buddy wears (ids from progression.WARDROBE)
+    sick_days: Mapped[list[str] | None] = mapped_column(JSON, nullable=True)  # ISO dates a parent marked, nothing else about them
 
 
 class WashRow(Base):

@@ -10,7 +10,7 @@ test.describe.configure({ mode: "serial" });
 
 const SCREENS: [name: string, path: string, landmark: string][] = [
   ["kid-home", "/kid", "Today's washes"], ["kid-live", "/kid/live", "Waiting for the station"], ["kid-map", "/kid/map", "Bubble Bay"],
-  ["kid-place", "/kid/map/germ_jungle", "Who lives here"], ["kid-germs", "/kid/germs", "Boss of the week"], ["kid-rewards", "/kid/rewards", "Your points"],
+  ["kid-place", "/kid/map/germ_jungle", "Who lives here"], ["kid-buddy", "/kid/buddy", "Pick your buddy"], ["kid-learn", "/kid/learn", "Master all 6 moves"], ["kid-germs", "/kid/germs", "Boss of the week"], ["kid-rewards", "/kid/rewards", "Your points"],
   ["parent-overview", "/", "Average score per day"], ["parent-washes", "/washes", "Every wash recorded for Mia"], ["parent-insights", "/insights", "Hand heatmap"],
   ["parent-rewards", "/rewards", "How points are earned"], ["parent-station", "/station", "What is never sent"], ["parent-extensions", "/extensions", "Share a summary"], ["parent-settings", "/settings", "Privacy"],
 ];
@@ -436,5 +436,47 @@ test("Andrew's pieces inside the two views: playground, coming-soon germs, live 
   await expect(page.getByText("Hands seen by the camera")).toBeVisible();
   await expect(page.getByRole("button", { name: "Looks good" })).toBeVisible();
   await page.screenshot({ path: `${SHOTS}/flow-9-camera-check.png` });
+  expect(noise).toEqual([]);
+});
+
+
+test("design team's pages: dress up the buddy, learn the moves, and the parent's calendar and routines", async ({ page }) => {
+  await seed();
+  const noise = watchConsole(page);
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/kid");
+  await page.getByRole("link", { name: /Dress up/ }).click();
+  await expect(page.getByText("5 of 7 unlocked")).toBeVisible();
+  await expect(page.getByRole("button", { name: /^Crown, opens at 50 washes/ })).toBeDisabled();
+  await page.getByRole("button", { name: "Bow tie", exact: true }).click();
+  await page.getByRole("radio", { name: "Prickle" }).click();
+  await page.getByRole("button", { name: "Save my look" }).click();
+  await expect(page.getByRole("button", { name: "Look saved" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("img", { name: /Your buddy wearing .*bow tie/ })).toBeVisible();
+  await expect(page.getByRole("radio", { name: "Prickle" })).toBeChecked();
+  await page.screenshot({ path: `${SHOTS}/flow-10-dress-up.png` });
+
+  await page.goto("/kid/learn");
+  await page.getByRole("radio", { name: /Palms/ }).click();
+  await expect(page.locator(".how")).toContainText("Rub palm on palm for 3 seconds");
+  await expect(page.locator(".how")).toContainText(/You scrubbed it fully in \d+ of your last \d+ washes/);
+
+  // the map flies into a place before opening it
+  await page.goto("/kid/map?zoom=germ_jungle");
+  await expect(page).toHaveURL(/\/kid\/map\/germ_jungle$/, { timeout: 6000 });
+
+  await page.setViewportSize({ width: 1280, height: 860 });
+  await page.goto("/");
+  await expect(page.getByRole("heading", { name: "Mia's week in plain words" })).toBeVisible();
+  await expect(page.getByText("2 sick days marked")).toBeVisible();
+  const day = page.getByRole("group", { name: /Last 30 days/ }).getByRole("button").last();
+  await day.click();
+  await expect(page.getByText("3 sick days marked")).toBeVisible();
+  await expect(day).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("img", { name: /^Before lunch: a wash within an hour of 12:00 on \d of the last 7 days/ })).toBeVisible();
+  await page.goto("/extensions");
+  await expect(page.getByLabel("Summary text")).toContainText("Sick days marked by the family in this period (3)");
+  await page.screenshot({ path: `${SHOTS}/flow-11-parent-tracking.png` });
   expect(noise).toEqual([]);
 });
