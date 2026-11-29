@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { api, send, type Settings as FamilySettings, type WashView } from "./api";
 import { Creature, germFor } from "./components/Creature";
 import { Icon } from "./components/icons";
+import { Loading } from "./components/Loading";
 import { BottomTabs, Brand, DeviceSwitch, FamilyBand, SideBar, TopBar, ViewSwitch } from "./components/Nav";
 import { Button, EmptyState } from "./components/ui";
 import { LiveProvider, useLive } from "./live";
@@ -122,6 +123,7 @@ function Shell() {
   if (bare) return <div className="app bare" data-view="kid" data-layout={layout}><main><Screen path={path} /></main></div>;
   return (
     <div className="app" data-view={view} data-layout={layout}>
+      <Loading />
       {layout === "desktop" ? (view === "parent" ? <TopBar path={path} /> : <SideBar path={path} />) : (
         <header className="strip">
           <Brand />
