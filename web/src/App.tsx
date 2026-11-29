@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { api, send, type Settings as FamilySettings, type WashView } from "./api";
 import { Creature, germFor } from "./components/Creature";
 import { Icon } from "./components/icons";
-import { BottomTabs, Brand, DeviceSwitch, SideBar, ViewSwitch } from "./components/Nav";
+import { BottomTabs, Brand, DeviceSwitch, FamilyBand, SideBar, TopBar, ViewSwitch } from "./components/Nav";
 import { Button, EmptyState } from "./components/ui";
 import { LiveProvider, useLive } from "./live";
 import { FRAMED, ModeProvider, useMode } from "./mode";
@@ -66,7 +66,7 @@ function WashToast() {
   const missed = shown.missed.length && shown.stars ? `${shown.missed.length} ${shown.missed.length === 1 ? "spot" : "spots"} to practice` : "every spot scrubbed";
   return (
     <Link to={view === "kid" ? `/kid/wash/${encodeURIComponent(shown.wash_id)}` : `/washes/${encodeURIComponent(shown.wash_id)}`} className="toast" role="status">
-      {view === "kid" ? <Creature id={shown.missed.length && shown.stars ? germFor(shown.missed[0]) : "bubbles"} size={44} /> : <span className="glyph"><Icon name="drop" size={18} /></span>}
+      <Creature id={shown.missed.length && shown.stars ? germFor(shown.missed[0]) : "bubbles"} size={44} />
       <span><b>New wash from the sink</b>Score {shown.points}, {missed}</span>
     </Link>
   );
@@ -117,7 +117,7 @@ function Shell() {
   if (bare) return <div className="app bare" data-view="kid" data-layout={layout}><main><Screen path={path} /></main></div>;
   return (
     <div className="app" data-view={view} data-layout={layout}>
-      {layout === "desktop" ? <SideBar path={path} /> : (
+      {layout === "desktop" ? (view === "parent" ? <TopBar path={path} /> : <SideBar path={path} />) : (
         <header className="strip">
           <Brand />
           <span style={{ display: "inline-flex", alignItems: "center", gap: 2 }}>
@@ -127,6 +127,7 @@ function Shell() {
           </span>
         </header>
       )}
+      {view === "parent" && <FamilyBand />}
       <main><Screen path={path} /></main>
       <WashToast />
       {layout === "phone" && <BottomTabs path={path} />}

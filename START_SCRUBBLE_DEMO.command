@@ -21,6 +21,7 @@ echo "Building the app..."
 
 # a token just for this demo run (the seed script and the backend must share it)
 export CONVERGENT_API_TOKEN="${CONVERGENT_API_TOKEN:-demo-$(.venv/bin/python -c 'import secrets;print(secrets.token_urlsafe(24))')}"
+echo "$CONVERGENT_API_TOKEN" > .scrubble_demo_token
 export CONVERGENT_DEMO_MODE=true CONVERGENT_DATABASE_URL="sqlite:///./scrubble_demo.db" CONVERGENT_API_PORT="$PORT"
 
 .venv/bin/python -m convergent.cli backend --port "$PORT" &
@@ -39,13 +40,15 @@ cat <<MSG
   Kid view (game):             $URL/kid
   How sync works, live:        $URL/station
   First-run tour:              $URL/onboarding
-  Switch Kid / Grown-up and Phone / Desktop with the two switches in the app's side bar.
+  Switch Kid / Grown-up and Phone / Desktop with the switches at the top of the app.
 
   Developer side:
     API docs you can click:    $URL/docs
     What the app reads:        $URL/api/v1/app/home
     Send a simulated wash (new Terminal tab, watch the open app update on its own):
       CONVERGENT_API_TOKEN=$CONVERGENT_API_TOKEN .venv/bin/python scripts/send_test_wash.py --url $URL --miss thumbs
+    Play the recorded sink wash into the app (open Kid view, Live first). Put the three clips in demo_clips/ :
+      bash PLAY_DEMO_WASH.command
     Look at the database:      sqlite3 scrubble_demo.db "select wash_id, source, points, reward_points from washes order by ended_utc desc limit 5"
     Run the tests:             .venv/bin/python -m pytest -q tests/integration/test_family_app.py tests/integration/test_wash_outbox.py
                                (cd web && npm run test:e2e)

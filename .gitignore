@@ -56,3 +56,7 @@ data/METC/
 data/landmarks_v2/
 data/PSKUS/
 data/landmarks_v2_pskus/
+
+# the Scrubble demo: clips of real people stay out of git, and so does the demo's throwaway token
+demo_clips/
+.scrubble_demo_token

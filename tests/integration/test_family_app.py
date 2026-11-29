@@ -312,7 +312,7 @@ def test_insights_and_the_sync_log_cover_only_the_active_child(client):
     post(client, "demo-mia-2", now() - timedelta(minutes=30))
     kid(client, "Leo")
     assert client.get("/api/v1/app/insights?days=7").json()["n"] == 0
-    assert client.get("/api/v1/app/sync").json() == {"total": 0, "from_station": 0, "from_demo": 0, "log": [], "example": None}
+    assert client.get("/api/v1/app/sync").json() == {"total": 0, "from_station": 0, "from_demo": 0, "from_recording": 0, "log": [], "example": None}
     client.post("/api/v1/app/children/1/activate")
     ins = client.get("/api/v1/app/insights?days=7").json()
     assert ins["n"] == 2 and next(z for z in ins["zones"] if z["zone"] == "thumbs")["missed"] == 1
@@ -339,3 +339,22 @@ def test_the_doctor_contact_is_saved_checked_and_behind_the_parent_pin(client):
     token = client.put("/api/v1/app/parent/pin", json={"pin": "4821"}).json()["token"]
     assert client.get("/api/v1/app/care").status_code in (401, 403)
     assert client.get("/api/v1/app/care", headers={"X-Parent-Token": token}).json() == good
+
+
+def test_a_wash_from_a_recorded_clip_is_tagged_and_only_lists_clips_placed_next_to_it(client, tmp_path, monkeypatch):
+    monkeypatch.setenv("CONVERGENT_CLIPS_DIR", str(tmp_path / "clips"))
+    assert post(client, "clipwash", raw={"quality": {"frames": 270, "fps": 15, "replay": True}}).status_code == 201
+    assert post(client, "sinkwash", now() - timedelta(minutes=5)).status_code == 201
+    listed = {w["wash_id"]: w["source"] for w in client.get("/api/v1/app/washes").json()}
+    assert listed == {"clipwash": "recording", "sinkwash": "station"}
+    assert client.get("/api/v1/app/washes/clipwash").json()["clips"] == []          # nothing was placed there
+    (tmp_path / "clips").mkdir()
+    for name in ("clipwash.sink.mp4", "clipwash.screen.mp4", "clipwash.other.mp4", "sinkwash2.sink.mp4"):
+        (tmp_path / "clips" / name).write_bytes(b"\x00")
+    d = client.get("/api/v1/app/washes/clipwash").json()
+    assert d["source"] == "recording"
+    assert d["clips"] == [{"kind": "sink", "label": "At the sink", "url": "/clips/clipwash.sink.mp4"},
+                          {"kind": "screen", "label": "What the station saw", "url": "/clips/clipwash.screen.mp4"}]
+    assert client.get("/api/v1/app/washes/sinkwash").json()["clips"] == []
+    sync = client.get("/api/v1/app/sync").json()
+    assert (sync["from_station"], sync["from_recording"], sync["from_demo"]) == (1, 1, 0)

@@ -62,25 +62,28 @@
 }
 
 [data-view="parent"] {
+  /* the same Scrubble world in daylight: ocean header, white cards, the characters stay */
   --font: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --bg: #ffffff;
+  --display: "Nunito Variable", "Nunito", ui-rounded, system-ui, sans-serif;
+  --bg: #f2f4fc;
   --surface: #ffffff;
-  --sunken: #f6f7f9;
-  --line: #e3e6eb;
-  --ink: #111827;
-  --ink-2: #4b5563;
-  --ink-3: #6b7280;
-  --accent: #2457c5;
-  --accent-edge: #2457c5;
+  --sunken: #eef1fa;
+  --line: #e1e5f3;
+  --ink: #1f2552;
+  --ink-2: #474e80;
+  --ink-3: #676e9b;
+  --accent: #3b5bdb;
+  --accent-edge: #2a43ad;
   --on-accent: #ffffff;
-  --focus: #2457c5;
-  --fs: 14px;
+  --focus: #3b5bdb;
+  --seq-0: #eceffb; --seq-1: #cfd8f7; --seq-2: #a3b4f0; --seq-3: #7088e6; --seq-4: #3b5bdb; --seq-5: #24389a;
+  --fs: 14.5px;
   --fs-small: 13px;
-  --r-card: 8px;
-  --r-ctl: 6px;
-  --edge: 0px;
-  --card-shadow: none;
-  --h1: 600 20px/1.3 var(--font);
-  --h2: 600 14px/1.4 var(--font);
-  --w-strong: 600;
+  --r-card: 16px;
+  --r-ctl: 10px;
+  --edge: 2px;
+  --card-shadow: 0 1px 2px rgba(31, 37, 82, 0.05), 0 8px 24px rgba(31, 37, 82, 0.06);
+  --h1: 800 25px/1.2 var(--display);
+  --h2: 800 16.5px/1.3 var(--display);
+  --w-strong: 700;
 }

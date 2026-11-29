@@ -98,7 +98,7 @@ export default function Station() {
       <section className="card">
         <div className="sec" style={{ margin: "0 0 4px" }}>
           <h2 className="h2">Sync log</h2>
-          {sync && <span className="muted num">{sync.from_station} from the sink, {sync.from_demo} demo</span>}
+          {sync && <span className="muted num">{sync.from_station} from the sink, {sync.from_recording} from a recorded clip, {sync.from_demo} demo</span>}
         </div>
         {!sync ? <Pending error={error} retry={reload} blocks={1} /> : !sync.log.length ? (
           <p className="lede">No washes yet. Start the station and wash: the first row appears here a few seconds after the hands leave.</p>

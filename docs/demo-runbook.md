@@ -59,6 +59,28 @@ Proof to capture separately (not for the video):
     sqlite3 scrubble_demo.db "select wash_id, source, points, reward_points, created_utc from washes order by created_utc desc limit 1"
     .venv/bin/python -m convergent.cli wash-queue
 
+## Pitch demo with the recorded sink wash
+
+For the pitch video and for talking over a recording. Uses the 18 s clips recorded on the prototype
+(`demo18_angle1.mp4` overhead, `demo18_angle2.mp4` side, `demo18_screen.mp4` the station's screen). Put them in
+`demo_clips/` (not in git: a real participant is in them).
+
+1. `bash START_SCRUBBLE_DEMO.command`
+2. Open the Kid view on Live, in Phone layout.
+3. In a second Terminal tab: `bash PLAY_DEMO_WASH.command`. The Live screen fills for 18 s, then the result shows.
+4. Switch to Grown-up, Desktop. The top wash is tagged "Recorded clip". Open it: the clips, the score arithmetic,
+   the zones.
+
+What is true about this wash, say it this way:
+
+- The numbers are our pipeline's real output for the overhead clip: palm to palm 2.8 s, back of hand 5.8 s,
+  32 points, 1 star. The clip is 18 s, so a finished wash (20 s, 5 steps) is not possible in it.
+- `PLAY_DEMO_WASH.command` sends the saved output of that run so the timing is steady. `--analyse` runs the pipeline
+  on the clip again.
+- On the station's own camera in this recording (`demo18_screen.mp4`) the recognizer ran at 10 fps and named no
+  step. The projected germs and the check mark are real. Recognition from the faucet camera is not working yet.
+- Everything else in the demo family is made-up history tagged "Demo data".
+
 ## 30 second click path
 
 Desktop layout on the laptop, or Phone layout to show the phone frame. Start in the kid view on Live, Mia selected.

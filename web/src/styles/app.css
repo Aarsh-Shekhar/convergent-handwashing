@@ -223,28 +223,8 @@ img, svg { display: block; }
 [data-view="kid"] .bar { background: var(--sunken); }
 body:has(.app[data-view="kid"]) { background: #1d2557; }
 
-/* ---------- grown-up chrome: plain, dense, no characters ---------- */
-.brand.plain { font: 600 15px/1 "Inter Variable", "Inter", system-ui, sans-serif; letter-spacing: -0.01em; color: #111827; gap: 9px; }
-.brand.plain i { width: 18px; height: 18px; border-radius: 5px; background: #2457c5; box-shadow: inset 0 0 0 4px #2457c5, inset 0 0 0 6px #fff; }
-[data-view="parent"] .side { padding: 16px 10px 12px; gap: 2px; }
-[data-view="parent"] .side .brand { padding: 4px 8px 16px; font-size: 15px; }
-[data-view="parent"] .side .label { font: 500 11.5px/1 var(--font); padding: 16px 8px 6px; }
-[data-view="parent"] .sidenav a { min-height: 32px; padding: 0 8px; gap: 9px; font-size: 13.5px; }
-[data-view="parent"] .sidenav a svg { color: var(--ink-3); }
-[data-view="parent"] .sidenav a[aria-current="page"] svg { color: var(--ink); }
-[data-view="parent"] .switch { border-radius: 8px; background: #eceef2; }
-[data-view="parent"] .switch button { min-height: 30px; border-radius: 6px; font: 500 13px/1 var(--font); color: var(--ink-2); }
-[data-view="parent"] .switch button[aria-pressed="true"] { color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 1px 1px rgba(17, 24, 39, 0.06); }
+.brand.plain { font: 900 20px/1 "Nunito Variable", system-ui, sans-serif; color: #1f2552; gap: 9px; }
 .app[data-layout="phone"][data-view="parent"] .switch button { min-height: 44px; }
-[data-view="parent"] .head { margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--line); }
-[data-view="parent"] .tag { background: #f1f3f6; color: #374151; }
-[data-view="parent"] .tag.miss { background: #fdecea; color: #a12a25; } [data-view="parent"] .tag.good { background: #e6f4ee; color: #1b6a4b; }
-[data-view="parent"] .tag.gold { background: #fdf3d7; color: #7a5200; } [data-view="parent"] .tag.demo { background: #f1f3f6; color: #4b5563; box-shadow: inset 0 0 0 1px var(--line); }
-[data-view="parent"] .tag.sink { background: #e8effc; color: #1e459e; }
-[data-view="parent"] .toast { background: #111827; border-radius: 8px; font: 400 13.5px/1.35 var(--font); }
-[data-view="parent"] .toast b { font-weight: 600; font-size: 14px; }
-[data-view="parent"] .toast .glyph { background: #1f2937; color: #fff; }
-[data-view="parent"] .tabs a svg { width: 20px; height: 20px; }
 .glyph.initial { font: 600 14px/1 var(--font); color: var(--ink-2); border-radius: 50%; }
 .tools-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .input.area { min-height: 0; height: auto; padding: 10px 12px; line-height: 1.45; resize: vertical; }

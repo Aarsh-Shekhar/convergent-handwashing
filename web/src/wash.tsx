@@ -1,4 +1,5 @@
 // Small pieces every wash list shares: how a wash's result and origin are worded.
+import type { Clip, WashSource } from "./api";
 import { ZONE_NAMES, type WashView } from "./api";
 
 /** What a wash missed, in words. "Nothing recognized" is never shown as six misses or as a perfect wash. */
@@ -16,8 +17,25 @@ export function MissedTags({ w, max = 2 }: { w: Pick<WashView, "stars" | "missed
 }
 
 /** Where a wash came from. Seeded and simulated washes are always marked. */
-export function SourceTag({ source }: { source: "station" | "demo" }) {
+export function SourceTag({ source }: { source: WashSource }) {
+  if (source === "recording") return <span className="tag clip-tag">Recorded clip</span>;
   return source === "station" ? <span className="tag sink">From the sink</span> : <span className="tag demo">Demo data</span>;
+}
+
+/** Clips someone placed next to this wash on the laptop. The station never uploads video, and the caption says so. */
+export function Clips({ clips }: { clips: Clip[] }) {
+  if (!clips.length) return null;
+  return (
+    <section className="card">
+      <h2 className="h2">Recording of this wash</h2>
+      <div className="clips">
+        {clips.map((c) => (
+          <figure className="clip" key={c.kind}><video src={`${c.url}#t=3`} controls muted loop playsInline preload="metadata" aria-label={c.label} /><figcaption>{c.label}</figcaption></figure>
+        ))}
+      </div>
+      <p className="note">Added by hand for the demo. The station sends numbers only and never uploads video.</p>
+    </section>
+  );
 }
 
 export const isDemoId = (washId: string) => washId.startsWith("demo-");

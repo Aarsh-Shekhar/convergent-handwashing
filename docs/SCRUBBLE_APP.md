@@ -48,6 +48,8 @@ which the two views replace. The name on screen is Scrubble. His build said Scru
 | Sync log and the newest wash record | `GET /api/v1/app/sync` |
 | Map levels and daily quests | `progression.adventure()`, `progression.quests()`, `GET /api/v1/app/adventure` |
 | Doctor contact (Extensions) | `GET` and `PUT /api/v1/app/care`, migration `0004_care.py` |
+| A recorded clip through the real pipeline, at the clip's speed | `scripts/replay_clip.py`, `PLAY_DEMO_WASH.command`, saved output `docs/demo/feed_demo18.json` |
+| Clips next to a wash (demo only, copied by hand) | `settings.clips_dir` (`runs/clips`), `GET /clips/<wash>.<kind>.mp4`, `clips` in wash detail |
 | Summary text, CSV, calendar file | `web/src/report.ts` (built in the browser, nothing is sent) |
 | Demo family, simulated wash | `scripts/seed_demo_family.py`, `scripts/send_test_wash.py` |
 
@@ -101,7 +103,7 @@ Run on 2026-11-24 in a Linux container. No camera, Pi, projector or sample video
 | Command | Result |
 | --- | --- |
 | `.venv/bin/ruff check src tests scripts` | All checks passed |
-| `.venv/bin/python -m pytest -q tests --deselect tests/unit/test_show_window.py` | 304 passed, 6 skipped, 4 deselected |
+| `.venv/bin/python -m pytest -q tests --deselect tests/unit/test_show_window.py` | 305 passed, 6 skipped, 4 deselected |
 | `cd web && npm run typecheck` | exit 0 |
 | `cd web && npm test` | 11 passed |
 | `cd web && npm run build` | exit 0 |

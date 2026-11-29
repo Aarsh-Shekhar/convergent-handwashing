@@ -144,7 +144,7 @@ test("a wash is followed live, lands in both views without a reload, and its num
   await page.goto("/station");
   const row = page.getByRole("row").filter({ hasText: "From the sink" }).first();
   await expect(row).toContainText(/\d+\.\d s/);
-  await expect(page.getByText("1 from the sink, 24 demo")).toBeVisible();
+  await expect(page.getByText("1 from the sink, 0 from a recorded clip, 24 demo")).toBeVisible();
   await page.getByText("See the actual record of the latest wash").click();
   await expect(page.locator("pre.record")).toContainText(record.wash_id);
   await expect(page.getByText("20 s total, 3 s per step")).toBeVisible();   // read from this real wash
@@ -184,7 +184,7 @@ test("switching child swaps every number in both views", async ({ page, request 
   await expect.poll(() => tile(page, "points")).toBe(leo + saved.reward_points);
   await page.goto("/washes");
   await expect(page.getByText(/Every wash recorded for Leo/)).toBeVisible();
-  await page.getByLabel("Child").selectOption({ label: "Mia" });
+  await page.getByRole("group", { name: "Child" }).getByRole("button", { name: "Mia", exact: true }).click();
   await expect(page.getByText(/Every wash recorded for Mia/)).toBeVisible();
   await page.goto("/kid");
   expect(await tile(page, "points")).toBe(mia);

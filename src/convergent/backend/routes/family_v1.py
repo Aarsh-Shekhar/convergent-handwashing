@@ -232,7 +232,7 @@ def sync_log(db: DbSession = Depends(get_db)) -> dict[str, Any]:
             "received": A._utc(r.created_utc).isoformat(), "lag_s": round((A._utc(r.created_utc) - A._utc(r.ended_utc)).total_seconds(), 1),
             "points": r.points, "bytes": len(json.dumps(r.record, separators=(",", ":")))} for r in rows[:25]]
     newest = next((r for r in rows if r.source == "station"), rows[0] if rows else None)
-    return {"total": len(rows), "from_station": sum(r.source == "station" for r in rows), "from_demo": sum(r.source == "demo" for r in rows),
+    return {"total": len(rows), "from_station": sum(r.source == "station" for r in rows), "from_demo": sum(r.source == "demo" for r in rows), "from_recording": sum(r.source == "recording" for r in rows),
             "log": log, "example": None if newest is None else {"wash_id": newest.wash_id, "source": newest.source, "record": newest.record}}
 
 

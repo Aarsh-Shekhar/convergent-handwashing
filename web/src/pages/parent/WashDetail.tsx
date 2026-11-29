@@ -3,7 +3,7 @@ import { send, useApi, ZONE_MOVES, ZONE_NAMES, ZONES, type ApiError, type WashDe
 import { WashHands, zoneState } from "../../components/HandFigure";
 import { Button, EmptyState, InlineError, PageHead, Pending, Stars } from "../../components/ui";
 import { go } from "../../router";
-import { clock, SourceTag, when } from "../../wash";
+import { Clips, clock, SourceTag, when } from "../../wash";
 
 /** The zone to practise next: the least-washed one. None when everything reached its full time. */
 export function weakest(w: Pick<Detail, "coverage">): Zone | null {
@@ -53,6 +53,8 @@ export default function WashDetail({ id }: { id: string }) {
         <div className="kpi"><dt>Earned</dt><dd>{w.reward_points}<small>points</small></dd><p>{w.capped ? "Daily goal was already met" : `${w.zaps} zaps`}</p></div>
       </dl>
 
+      {w.clips.length > 0 && <div style={{ marginBottom: 16 }}><Clips clips={w.clips} /></div>}
+
       <div className="grid2">
         <section className="card">
           <h2 className="h2">How the score adds up</h2>
@@ -99,7 +101,7 @@ export default function WashDetail({ id }: { id: string }) {
             <h2 className="h2">How this wash got here</h2>
             <div className="rows">
               <div className="row"><span className="grow">Washing ended at the sink</span><span className="value num">{clock(w.ended)}</span></div>
-              <div className="row"><span className="grow">Saved in the app</span><span className="value num">{clock(w.received)} ({w.lag_s < 90 ? `${w.lag_s.toFixed(1)} s later` : "loaded later"})</span></div>
+              <div className="row"><span className="grow">Saved in the app</span><span className="value num">{clock(w.received)} ({w.lag_s < 90 ? `${Math.max(0, w.lag_s).toFixed(1)} s later` : "loaded later"})</span></div>
               <div className="row"><span className="grow">Recognizer{w.soap_seen !== null ? ", lather check" : ""}</span><span className="value">{w.model?.version && w.model.version !== "demo" ? `v${w.model.version}` : "–"}{w.soap_seen !== null ? (w.soap_seen ? ", lather seen" : ", no lather seen") : ""}</span></div>
             </div>
             <p className="mono" style={{ marginTop: 8 }}>Wash ID {w.wash_id}</p>

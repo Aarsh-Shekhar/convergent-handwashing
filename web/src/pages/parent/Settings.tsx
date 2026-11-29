@@ -1,3 +1,4 @@
+import { Creature } from "../../components/Creature";
 import { useEffect, useState, type FormEvent } from "react";
 import { send, setParentToken, useApi, type ApiError, type Child, type ParentState, type Routine, type Settings as S, type Station } from "../../api";
 import { Icon } from "../../components/icons";
@@ -68,7 +69,7 @@ export default function Settings() {
                 </form>
                 {kids?.map((k) => (
                   <div className="row" key={k.id}>
-                    <span className="glyph initial" aria-hidden="true">{k.name.slice(0, 1).toUpperCase()}</span>
+                    <Creature id={k.buddy} size={38} />
                     <span className="grow"><span className="name">{k.name}</span><span className="sub">Age {k.age_band}{k.active ? ", showing now" : ""}</span></span>
                     <button type="button" className="icon-btn" aria-label={`Edit ${k.name}`} onClick={() => setSheet(k)}><Icon name="pencil" size={18} /></button>
                     <button type="button" className="icon-btn" aria-label={`Remove ${k.name}`} onClick={() => guarded({ remove: k })}><Icon name="trash" size={18} /></button>

@@ -6,6 +6,8 @@ Real parent accounts come later (see docs/PARENT_APP.md).
 
 from __future__ import annotations
 
+import glob
+import re
 import time
 from datetime import UTC, datetime
 from typing import Any, Literal
@@ -21,6 +23,7 @@ from convergent.backend.auth import require_write
 from convergent.backend.routes.api_v1 import API_VERSION, get_db
 from convergent.backend.services import family as F
 from convergent.backend.services import parent_app as A
+from convergent.common.config import load_settings, resolve_path
 from convergent.common.logging import get_logger
 from convergent.communication.protocol import make_message
 from convergent.scoring import progression as P
@@ -136,7 +139,8 @@ def home(db: DbSession = Depends(get_db)) -> dict[str, Any]:
 @router.get("/api/v1/app/washes")
 def list_washes(db: DbSession = Depends(get_db)) -> list[dict[str, Any]]:
     s = A.settings(db)
-    return [_view(w, s) for w in reversed(A.washes(db))]
+    source = {r.wash_id: r.source for r in A.wash_rows(db)}
+    return [{**_view(w, s), "source": source.get(w.wash_id, "station")} for w in reversed(A.washes(db))]
 
 
 @router.get("/api/v1/app/washes/{wash_id}")
@@ -155,7 +159,19 @@ def wash_detail(wash_id: str, db: DbSession = Depends(get_db)) -> dict[str, Any]
             "received": A._utc(row.created_utc).isoformat(), "model": (rec.get("models") or {}).get("temporal_v2"),
             "high_fived": None if fived is None else fived.isoformat(), "steps": steps,
             "time_points": round(w.points - sum(st["points"] for st in steps), 1), "started": rec["started_utc"],
-            "lag_s": round((A._utc(row.created_utc) - w.ended).total_seconds(), 1)}
+            "lag_s": round((A._utc(row.created_utc) - w.ended).total_seconds(), 1), "clips": _clips(wash_id)}
+
+
+CLIP_LABELS = {"sink": "At the sink", "screen": "What the station saw", "side": "Second angle"}
+
+
+def _clips(wash_id: str) -> list[dict[str, str]]:
+    """Video clips someone placed next to this wash on the laptop (never uploaded by the station)."""
+    folder = resolve_path(load_settings().clips_dir)
+    if not re.fullmatch(r"[A-Za-z0-9_.-]{1,120}", wash_id) or not folder.is_dir():
+        return []
+    found = {f.name.removeprefix(wash_id + ".").removesuffix(".mp4"): f.name for f in folder.glob(f"{glob.escape(wash_id)}.*.mp4")}
+    return [{"kind": k, "label": CLIP_LABELS[k], "url": f"/clips/{found[k]}"} for k in CLIP_LABELS if k in found]
 
 
 @router.delete("/api/v1/app/washes", dependencies=[Depends(require_parent)])

@@ -23,7 +23,7 @@ from convergent.backend.routes.family_v1 import router as family_router
 from convergent.backend.routes.ws_v1 import router as ws_router
 from convergent.backend.services.family import ParentSessions
 from convergent.backend.ws import Hub, jsonable
-from convergent.common.config import Settings, load_settings
+from convergent.common.config import Settings, load_settings, resolve_path
 from convergent.common.logging import configure_logging, get_logger
 
 log = get_logger(__name__)
@@ -84,6 +84,8 @@ def _serve_web(app: FastAPI) -> None:
     from fastapi.staticfiles import StaticFiles
 
     app.mount("/assets", StaticFiles(directory=WEB_DIST / "assets"), name="web-assets")
+    # clips placed next to a wash by hand (scripts/replay_clip.py); FileResponse answers range requests so the video can seek
+    app.mount("/clips", StaticFiles(directory=resolve_path(load_settings().clips_dir), check_dir=False), name="clips")
 
     @app.get("/{path:path}", include_in_schema=False)
     def _web(path: str) -> FileResponse:

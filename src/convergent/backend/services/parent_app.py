@@ -221,7 +221,7 @@ def add_wash(db: DbSession, rec: WashRecord, now: datetime | None = None) -> tup
     w.zaps = P.zaps_for(w, before, s.timezone, s.daily_goal)
     w.reward_points = P.points_for(w, before, s.timezone, s.daily_goal)
     kid = scope(db)
-    source = "demo" if rec.quality.get("demo") or rec.wash_id.startswith("demo-") else "station"
+    source = "demo" if rec.quality.get("demo") or rec.wash_id.startswith("demo-") else "recording" if rec.quality.get("replay") else "station"
     db.add(m.WashRow(wash_id=w.wash_id, child_id=kid, session_id=rec.session_id, ended_utc=ended,
                      stars=w.stars, points=w.points, finished=w.finished, steps_done=w.steps_done, zaps=w.zaps,
                      reward_points=w.reward_points, source=source, seconds=dict(rec.seconds), record=body, created_utc=utc_now()))

@@ -1,3 +1,4 @@
+import { Creature, germFor } from "../../components/Creature";
 import { useState } from "react";
 import { useApi, type Home, type Insights, type RewardsPage, type Station, type WashView } from "../../api";
 import { DayBars, ScoreLine } from "../../components/charts";
@@ -55,7 +56,7 @@ export default function Overview() {
       )}
 
       {!ins ? <Pending error={error} retry={reload} blocks={3} /> : ins.n === 0 && !washes?.length ? (
-        <EmptyState title="No washes yet" action={<Button onClick={() => go("/station")}>See how washes arrive</Button>}>
+        <EmptyState title="No washes yet" creature="bubbles" action={<Button onClick={() => go("/station")}>See how washes arrive</Button>}>
           When the station at the sink finishes a wash, it shows up here within a few seconds.
         </EmptyState>
       ) : (
@@ -82,11 +83,11 @@ export default function Overview() {
                 {weakest.length > 0 && (
                   <table className="data" style={{ marginTop: 12 }}>
                     <thead><tr><th>Least scrubbed</th><th className="r">Avg time</th><th className="r">Missed</th></tr></thead>
-                    <tbody>{weakest.map((z) => <tr key={z.zone}><td>{z.name}</td><td className="r">{Math.round(z.coverage! * 100)}%</td><td className="r">{z.missed} of {z.n}</td></tr>)}</tbody>
+                    <tbody>{weakest.map((z) => <tr key={z.zone}><td><span className="zone-cell"><Creature id={germFor(z.zone)} size={28} />{z.name}</span></td><td className="r">{Math.round(z.coverage! * 100)}%</td><td className="r">{z.missed} of {z.n}</td></tr>)}</tbody>
                   </table>
                 )}
                 {weakest[0] && weakest[0].missed > 0 && (
-                  <p className="tip-line"><b>Coaching tip.</b> {weakest[0].name} were skipped in {pct(weakest[0].missed, weakest[0].n)} of washes. Try saying "{weakest[0].name} next!" while they scrub.</p>
+                  <p className="tip-line"><Creature id="bubbles" size={40} /><span><b>Coaching tip.</b> {weakest[0].name} were skipped in {pct(weakest[0].missed, weakest[0].n)} of washes. Try saying "{weakest[0].name} next!" while they scrub.</span></p>
                 )}
               </section>
               <section className="card">
@@ -121,7 +122,7 @@ export function WashTable({ washes }: { washes: WashView[] }) {
             <td className="r wide-only">{Math.round(w.seconds_total)} s</td>
             <td className="r wide-only">{w.steps_done} / 7</td>
             <td><span className="tags"><MissedTags w={w} max={1} /></span></td>
-            <td className="wide-only"><SourceTag source={isDemoId(w.wash_id) ? "demo" : "station"} /></td>
+            <td className="wide-only"><SourceTag source={w.source ?? (isDemoId(w.wash_id) ? "demo" : "station")} /></td>
           </tr>
         ))}
       </tbody>

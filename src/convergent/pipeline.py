@@ -323,7 +323,8 @@ class Pipeline:
                 started_utc=stamp(self._wash_wall), ended_utc=stamp(self._wash_wall + timedelta(seconds=duration)), duration_s=round(duration, 2),
                 seconds={st.technique: round(st.seconds, 2) for st in score.steps}, score=score, soap_seen=None if soap is None else bool(soap.seen),
                 quality={"frames": frames, "fps": round(frames / max(duration, 1e-6), 1), "no_hand_share": round(lost / frames, 3),
-                         "two_hand_share": round(two / frames, 3), "light_fix": cfg.tracker.light_fix, "green_only": cfg.projector.graphics.green_only},
+                         "two_hand_share": round(two / frames, 3), "light_fix": cfg.tracker.light_fix, "green_only": cfg.projector.graphics.green_only,
+                         **({"replay": True} if cfg.source.kind == "video" else {})},  # a recorded clip run through the pipeline, not the live camera
                 models={k: v for k, v in self.model_versions().items() if k in ("temporal_v2", "tracker")})
             self.wash_records.append(record)
             if self._results_dir is not None:

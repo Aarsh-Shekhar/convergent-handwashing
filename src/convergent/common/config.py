@@ -310,6 +310,7 @@ class Settings(BaseSettings):
     log_backup_count: int = 5
     allow_unauthenticated_reads: bool = True
     retain_raw_video: bool = False
+    clips_dir: str = "runs/clips"  # optional video clips shown next to a wash (<wash_id>.<label>.mp4), copied there by hand or by scripts/replay_clip.py. The station never uploads video
     demo_mode: bool = False  # a throwaway demo family: the app shows a "Demo" mark and the demo reset is allowed
 
     @property

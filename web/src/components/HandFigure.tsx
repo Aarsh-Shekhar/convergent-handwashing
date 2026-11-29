@@ -3,7 +3,6 @@
 // a share from 0 to 100% in the grown-up heatmap.
 import { useId, type ReactElement } from "react";
 import { ZONE_NAMES, ZONES, type Zone } from "../api";
-import { useMode } from "../mode";
 
 export type ZoneState = "washed" | "partly" | "missed" | "unknown";
 export function zoneState(cover: number | undefined | null, recognized: boolean): ZoneState {
@@ -52,7 +51,7 @@ function Hand({ side, fill, hatched, hatch, plain }: { side: "palm" | "back"; fi
 /** Both sides of a hand. `summary` is read by screen readers in place of the drawing. */
 export function HandFigure({ fill, hatched = () => false, summary }: { fill: (z: Zone) => string; hatched?: (z: Zone) => boolean; summary: string }) {
   const hatch = useId();
-  const plain = useMode().view === "parent";
+  const plain = false;
   return (
     <figure className="hands" role="img" aria-label={summary}>
       <svg width="0" height="0" style={{ position: "absolute" }} aria-hidden="true">

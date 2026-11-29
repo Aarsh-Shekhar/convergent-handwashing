@@ -3,6 +3,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useLive } from "./live";
 
+/** station = live at the sink. recording = a recorded clip run through the same pipeline. demo = made up. */
+export type WashSource = "station" | "recording" | "demo";
+export type Clip = { kind: "sink" | "screen" | "side"; label: string; url: string };
 export type Zone = "palms" | "between_fingers" | "thumbs" | "nails" | "backs" | "wrists";
 export const ZONES: Zone[] = ["palms", "between_fingers", "thumbs", "nails", "backs", "wrists"];
 export const ZONE_NAMES: Record<Zone, string> = {
@@ -24,11 +27,11 @@ export type Boss = { germ: string; zone: Zone; done: number; target: number; won
 export type WashView = {
   wash_id: string; ended: string; day: string; time: string; label: string;
   stars: number; points: number; finished: boolean; steps_done: number; zaps: number; reward_points: number; capped: boolean; seconds_total: number;
-  coverage: Record<Zone, number>; missed: Zone[];
+  coverage: Record<Zone, number>; missed: Zone[]; source?: WashSource;
 };
 export type WashDetail = WashView & {
   seconds: Record<string, number>; duration_s: number; soap_seen: boolean | null; step_min_s: number; total_min_s: number;
-  steps_required: number; session_id: string; source: "station" | "demo"; received: string;
+  steps_required: number; session_id: string; source: WashSource; received: string; clips: Clip[];
   model: { version?: string } | null; high_fived: string | null;
   steps: { technique: string; name: string; seconds: number; done: boolean; points: number }[]; time_points: number; started: string; lag_s: number;
 };
@@ -90,9 +93,9 @@ export type Insights = {
   by_time: { block: string; from_hour: number; to_hour: number; washes: number; avg_score: number | null }[];
 };
 export type SyncLog = {
-  total: number; from_station: number; from_demo: number;
-  log: { wash_id: string; session_id: string; source: "station" | "demo"; ended: string; received: string; lag_s: number; points: number; bytes: number }[];
-  example: { wash_id: string; source: "station" | "demo"; record: Record<string, unknown> } | null;
+  total: number; from_station: number; from_demo: number; from_recording: number;
+  log: { wash_id: string; session_id: string; source: WashSource; ended: string; received: string; lag_s: number; points: number; bytes: number }[];
+  example: { wash_id: string; source: WashSource; record: Record<string, unknown> } | null;
 };
 export type ParentState = { pin_set: boolean; unlocked: boolean };
 

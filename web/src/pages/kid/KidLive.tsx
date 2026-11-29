@@ -25,7 +25,7 @@ export default function KidLive() {
       {stage === "result" && saved ? (
         <section className="card result" key={saved.wash_id}>
           <Creature id={saved.missed.length && saved.stars ? germFor(saved.missed[0]) : "bubbles"} size={110} />
-          <h1>{saved.stars === 0 ? "No scrubbing seen" : saved.missed.length ? "Great scrub!" : "Perfect scrub!"}</h1>
+          <h1>{saved.stars === 0 ? "No scrubbing seen" : saved.missed.length === 0 ? "Perfect scrub!" : saved.stars >= 3 ? "Great scrub!" : "Good start!"}</h1>
           <Stars n={saved.stars} size={30} />
           <div className="big num">{saved.points}<small>points</small></div>
           <p className="lede">

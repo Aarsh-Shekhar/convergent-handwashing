@@ -1,4 +1,5 @@
 // One wash, for the kid: stars, the hands, and the one thing to try next time.
+import { SourceTag } from "../../wash";
 import { useApi, ZONE_MOVES, ZONE_NAMES, type WashDetail } from "../../api";
 import { Creature, germFor } from "../../components/Creature";
 import { WashHands } from "../../components/HandFigure";
@@ -28,7 +29,7 @@ export default function KidWash({ id }: { id: string }) {
             {w.reward_points > 0 && <span className="tag gold">+{w.reward_points} reward points</span>}
             {w.zaps > 0 && <span className="tag gold">+{w.zaps} zaps</span>}
             {w.capped && <span className="tag">Daily goal done. More tomorrow</span>}
-            {w.source === "demo" && <span className="tag demo">Demo data</span>}
+            {w.source !== "station" && <SourceTag source={w.source} />}
           </div>
           {w.high_fived && <p className="banner" style={{ marginTop: 6 }}>Your grown-up gave you a high-five!</p>}
         </section>

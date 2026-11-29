@@ -7,7 +7,7 @@ Shared rules: `styles/app.css`. Per view: `styles/kid.css`, `styles/parent.css`.
 
 | Switch | Where | What it does |
 | --- | --- | --- |
-| Kid / Grown-up | side bar on desktop, top bar on phone | Kid = every route under `/kid`. Grown-up = everything else. Going to Grown-up asks for the parent PIN if one is set. |
+| Kid / Grown-up | side bar (kid) or top bar (grown-up) on desktop, top bar on phone | Kid = every route under `/kid`. Grown-up = everything else. Going to Grown-up asks for the parent PIN if one is set. |
 | Phone / Desktop | same place, only on a wide screen | Desktop = side bar and wide pages. Phone = the same app inside a phone frame (an iframe of the same URL). Saved in the browser. A real phone always gets the phone layout. |
 
 ## Look
@@ -18,8 +18,11 @@ read as plain. This one sits between them.
 - Kid view: the night-ocean world of the first version (blue at the top, indigo below) with the flat panels of
   the second. Gold marks what can be pressed. Nunito, 16 px corners, buttons with a 3 px darker edge. No gloss,
   no glow, no glass.
-- Grown-up view: no characters and no game colour. Inter, white, cool grey hairlines, 8 px corners, one blue.
-  Plain wordmark. The hand heatmap is flat cells split by white gaps. Numbers use tabular figures.
+- Grown-up view (fourth pass, 2026-11-28): the same Scrubble world in daylight. The plain grey version read as a
+  template, and dropping the characters made it a different product. Now: a white top bar, an ocean-blue family
+  band with a tab and buddy avatar for each child and Bubbles with today's count, white rounded cards on a pale
+  blue page, Nunito headings and figures, Inter for tables. Each headline figure has its own colour. Germs sit
+  next to the zones they hide on. The hand heatmap is the outlined hand again, in one blue ramp.
 - Germ art and the Phizzy material (names, zones, the story) are unchanged.
 - Status is never colour alone: every state has a word or an icon next to it.
 
@@ -63,6 +66,8 @@ Written so a judge can follow it without help. Top to bottom:
 - The station status reflects messages that arrived, nothing else.
 - Every chart has its numbers in a table or a sentence next to it. Heatmap cells show "washed in 9 of 12".
 - Levels, chests and quests are worked out from saved washes. They give no extra zaps or points.
+- A wash that came from a recorded clip run through the pipeline is tagged "Recorded clip", never "From the sink".
+  Clips shown next to it were copied there by hand, and the caption says the station never uploads video.
 - Extensions: the app sends nothing by itself. Items that need a partner are in a separate table, each tagged "Not built".
 - The heatmap uses one blue from light to dark. Charts with one series have no legend.
 

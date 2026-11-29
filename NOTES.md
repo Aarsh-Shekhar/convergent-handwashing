@@ -47,6 +47,12 @@ Parked: motion sensor wake-up. The camera already starts washes (`--auto-wash`).
 
 ## Log
 
+### 2026-11-28: pitch demo with the recorded sink wash, grown-up view redrawn (Aarsh)
+
+- Hardware clips from the prototype (18 s, three views) run through the pipeline: overhead phone clip gives palm to palm 2.8 s, back of hand 5.8 s, 32 points, 1 star. The station's own screen recording gives nothing (10 fps, no step named). So recognition from the faucet camera is still the open problem.
+- `scripts/replay_clip.py` plays a clip through the pipeline into the app at the clip's speed, or plays back the saved output (`docs/demo/feed_demo18.json`). Such washes are tagged "Recorded clip". `PLAY_DEMO_WASH.command` does it for the demo.
+- Grown-up view redrawn with the characters and brand colours (family band with child tabs). Tests: pytest 305, vitest 11, Playwright 20.
+
 ### 2026-11-26: Andrew's app and the two-view app merged, now on `main` (Aarsh)
 
 - `main` had Andrew's single-view parent app (PR 2). `scrubble-companion` had the two-view app on the same backend. They are now one: the two views are the base and every screen of his has a place in them. The table is in `docs/SCRUBBLE_APP.md`.

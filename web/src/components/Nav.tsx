@@ -6,7 +6,10 @@ import { useMode, type View } from "../mode";
 import { useParentGate } from "../parent";
 import { go, Link } from "../router";
 import { send } from "../api";
+import { type Home } from "../api";
+import { Creature } from "./Creature";
 import { Icon, type IconName } from "./icons";
+import { StationStatus } from "./ui";
 
 type Item = readonly [path: string, icon: IconName, label: string];
 export const KID_NAV: readonly Item[] = [["/kid", "home", "Home"], ["/kid/live", "live", "Live"], ["/kid/map", "map", "Map"], ["/kid/germs", "germ", "Germs"], ["/kid/rewards", "gift", "Rewards"]];
@@ -25,7 +28,7 @@ export function currentItem(path: string, view: View): string {
 /** The kid view carries the mascot. The grown-up view and the preview bar carry a plain wordmark. */
 export function Brand({ plain }: { plain?: boolean }) {
   const { view } = useMode();
-  if (plain || view === "parent") return <span className="brand plain"><i aria-hidden="true" />Scrubble</span>;
+  if (plain && view === "parent") return <span className="brand plain"><img src={bubbles} alt="" width={30} height={23} />Scrubble</span>;
   return <span className="brand"><img src={bubbles} alt="" width={30} height={23} />Scrubble</span>;
 }
 
@@ -104,5 +107,55 @@ export function SideBar({ path }: { path: string }) {
       <div className="label">Preview as</div>
       <DeviceSwitch />
     </aside>
+  );
+}
+
+
+/** Grown-up view on a wide screen: one bar across the top. */
+export function TopBar({ path }: { path: string }) {
+  const current = currentItem(path, "parent");
+  return (
+    <header className="topbar">
+      <Brand />
+      <nav className="topnav" aria-label="Main">
+        {[...PARENT_NAV, PARENT_MORE[0]].map(([to, icon, label]) => (
+          <Link key={to} to={to} aria-current={current === to ? "page" : undefined}><Icon name={icon} size={17} />{label}</Link>
+        ))}
+      </nav>
+      <Link to="/settings" className="icon-btn" aria-label="Settings" aria-current={current === "/settings" ? "page" : undefined}><Icon name="gear" size={20} /></Link>
+      <ViewSwitch />
+      <DeviceSwitch />
+    </header>
+  );
+}
+
+/** The band under the bar: the family, a tab for each child, and Bubbles with today's count. Picking a tab picks whose washes every page shows. */
+export function FamilyBand() {
+  const { data: kids } = useApi<Child[]>("/api/v1/app/children");
+  const { data: home } = useApi<Home>("/api/v1/app/home");
+  const { refresh } = useLive();
+  const active = kids?.find((k) => k.active);
+  return (
+    <section className="band" aria-label="Family">
+      <div className="band-in">
+        <div>
+          <p className="who">{home?.parent_name ? `${home.parent_name}'s family` : "Your family"}<small>Pick a child to see their washes</small></p>
+          <div className="kidtabs" role="group" aria-label="Child">
+            {(kids ?? []).map((k) => (
+              <button type="button" key={k.id} className="kidtab" aria-pressed={k.active} onClick={() => { if (!k.active) send("POST", `/api/v1/app/children/${k.id}/activate`).then(refresh, refresh); }}>
+                <span className="ava"><Creature id={k.buddy} size={44} /></span>{k.name}
+              </button>
+            ))}
+            <button type="button" className="kidtab add" onClick={() => go("/settings")}><span className="ava"><Icon name="plus" size={22} /></span>Add child</button>
+          </div>
+        </div>
+        <div className="side-note">
+          {home && active && (
+            <p className="bubble"><b>{active.name}: {home.today} of {home.goal} washes today</b>{home.streak > 0 ? `${home.streak}-day streak. ` : ""}<StationStatus /></p>
+          )}
+          <Creature id={active?.buddy ?? "bubbles"} size={104} className="mascot" bob />
+        </div>
+      </div>
+    </section>
   );
 }
