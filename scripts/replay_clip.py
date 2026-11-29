@@ -40,6 +40,7 @@ def main() -> int:
     ap.add_argument("--url", default="http://127.0.0.1:8010")
     ap.add_argument("--fast", action="store_true", help="do not wait between frames")
     ap.add_argument("--speed", type=float, default=1.0, help="play faster than the clip (2 = twice as fast). The app shows the clip at the same speed and says so")
+    ap.add_argument("--label-speed", type=float, help="the speed to print on the screen, when the screen recording itself will be sped up afterwards")
     ap.add_argument("--save-feed", help="also write every live message and the wash record to this file")
     ap.add_argument("--feed", help="do not run the pipeline: send a file written by --save-feed, with its timing")
     args = ap.parse_args()
@@ -60,7 +61,7 @@ def main() -> int:
         """Copy the clip where the app can play it while it is analysed, and say so in every live message."""
         clips.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(args.video, clips / f"{session_id}.live.mp4")  # the clip being analysed (the view from above)
-        return {"url": f"/clips/{session_id}.live.mp4", "rate": args.speed}
+        return {"url": f"/clips/{session_id}.live.mp4", "rate": args.speed, "shown_rate": args.label_speed or args.speed}
 
     if args.feed:
         return play_feed(client, json.loads(Path(args.feed).read_text(encoding="utf-8")), keep_clips, show, args.speed)

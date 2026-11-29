@@ -53,6 +53,8 @@ Parked: motion sensor wake-up. The camera already starts washes (`--auto-wash`).
 - Map: tapping a place flies the camera into it. `/kid/map?zoom=<place>` does it on arrival, used after a wash opens a place.
 - Grown-up Overview: the week in plain words, a 30-day calendar where a parent marks sick days (kept per child, listed in the doctor summary), routines kept (a wash within an hour of the routine's time).
 - Kid side shows the overhead clip. `replay_clip.py --feed` no longer loads the models, so it starts at once.
+- Screens now open at once from the last answer for each path and load fresh numbers behind it (`useApi` in `web/src/api.ts`; any write empties it). Soft screen and dress-up transitions.
+- Demo video lesson: the screen recorder on a 2-core machine stretched time by about 1.18x, which made the app look slow. The capture is now done at half speed and re-timed to real speed.
 - Tests: pytest 308, vitest 14, Playwright 21.
 
 ### 2026-11-28: pitch demo with the recorded sink wash, grown-up view redrawn (Aarsh)

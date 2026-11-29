@@ -59,7 +59,7 @@ export default function KidLive() {
         </section>
       ) : (
         <div className="stack">
-          {live?.clip && <ClipPlayer url={live.clip.url} rate={live.clip.rate} label="Camera at the sink" note={`Recorded clip${live.clip.rate !== 1 ? `, ${live.clip.rate}x speed` : ""}`} />}
+          {live?.clip && <ClipPlayer url={live.clip.url} rate={live.clip.rate} label="Camera at the sink" note={`Recorded clip${(live.clip.shown_rate ?? live.clip.rate) !== 1 ? `, ${live.clip.shown_rate ?? live.clip.rate}x speed` : ""}`} />}
           <section className="card live-now">
             <Ring value={(score?.total_s ?? 0) / goal} size={108} stroke={12} color="var(--blue)" label={`${Math.round(score?.total_s ?? 0)} of ${goal} seconds`}>
               <div><b className="num" style={{ font: "900 24px/1 var(--font)" }}>{Math.round(score?.total_s ?? 0)}s</b><div className="muted">of {goal}s</div></div>

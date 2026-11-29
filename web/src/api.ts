@@ -127,8 +127,11 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
   }
   return r.json() as Promise<T>;
 }
+// The last answer for each path, so a screen opened again shows at once and then quietly loads the fresh numbers.
+// Any write empties it (the active child, a reward or a setting may have changed what every path returns).
+const seen = new Map<string, unknown>();
 export const send = <T,>(method: "POST" | "PUT" | "DELETE", path: string, body?: unknown) =>
-  api<T>(path, { method, body: body === undefined ? undefined : JSON.stringify(body) });
+  api<T>(path, { method, body: body === undefined ? undefined : JSON.stringify(body) }).then((d) => { seen.clear(); return d; });
 
 /**
  * Load a page's data. It loads again when the station saves a wash, when the active child changes,
@@ -137,14 +140,14 @@ export const send = <T,>(method: "POST" | "PUT" | "DELETE", path: string, body?:
 /** `path` null = nothing to load yet. */
 export function useApi<T>(path: string | null) {
   const { epoch } = useLive();
-  const [data, setData] = useState<T | null>(null);
+  const [data, setData] = useState<T | null>(() => (path !== null && seen.has(path) ? seen.get(path) as T : null));
   const [error, setError] = useState<ApiError | null>(null);
   const seq = useRef(0);
   const load = useCallback(() => {
     const mine = ++seq.current;
     if (path === null) { setData(null); return; }
     api<T>(path).then(
-      (d) => { if (mine === seq.current) { setData(d); setError(null); } },
+      (d) => { seen.set(path, d); if (mine === seq.current) { setData(d); setError(null); } },
       (e: ApiError) => { if (mine === seq.current) setError(e); },
     );
   }, [path]);

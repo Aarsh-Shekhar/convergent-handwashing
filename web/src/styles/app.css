@@ -256,3 +256,11 @@ pre.record.printable { white-space: pre-wrap; max-height: none; font-size: 12.5p
 .opened.kid { grid-template-columns: auto minmax(0, 1fr); padding: 14px; }
 .opened.kid .btn { grid-column: 1 / -1; width: 100%; min-height: 46px; font-size: 17px; }
 .opened.kid .txt b { font-size: 24px; }
+
+/* ---------- screens arrive softly, and things the buddy puts on pop into place ---------- */
+main > .page { animation: page-in 0.16s ease-out both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(5px); } }
+.buddy-wear > svg > g { transform-box: fill-box; transform-origin: center; animation: wear-on 0.22s cubic-bezier(0.2, 1.5, 0.4, 1) both; }
+@keyframes wear-on { from { transform: scale(0.4); opacity: 0; } }
+.wear, .move, .kidtab, .tabs a, .sidenav a, .topnav a { transition: background-color 0.12s, border-color 0.12s, color 0.12s; }
+.wear:active, .move:active, .home-tile:active, .tabs a:active { transform: scale(0.96); }
