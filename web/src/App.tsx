@@ -90,16 +90,6 @@ function useFirstLoad() {
   }, []);
 }
 
-/** The opening screen: the mascot and the name for a moment while the first numbers load. It never blocks a tap.
- *  Automated browsers skip it (so tests and screenshots see the app) unless `scrubble.splash` is set. */
-function Splash() {
-  const [show] = useState(() => {
-    try { return !sessionStorage.getItem("scrubble.opened") && (!navigator.webdriver || localStorage.getItem("scrubble.splash") === "1"); } catch { return false; }
-  });
-  useEffect(() => { try { sessionStorage.setItem("scrubble.opened", "1"); } catch { /* private mode */ } }, []);
-  if (!show) return null;
-  return <div className="splash" aria-hidden="true"><Creature id="bubbles" size={150} /><b>Scrubble</b><span>Wash. Zap. Win.</span></div>;
-}
 
 /** The phone layout inside a phone outline, for looking at it on a laptop. It is this same app in an iframe. */
 function PhonePreview({ path }: { path: string }) {
@@ -132,7 +122,6 @@ function Shell() {
   if (bare) return <div className="app bare" data-view="kid" data-layout={layout}><main><Screen path={path} /></main></div>;
   return (
     <div className="app" data-view={view} data-layout={layout}>
-      <Splash />
       {layout === "desktop" ? (view === "parent" ? <TopBar path={path} /> : <SideBar path={path} />) : (
         <header className="strip">
           <Brand />

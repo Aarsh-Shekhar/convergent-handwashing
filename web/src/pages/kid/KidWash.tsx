@@ -44,7 +44,7 @@ export default function KidWash({ id }: { id: string }) {
           {weak && (
             <section className="card boss">
               <Creature id={germFor(weak)} size={60} />
-              <p><b>Next time, get the {ZONE_NAMES[weak].toLowerCase()}.</b> {ZONE_MOVES[weak][0].toUpperCase() + ZONE_MOVES[weak].slice(1)}, and count to three.</p>
+              <p><b>Next time, {weak === "between_fingers" ? "scrub between the fingers" : `get the ${ZONE_NAMES[weak].toLowerCase()}`}.</b> {ZONE_MOVES[weak][0].toUpperCase() + ZONE_MOVES[weak].slice(1)}, and count to three.</p>
             </section>
           )}
         </div>

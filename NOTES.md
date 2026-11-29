@@ -49,7 +49,7 @@ Parked: motion sensor wake-up. The camera already starts washes (`--auto-wash`).
 
 ### 2026-11-29: design team's hi-fis folded in, parent tracking, faster demo (Aarsh)
 
-- 2026-11-29: Dress up is now a locker. Seven items in four tiers (Common, Rare, Epic, Legendary). Each opens from stars earned, germs caught or days in a row (`progression.WARDROBE`), and a locked item shows its goal and progress. Nothing is bought. The app also opens on a short Scrubble screen once per tab session (`Splash` in `web/src/App.tsx`, skipped in automated tests).
+- 2026-11-29: Dress up is now a locker. Seven items in four tiers (Common, Rare, Epic, Legendary). Each opens from stars earned, germs caught or days in a row (`progression.WARDROBE`), and a locked item shows its goal and progress. Nothing is bought.
 - From the design team's hi-fi board (kept our look): Dress up (`/kid/buddy`, hats, glasses, bow tie, scarf, crown; each opens from rewarded washes or days in a row, nothing is bought), pick a buddy including the germs, Learn to scrub (`/kid/learn`, the six moves with Mastered / Practicing / Needs practice from the last 14 days). Not taken: slow-mo how-to videos (none exist), germ skins for the projector, skipped-wash push alerts.
 - Map: tapping a place flies the camera into it. `/kid/map?zoom=<place>` does it on arrival, used after a wash opens a place.
 - Grown-up Overview: the week in plain words, a 30-day calendar where a parent marks sick days (kept per child, listed in the doctor summary), routines kept (a wash within an hour of the routine's time).
