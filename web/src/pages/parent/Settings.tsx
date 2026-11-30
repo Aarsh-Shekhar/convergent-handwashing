@@ -87,7 +87,7 @@ export default function Settings() {
                 {s.routines.map((r) => (
                   <div className="row" key={r.id}>
                     <button type="button" className="row grow" style={{ padding: 0, minHeight: 44, border: 0 }} onClick={() => setSheet({ routine: r })} aria-label={`Edit ${r.name}`}>
-                      <span className="grow"><span className="name">{r.name}</span><span className="sub">{r.time ? `Around ${pretty(r.time)}` : "Any time of day"}</span></span>
+                      <span className="clock" aria-hidden="true"><Icon name="clock" size={20} /></span><span className="grow"><span className="name">{r.name}</span><span className="sub">{r.time ? `Around ${pretty(r.time)}` : "Any time of day"}</span></span>
                     </button>
                     <Toggle on={r.on} label={`${r.name} routine`} onChange={(on) => setRoutines(s.routines.map((x) => (x.id === r.id ? { ...x, on } : x)))} />
                   </div>

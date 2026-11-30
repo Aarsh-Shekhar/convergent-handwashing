@@ -10,7 +10,7 @@ test.describe.configure({ mode: "serial" });
 
 const SCREENS: [name: string, path: string, landmark: string][] = [
   ["kid-home", "/kid", "Today's washes"], ["kid-live", "/kid/live", "Waiting for the station"], ["kid-map", "/kid/map", "Bubble Bay"],
-  ["kid-place", "/kid/map/germ_jungle", "Who lives here"], ["kid-buddy", "/kid/buddy", "Pick your buddy"], ["kid-learn", "/kid/learn", "Master all 6 moves"], ["kid-germs", "/kid/germs", "Boss of the week"], ["kid-rewards", "/kid/rewards", "Your points"],
+  ["kid-place", "/kid/map/germ_jungle", "Who lives here"], ["kid-buddy", "/kid/buddy", "Pick your buddy"], ["kid-learn", "/kid/learn", "Learn to scrub"], ["kid-progress", "/kid/progress", "Scrubble Score"], ["kid-germs", "/kid/germs", "Boss of the week"], ["kid-rewards", "/kid/rewards", "Your points"],
   ["parent-overview", "/", "Average score per day"], ["parent-washes", "/washes", "Every wash recorded for Mia"], ["parent-insights", "/insights", "Hand heatmap"],
   ["parent-rewards", "/rewards", "How points are earned"], ["parent-station", "/station", "What is never sent"], ["parent-extensions", "/extensions", "Share a summary"], ["parent-settings", "/settings", "Privacy"],
 ];
@@ -62,7 +62,7 @@ test("the two switches: kid or grown-up, phone or desktop", async ({ page }) => 
   const phone = page.frameLocator("iframe[title='Scrubble on a phone']");
   await expect(phone.getByRole("heading", { name: "Hi Mia!" })).toBeVisible();
   await expect(phone.locator(".app")).toHaveAttribute("data-layout", "phone");
-  await phone.getByRole("link", { name: "Germs" }).click();
+  await phone.getByRole("link", { name: "Germ-dex" }).click();
   await expect(phone.getByText("Boss of the week")).toBeVisible();
   await expect(page).toHaveURL(/\/kid\/germs$/);        // the outer address follows, so a reload stays on this screen
   await page.screenshot({ path: `${SHOTS}/switch-phone-preview.png` });
@@ -228,11 +228,11 @@ test("a grown-up adds a reward, and bad input cannot be saved", async ({ page })
 
 test("a germ is added to the collection with zaps", async ({ page }) => {
   await page.goto("/kid/germs");
-  const count = page.getByLabel(/of 8 germs collected/);
+  const count = page.getByLabel(/of 8 germs caught/);
   const had = Number((await count.textContent())!.split("/")[0]);
   await page.getByRole("button", { name: /Germ not met yet\. Hides on thumbs/ }).first().click();
   await page.getByRole("dialog", { name: "Not met yet" }).getByRole("button", { name: /Add for 50 zaps/ }).click();
-  await expect(count).toHaveText(`${had + 1}/8`);
+  await expect(count).toHaveText(`${had + 1} / 8 caught`);
   await page.getByRole("button", { name: /^Prickle, zapped/ }).click();
   await expect(page.getByRole("dialog", { name: "Prickle" })).toContainText("most often missed");
   await page.keyboard.press("Escape");
@@ -458,9 +458,12 @@ test("design team's pages: dress up the buddy, learn the moves, and the parent's
   await page.screenshot({ path: `${SHOTS}/flow-10-dress-up.png` });
 
   await page.goto("/kid/learn");
-  await page.getByRole("radio", { name: /Palms/ }).click();
-  await expect(page.locator(".how")).toContainText("Rub palm on palm for 3 seconds");
-  await expect(page.locator(".how")).toContainText(/You scrubbed it fully in \d+ of your last \d+ washes/);
+  await page.getByRole("radiogroup", { name: "The six scrub moves" }).getByRole("radio", { name: /Palms/ }).click();
+  await expect(page.locator(".fg-how")).toContainText("Rub palm on palm and count to three");
+  await expect(page.locator(".fg-how")).toContainText(/(Missed palms in \d+ of the last \d+ washes|Scrubbed in every one of the last \d+ washes)/);
+  await page.getByRole("tab", { name: "Back side" }).click();
+  await page.getByRole("radio", { name: /^Backs/ }).first().click();
+  await expect(page.locator(".fg-how")).toContainText("Backs");
 
   // the map flies into a place before opening it
   await page.goto("/kid/map?zoom=germ_jungle");

@@ -1,7 +1,11 @@
-import { useState } from "react";
-import { send, useApi, ZONE_MOVES, ZONE_NAMES, type Adventure, type Child, type Home, type Quest, type WeekProgress } from "../../api";
+import { send, useApi, ZONE_MOVES, ZONE_NAMES, type Adventure, type Child, type Home, type Insights, type Quest, type WeekProgress } from "../../api";
+import { Delta, Hex } from "../../components/board";
+import { ViewSwitch } from "../../components/Nav";
+import { plainSummary } from "../../tracking";
 import { BayScene } from "../../art/scenes";
+import { useState } from "react";
 import { Buddy, Creature, germFor } from "../../components/Creature";
+import { Ring } from "../../components/ui";
 import { Icon } from "../../components/icons";
 import { Bar, Button, EmptyState, Pending, Stars } from "../../components/ui";
 import { GERM_NAMES } from "../../germs";
@@ -23,6 +27,7 @@ export default function KidHome() {
   const { refresh } = useLive();
   const { stage } = useWashStage();
   const { layout } = useMode();
+  const { data: ins } = useApi<Insights>("/api/v1/app/insights?days=7");
   const [poked, setPoked] = useState(0);
   const kid = h?.child;
   const todayIdx = (new Date().getDay() + 6) % 7;
@@ -31,14 +36,10 @@ export default function KidHome() {
 
   return (
     <div className="page">
-      <section className="scene">
-        <BayScene wide={layout === "desktop"} />
-        <h1>Hi {kid?.name ?? "there"}!</h1>
-        <p role="status">{poked > 0 ? TIPS[(poked + new Date().getDate()) % TIPS.length] : h && h.today >= h.goal ? "You hit today's goal. Nice work!" : "Ready to zap some germs?"}</p>
-        <button type="button" className={`buddy-btn ${poked ? "hop" : ""}`} aria-label="Your buddy. Tap for a scrub tip" onClick={() => { setPoked((n) => n + 1); window.setTimeout(() => setPoked(0), 2600); }}>
-          <Buddy id={kid?.buddy ?? "bubbles"} look={kid?.look} size={132} className="buddy" bob />
-        </button>
-      </section>
+      <header className={layout === "phone" ? "fg-top" : "fg-top wide"}>
+        <span><small>{new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</small><h1>Hi {kid?.name ?? "there"}!</h1></span>
+        {layout === "phone" && <ViewSwitch />}
+      </header>
 
       {kids && kids.length > 1 && (
         <div className="kidpills" role="radiogroup" aria-label="Who is washing">
@@ -60,6 +61,55 @@ export default function KidHome() {
       {!h ? <div style={{ marginTop: 12 }}><Pending error={error} retry={reload} blocks={2} /></div> : (
         <div className="kid-grid">
           <div className="stack">
+            {ins && ins.n > 0 && ins.score.mean !== null && (
+              <section className="card fg-score">
+                <Ring value={ins.score.mean / 100} size={132} stroke={13} color="url(#fg-ring)" label={`Average score this week: ${Math.round(ins.score.mean)} of 100`}>
+                  <span><b className="num">{Math.round(ins.score.mean)}</b><small>score</small></span>
+                </Ring>
+                <div>
+                  <h2>{ins.score.mean >= 70 ? "Great week" : ins.score.mean >= 45 ? "Good week" : "Keep scrubbing"}, {kid?.name ?? "you"}!</h2>
+                  {ins.score.change !== null && ins.score.previous_n > 0 && <Delta value={ins.score.change} unit=" pts vs last week" />}
+                  <p>{h.today}/{h.goal} washes · {h.streak}-day streak{h.streak >= 3 ? "!" : ""}</p>
+                </div>
+                <svg width="0" height="0" aria-hidden="true"><defs><linearGradient id="fg-ring" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#7fe3e0" /><stop offset="1" stopColor="#58b565" /></linearGradient></defs></svg>
+              </section>
+            )}
+            {ins && (
+              <section className="card fg-summary">
+                <div className="sec" style={{ marginTop: 0 }}><h2 className="h2" style={{ margin: 0 }}>{kid?.name ?? "Your"}'s summary</h2><span className="muted">Last 7 days</span></div>
+                <ul>
+                  {plainSummary(ins, kid?.name ?? "you").map((l, i) => {
+                    const [lead, ...rest] = l.text.split(": ");
+                    const skipped = l.text.includes("skipped most");
+                    return (
+                      <li key={i}>
+                        <Hex tone={skipped ? "watch" : l.tone === "info" ? "best" : l.tone === "good" ? (i === 0 ? "good" : "info") : "watch"} icon={skipped ? "close" : l.tone === "info" ? "crown" : l.tone === "good" ? (i === 0 ? "check" : "drop") : "close"} />
+                        <span>{rest.length ? <><b>{lead}</b>: {rest.join(": ")}</> : l.text}{skipped && <Link to="/kid/learn" className="how-link">Watch the how-to <Icon name="next" size={15} /></Link>}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
+            {ins && <Link to="/kid/progress" className="btn wide fg-details">See {kid?.name ?? "your"}'s details <Icon name="next" size={18} /></Link>}
+            {w && (
+              <Link to={`/kid/wash/${encodeURIComponent(w.wash_id)}`} className="card fg-latest" aria-label={`Latest wash: ${w.label}, ${w.time}. Open it`}>
+                <Creature id={practise ? germFor(practise) : kid?.buddy ?? "bubbles"} size={50} />
+                <span className="grow"><b>{w.label} · {w.time}</b><small>Latest wash · {Math.round(w.seconds_total)} sec</small></span>
+                {practise ? <span className="pill pink">Missed {ZONE_NAMES[practise].toLowerCase()}</span> : w.stars > 0 ? <span className="pill green">All spots</span> : null}
+              </Link>
+            )}
+            <nav className="fg-quick" aria-label="More to do">
+              <Link to="/kid/live"><Icon name="live" size={22} />Live</Link><Link to="/kid/map"><Icon name="map" size={22} />Map</Link><Link to="/kid/rewards"><Icon name="gift" size={22} />Rewards</Link>
+            </nav>
+            <section className="scene">
+              <BayScene wide={layout === "desktop"} />
+              <h2>Scrub tip</h2>
+              <p role="status">{poked > 0 ? TIPS[(poked + new Date().getDate()) % TIPS.length] : h.today >= h.goal ? "You hit today's goal. Nice work!" : "Tap your buddy for a tip."}</p>
+              <button type="button" className={`buddy-btn ${poked ? "hop" : ""}`} aria-label="Your buddy. Tap for a scrub tip" onClick={() => { setPoked((n) => n + 1); window.setTimeout(() => setPoked(0), 2600); }}>
+                <Buddy id={kid?.buddy ?? "bubbles"} look={kid?.look} size={132} className="buddy" bob />
+              </button>
+            </section>
             <div className="home-tiles">
               <Link to="/kid/buddy" className="home-tile dress"><Buddy id={kid?.buddy ?? "bubbles"} look={kid?.look?.length ? kid.look : ["party"]} size={50} /><span><b>Dress up</b><small>Hats, shades and more</small></span></Link>
               <Link to="/kid/learn" className="home-tile learn"><Creature id="prickle" size={46} /><span><b>Learn the moves</b><small>Six ways to scrub</small></span></Link>

@@ -11,6 +11,7 @@ import { ParentProvider } from "./parent";
 import { go, Link, usePath } from "./router";
 import KidGerms from "./pages/kid/KidGerms";
 import KidHome from "./pages/kid/KidHome";
+import KidProgress from "./pages/kid/KidProgress";
 import KidLive from "./pages/kid/KidLive";
 import KidMap from "./pages/kid/KidMap";
 import KidBuddy from "./pages/kid/KidBuddy";
@@ -38,6 +39,7 @@ function Screen({ path }: { path: string }): ReactNode {
   switch (path) {
     case "/kid/buddy": return <KidBuddy />;
     case "/kid/learn": return <KidLearn />;
+    case "/kid/progress": return <KidProgress />;
     case "/": return <Overview />;
     case "/washes": return <Washes />;
     case "/insights": return <Insights />;
@@ -124,7 +126,7 @@ function Shell() {
   return (
     <div className="app" data-view={view} data-layout={layout}>
       <Loading />
-      {layout === "desktop" ? (view === "parent" ? <TopBar path={path} /> : <SideBar path={path} />) : (
+      {layout === "desktop" ? (view === "parent" ? <TopBar path={path} /> : <SideBar path={path} />) : view === "kid" ? null : (
         <header className="strip">
           <Brand />
           <span style={{ display: "inline-flex", alignItems: "center", gap: 2 }}>

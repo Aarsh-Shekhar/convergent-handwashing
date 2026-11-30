@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { send, useApi, ZONE_MOVES, ZONE_NAMES, type ApiError, type Child, type GermDex as Dex, type GermShop } from "../../api";
+import { send, useApi, ZONE_MOVES, ZONE_NAMES, ZONES, type ApiError, type Child, type GermDex as Dex, type GermShop, type Insights, type Zone } from "../../api";
+import { go, Link } from "../../router";
 import { Creature } from "../../components/Creature";
 import { Playground } from "../../components/Playground";
 import { Icon } from "../../components/icons";
@@ -42,16 +43,38 @@ export default function KidGerms() {
   const { data: dex, error, reload } = useApi<Dex>("/api/v1/app/germdex");
   const { data: shop } = useApi<GermShop>("/api/v1/app/rewards");
   const { data: kids } = useApi<Child[]>("/api/v1/app/children");
+  const { data: ins } = useApi<Insights>("/api/v1/app/insights?days=14");
   const [open, setOpen] = useState<string | null>(null);
+  const level = (z: Zone) => { const x = ins?.zones.find((y) => y.zone === z); if (!x || !x.n) return ["new", "Not tried yet"] as const; const r = x.full / x.n; return r >= 0.7 ? ["mastered", "Mastered"] as const : r <= 0.35 ? ["practice", "Needs practice"] as const : ["learning", "Practicing"] as const; };
+  const mastered = ZONES.filter((z) => level(z)[0] === "mastered").length;
   const picked = dex?.germs.find((g) => g.id === open);
   return (
     <div className="page">
       <header className="head">
-        <h1 className="h1">Germ collection</h1>
-        {dex && <span className="tag num" aria-label={`${dex.owned} of ${dex.germs.length} germs collected`}>{dex.owned}/{dex.germs.length}</span>}
+        <span><h1 className="h1">Germ-dex</h1><p className="muted">Learn the moves. Zap the germs.</p></span>
+        {dex && <span className="fg-count num" aria-label={`${dex.owned} of ${dex.germs.length} germs caught`}>{dex.owned} / {dex.germs.length} caught</span>}
       </header>
       {!dex ? <Pending error={error} retry={reload} blocks={3} /> : (
         <>
+          <section className="card fg-master">
+            <div>
+              <small>LEARN TO SCRUB</small>
+              <h2>Master all 6 moves</h2>
+              <Bar value={mastered / 6} label="Moves mastered" />
+              <p className="muted">{mastered} of 6 moves mastered</p>
+              <Button small onClick={() => go("/kid/learn")}>Start practice <Icon name="next" size={16} /></Button>
+            </div>
+            <span className="thumb" aria-hidden="true"><Creature id="prickle" size={64} /></span>
+          </section>
+          <div className="sec"><h2 className="h2">The 6 scrub moves</h2><span className="muted">3 sec each</span></div>
+          <div className="moves">
+            {ZONES.map((z, i) => (
+              <Link key={z} to={`/kid/learn?move=${z}`} className={`move ${level(z)[0]}`}>
+                <span className="n">{i + 1}</span><span className="grow"><b>{ZONE_NAMES[z]}</b><small>{level(z)[1]}</small></span><Icon name="next" size={16} />
+              </Link>
+            ))}
+          </div>
+
           <section className="card boss boss-panel">
             <Creature id={dex.boss.germ} size={104} />
             <div className="grow">
