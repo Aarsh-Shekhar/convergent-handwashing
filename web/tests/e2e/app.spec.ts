@@ -10,7 +10,7 @@ test.describe.configure({ mode: "serial" });
 
 const SCREENS: [name: string, path: string, landmark: string][] = [
   ["kid-home", "/kid", "Today's washes"], ["kid-live", "/kid/live", "Waiting for the station"], ["kid-map", "/kid/map", "Bubble Bay"],
-  ["kid-place", "/kid/map/germ_jungle", "Who lives here"], ["kid-buddy", "/kid/buddy", "Pick your buddy"], ["kid-learn", "/kid/learn", "Learn to scrub"], ["kid-progress", "/kid/progress", "Scrubble Score"], ["kid-germs", "/kid/germs", "Boss of the week"], ["kid-rewards", "/kid/rewards", "Your points"],
+  ["kid-place", "/kid/map/germ_jungle", "Who lives here"], ["kid-buddy", "/kid/buddy", "Pick your buddy"], ["kid-learn", "/kid/learn", "Learn to scrub"], ["kid-progress", "/kid/progress", "Scrubby Score"], ["kid-germs", "/kid/germs", "Boss of the week"], ["kid-rewards", "/kid/rewards", "Your points"],
   ["parent-overview", "/", "Average score per day"], ["parent-washes", "/washes", "Every wash recorded for Mia"], ["parent-insights", "/insights", "Hand heatmap"],
   ["parent-rewards", "/rewards", "How points are earned"], ["parent-station", "/station", "What is never sent"], ["parent-extensions", "/extensions", "Share a summary"], ["parent-settings", "/settings", "Privacy"],
 ];
@@ -59,7 +59,7 @@ test("the two switches: kid or grown-up, phone or desktop", async ({ page }) => 
 
   // phone: the same app inside a phone outline
   await page.getByRole("group", { name: "Layout" }).getByRole("button", { name: "Phone" }).click();
-  const phone = page.frameLocator("iframe[title='Scrubble on a phone']");
+  const phone = page.frameLocator("iframe[title='Scrubby on a phone']");
   await expect(phone.getByRole("heading", { name: "Hi Mia!" })).toBeVisible();
   await expect(phone.locator(".app")).toHaveAttribute("data-layout", "phone");
   await phone.getByRole("link", { name: "Germ-dex" }).click();
@@ -67,7 +67,7 @@ test("the two switches: kid or grown-up, phone or desktop", async ({ page }) => 
   await expect(page).toHaveURL(/\/kid\/germs$/);        // the outer address follows, so a reload stays on this screen
   await page.screenshot({ path: `${SHOTS}/switch-phone-preview.png` });
   await page.reload();
-  await expect(page.frameLocator("iframe[title='Scrubble on a phone']").getByText("Boss of the week")).toBeVisible();
+  await expect(page.frameLocator("iframe[title='Scrubby on a phone']").getByText("Boss of the week")).toBeVisible();
   await page.getByRole("group", { name: "Layout" }).getByRole("button", { name: "Desktop" }).click();
   await expect(page.locator(".app")).toHaveAttribute("data-layout", "desktop");
 
@@ -276,7 +276,7 @@ test("the keyboard reaches the navigation and tabs, and reduced motion is honour
 test("a failed request shows an error with a retry that works, and an unknown wash says so", async ({ page }) => {
   await page.route("**/api/v1/app/home", (r) => r.abort());
   await page.goto("/kid");
-  await expect(page.getByRole("alert")).toContainText("Can't reach Scrubble");
+  await expect(page.getByRole("alert")).toContainText("Can't reach Scrubby");
   await page.unroute("**/api/v1/app/home");
   await page.getByRole("button", { name: "Retry" }).click();
   await expect(page.getByText("Today's washes")).toBeVisible();

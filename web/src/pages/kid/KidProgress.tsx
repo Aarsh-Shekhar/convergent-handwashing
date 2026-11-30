@@ -31,7 +31,7 @@ export default function KidProgress() {
             <p className="when">Today, {now.toLocaleDateString(undefined, { month: "short", day: "numeric" })}</p>
             <TripleRing washes={n / goal} time={s.scrub_s / goalS} technique={s.steps / 7}
               label={`Today: ${n} of ${goal} washes, ${Math.round(s.scrub_s)} of ${goalS} seconds of scrubbing on average, ${s.steps.toFixed(1)} of 7 steps on average`}>
-              <span><b className="num">{n ? Math.round(mean((w) => w.points)) : "–"}</b><small>Scrubble Score</small></span>
+              <span><b className="num">{n ? Math.round(mean((w) => w.points)) : "–"}</b><small>Scrubby Score</small></span>
             </TripleRing>
             <ul className="fg-pills">
               <li className="pink"><span>Technique</span><b className="num">{Math.round(s.steps)}/7</b></li>

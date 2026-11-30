@@ -48,7 +48,7 @@ export default function KidLive() {
         <section className="card result">
           <Creature id="bubbles" size={120} bob />
           <h1>Waiting for the station</h1>
-          <p className="lede">Start the Scrubble station at the sink. This screen wakes up as soon as it sees hands.</p>
+          <p className="lede">Start the Scrubby station at the sink. This screen wakes up as soon as it sees hands.</p>
         </section>
       ) : stage === "ready" ? (
         <section className="card result">

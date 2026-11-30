@@ -1,4 +1,4 @@
-// The adventure map: an original isometric island drawn in SVG for Scrubble.
+// The adventure map: an original isometric island drawn in SVG for Scrubby.
 // Four places sit on rising terraces, joined by stepping stones. What is open, how many stones are lit and
 // where Bubbles stands all come from the backend (rewarded washes). Tapping a place opens it.
 import { useId } from "react";

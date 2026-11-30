@@ -1,4 +1,4 @@
-// Scrubble's icon family: one 24px grid, 2px rounded line icons.
+// Scrubby's icon family: one 24px grid, 2px rounded line icons.
 // Drawn for this app so every screen shares one hand.
 import type { ReactNode } from "react";
 

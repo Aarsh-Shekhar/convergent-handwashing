@@ -30,8 +30,8 @@ export function currentItem(path: string, view: View): string {
 /** The kid view carries the mascot. The grown-up view and the preview bar carry a plain wordmark. */
 export function Brand({ plain }: { plain?: boolean }) {
   const { view } = useMode();
-  if (plain && view === "parent") return <span className="brand plain"><img src={bubbles} alt="" width={30} height={23} />Scrubble</span>;
-  return <span className="brand"><img src={bubbles} alt="" width={30} height={23} />Scrubble</span>;
+  if (plain && view === "parent") return <span className="brand plain"><img src={bubbles} alt="" width={30} height={23} />Scrubby</span>;
+  return <span className="brand"><img src={bubbles} alt="" width={30} height={23} />Scrubby</span>;
 }
 
 /** Kid or grown-up. Going to the grown-up side asks for the parent PIN when one is set. */

@@ -69,7 +69,7 @@ export default function Onboarding() {
             <Creature id="prickle" size={62} className="peek p3" /><Creature id="sneezel" size={62} className="peek p4" />
             <Creature id="bubbles" size={190} bob label="Bubbles, the soap-bubble hero" />
           </div>
-          <h1 className="wordmark">Scrubble</h1>
+          <h1 className="wordmark">Scrubby</h1>
           <p className="lede">Wash. Fight. Win.</p>
         </div>
       );
@@ -124,7 +124,7 @@ export default function Onboarding() {
           <h1 className="h1">Your sink station</h1>
           <div className="station-art small"><StationArt live={live} /></div>
           <div className={`card check ${connected ? "ok" : ""}`}><b>{connected ? "This app is connected to the station laptop" : "Not connected to the station laptop"}</b>
-            <p>{connected ? "You opened Scrubble from the laptop that runs the station, so there is nothing to pair." : "Open this app from the address the station laptop shows, on the same Wi-Fi."}</p></div>
+            <p>{connected ? "You opened Scrubby from the laptop that runs the station, so there is nothing to pair." : "Open this app from the address the station laptop shows, on the same Wi-Fi."}</p></div>
           {(station?.devices ?? []).filter((d) => d.status !== "unknown").map((d) => (
             <div className="card check ok" key={d.device_id}><b>{d.device_id}</b><p>Sink device, {d.status}.</p></div>
           ))}

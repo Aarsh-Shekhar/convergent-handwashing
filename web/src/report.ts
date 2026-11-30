@@ -3,7 +3,7 @@
 import type { Insights, Routine, WashView } from "./api";
 import { ZONE_NAMES } from "./api";
 
-export const ABOUT = "About these numbers: Scrubble is a handwashing trainer at the sink. A camera recognizes scrubbing motions and times them. "
+export const ABOUT = "About these numbers: Scrubby is a handwashing trainer at the sink. A camera recognizes scrubbing motions and times them. "
   + "The score is recognized scrubbing time. It does not measure clean hands or germs, and it is not a medical record.";
 
 const day = (iso: string) => new Date(`${iso.slice(0, 10)}T12:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
@@ -50,7 +50,7 @@ export function routinesIcs(routines: Routine[], kid: string, stamp = new Date()
     return ["BEGIN:VEVENT", `UID:scrubble-${r.id}@scrubble.local`, `DTSTAMP:${utc}`, `DTSTART:${ymd}T${z(h)}${z(m)}00`, "DURATION:PT5M", "RRULE:FREQ=DAILY",
       `SUMMARY:${`${r.name}: ${kid} washes hands`.replace(/([,;\\])/g, "\\$1")}`, "BEGIN:VALARM", "ACTION:DISPLAY", "DESCRIPTION:Time to wash hands", "TRIGGER:PT0M", "END:VALARM", "END:VEVENT"].join("\r\n");
   });
-  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Scrubble//Routines//EN", ...events, "END:VCALENDAR"].join("\r\n") + "\r\n";
+  return ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Scrubby//Routines//EN", ...events, "END:VCALENDAR"].join("\r\n") + "\r\n";
 }
 
 export function download(name: string, text: string, type: string): void {

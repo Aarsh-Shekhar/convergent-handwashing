@@ -1,4 +1,4 @@
-// Flat, hand-cut backdrops (original SVG, made for Scrubble). Decorative: the panel that hosts them hides them from screen readers.
+// Flat, hand-cut backdrops (original SVG, made for Scrubby). Decorative: the panel that hosts them hides them from screen readers.
 
 /** The bay where Bubbles lives: an evening sky, two hills, water and a low sun. Bubbles stands on the sand at the right. */
 export function BayScene({ wide }: { wide?: boolean }) {

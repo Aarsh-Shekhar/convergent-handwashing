@@ -1,4 +1,4 @@
-// Scrubble's shared controls. One set of components; the kid and grown-up looks come from styles/tokens.css.
+// Scrubby's shared controls. One set of components; the kid and grown-up looks come from styles/tokens.css.
 import { useEffect, useId, useRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 import type { ApiError } from "../api";
 import { useLive, useStationActive } from "../live";
@@ -105,7 +105,7 @@ export function InlineError({ error, retry }: { error: ApiError | Error; retry?:
   return (
     <div className="alert" role="alert">
       <Icon name="info" size={20} />
-      <span className="grow">{offline ? "Can't reach Scrubble. Check that the station laptop is on and on this Wi-Fi." : `Something went wrong: ${error.message}.`}</span>
+      <span className="grow">{offline ? "Can't reach Scrubby. Check that the station laptop is on and on this Wi-Fi." : `Something went wrong: ${error.message}.`}</span>
       {retry && <Button small tone="quiet" icon="retry" onClick={retry}>Retry</Button>}
     </div>
   );

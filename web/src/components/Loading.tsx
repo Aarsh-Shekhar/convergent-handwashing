@@ -23,7 +23,7 @@ export function Loading() {
   }, [show, pct]);
   if (!show) return null;
   return (
-    <div className={`loading ${pct >= 100 ? "out" : ""}`} role="status" aria-label={`Scrubble is loading, ${pct} percent`}>
+    <div className={`loading ${pct >= 100 ? "out" : ""}`} role="status" aria-label={`Scrubby is loading, ${pct} percent`}>
       <div className="loading-cast" aria-hidden="true">
         <Creature id="sneezel" size={78} className="c1" />
         <Creature id="gunky" size={78} className="c2" />
@@ -31,7 +31,7 @@ export function Loading() {
         <Creature id="prickle" size={84} className="c4" />
         <Creature id="scrubby" size={210} className="hero" />
       </div>
-      <b className="loading-name" aria-hidden="true">Scrubble</b>
+      <b className="loading-name" aria-hidden="true">Scrubby</b>
       <span className="loading-tag" aria-hidden="true">Wash. Fight. <b>Win.</b></span>
       <p className="loading-tip">{tip}</p>
       <div className="loading-bar" aria-hidden="true"><i style={{ width: `${pct}%` }} /><b className="num">{pct}%</b></div>

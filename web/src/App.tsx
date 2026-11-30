@@ -109,7 +109,7 @@ function PhonePreview({ path }: { path: string }) {
       <div className="preview-bar"><Brand plain /><p>Phone preview. This is the same app a phone would show.</p><DeviceSwitch /></div>
       <div className="phone">
         <div className="phone-bar" aria-hidden="true"><b>{new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/i, "")}</b><i className="island" /><span><i className="sig" /><i className="batt" /></span></div>
-        <iframe title="Scrubble on a phone" src={`${start}?frame=1`} />
+        <iframe title="Scrubby on a phone" src={`${start}?frame=1`} />
       </div>
     </div>
   );
