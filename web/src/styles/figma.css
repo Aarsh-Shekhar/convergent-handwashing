@@ -298,3 +298,30 @@ a.move { text-decoration: none; } .move .grow { flex: 1; min-width: 0; }
 @media (max-width: 360px) { .fg-score { grid-template-columns: 1fr; justify-items: center; text-align: center; } .area { grid-template-columns: 92px minmax(0, 1fr) 40px 32px; font-size: 13px; } .fg-sheet .wear-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .fg-top .switch button { min-height: 44px; } .how-link { min-height: 44px; }
 .scene h2 { font: 800 26px/1.05 var(--display); color: var(--navy); } .scene { min-height: 150px; }
+
+/* ---------- map: push into a place, its colour opens from that spot, then lifts off the place page ---------- */
+.worldmap { transition: transform 0.8s cubic-bezier(0.55, 0, 0.3, 1); }
+.worldmap.zooming { transform: scale(2.7); opacity: 1; }
+.iris { position: fixed; z-index: 70; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: var(--pc); transform: scale(0); animation: iris 0.52s cubic-bezier(0.6, 0, 0.9, 0.5) 0.3s forwards; pointer-events: none; }
+@keyframes iris { to { transform: scale(48); } }
+.place-in { animation: none; }
+.place-in::before { content: ""; position: fixed; inset: 0; z-index: 70; background: var(--pc); pointer-events: none; animation: lift 0.5s cubic-bezier(0.7, 0, 0.25, 1) 0.05s both; }
+@keyframes lift { to { transform: translateY(-101%); } }
+.place-in .levelpath .node { animation: node-pop 0.3s cubic-bezier(0.3, 1.5, 0.6, 1) both; animation-delay: 0.35s; transform-box: fill-box; transform-origin: center; }
+@keyframes node-pop { from { transform: scale(0.4); } }
+@media (prefers-reduced-motion: reduce) { .place-in::before { display: none; } .place-in .levelpath .node { animation: none; } }
+
+/* ---------- phone outline: a status bar like a real phone ---------- */
+.phone { display: grid; grid-template-rows: 34px minmax(0, 1fr); }
+.phone-bar { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding: 0 26px 0 30px; background: #fff; border-radius: 34px 34px 0 0; font: 600 14.5px/1 "Inter Variable", system-ui, sans-serif; color: #10151c; }
+.phone-bar .island { width: 92px; height: 24px; border-radius: 14px; background: #10151c; }
+.phone-bar span { justify-self: end; display: inline-flex; align-items: center; gap: 6px; }
+.phone-bar .sig { width: 17px; height: 11px; background: linear-gradient(90deg, #10151c 0 3px, transparent 3px 4.6px, #10151c 4.6px 7.6px, transparent 7.6px 9.2px, #10151c 9.2px 12.2px, transparent 12.2px 13.8px, #10151c 13.8px 17px); clip-path: polygon(0 60%, 3px 60%, 3px 40%, 7.6px 40%, 7.6px 20%, 12.2px 20%, 12.2px 0, 100% 0, 100% 100%, 0 100%); }
+.phone-bar .batt { width: 25px; height: 12px; border-radius: 4px; box-shadow: inset 0 0 0 1.3px #10151c; background: linear-gradient(#10151c, #10151c) 2.5px 2.5px / 16px 7px no-repeat; }
+.phone iframe { border-radius: 0 0 34px 34px; }
+
+/* ---------- closer to the board ---------- */
+.fg-top .switch { padding: 0; background: none; }
+.fg-top .switch button[aria-pressed="true"] { display: none; }
+.fg-top .switch button { min-height: 44px; padding: 0 18px; background: var(--navy); color: #fff; font: 600 15px/1 "Inter Variable", system-ui, sans-serif; }
+.fg-sheet .wear.on b::before { content: "✓ "; }

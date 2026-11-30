@@ -18,7 +18,7 @@ export function Loading() {
   useEffect(() => { try { sessionStorage.setItem("scrubble.opened", "1"); } catch { /* private mode */ } }, []);
   useEffect(() => {
     if (!show) return;
-    const t = pct < 100 ? setTimeout(() => setPct(Math.min(100, pct + (pct < 60 ? 4 : pct < 88 ? 2 : 6))), 80) : setTimeout(() => setShow(false), 800);
+    const t = pct < 100 ? setTimeout(() => setPct(Math.min(100, pct + (pct < 60 ? 4 : pct < 88 ? 2 : 6))), 64) : setTimeout(() => setShow(false), 800);
     return () => clearTimeout(t);
   }, [show, pct]);
   if (!show) return null;
