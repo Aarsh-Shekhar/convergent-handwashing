@@ -124,11 +124,11 @@ export function WorldMap({ data, onOpen, zoom = null }: { data: Adventure; onOpe
         <linearGradient id={`${id}c`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f0a98c" /><stop offset="1" stopColor="#d07a78" /></linearGradient>
         <linearGradient id={`${id}k`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#a892ea" /><stop offset="1" stopColor="#7460c4" /></linearGradient>
         <linearGradient id={`${id}f`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c9fbff" /><stop offset="1" stopColor="#58dcd8" /></linearGradient>
-        <radialGradient id={`${id}sea`} cx="0.5" cy="0.62" r="0.6"><stop offset="0" stopColor="#6f8fe8" stopOpacity="0.55" /><stop offset="1" stopColor="#6f8fe8" stopOpacity="0" /></radialGradient>
+        <radialGradient id={`${id}sea`} cx="0.5" cy="0.62" r="0.6"><stop offset="0" stopColor="#ffffff" stopOpacity="0.7" /><stop offset="1" stopColor="#ffffff" stopOpacity="0" /></radialGradient>
       </defs>
       <rect width="390" height="400" fill={`url(#${id}sea)`} />
       {/* far kelp towers */}
-      <g fill="#3c4f9e" opacity="0.8">
+      <g fill="#a9d3e2" opacity="0.8">
         <rect x="20" y="150" width="26" height="170" rx="13" /><rect x="52" y="110" width="34" height="200" rx="17" /><rect x="304" y="120" width="34" height="190" rx="17" /><rect x="344" y="166" width="26" height="150" rx="13" />
       </g>
 

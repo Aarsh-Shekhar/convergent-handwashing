@@ -24,15 +24,15 @@ export function Loading() {
   if (!show) return null;
   return (
     <div className={`loading ${pct >= 100 ? "out" : ""}`} role="status" aria-label={`Scrubble is loading, ${pct} percent`}>
-      <b className="loading-name" aria-hidden="true">Scrubble</b>
       <div className="loading-cast" aria-hidden="true">
-        <i className="sun" />
-        <Creature id="prickle" size={96} style={{ left: "2%", top: "34%", transform: "rotate(-10deg)" }} />
-        <Creature id="sneezel" size={84} style={{ right: "3%", top: "12%", transform: "rotate(12deg)" }} />
-        <Creature id="gunky" size={104} style={{ left: "8%", bottom: "2%", transform: "rotate(-6deg)" }} />
-        <Creature id="smudge" size={92} style={{ right: "6%", bottom: "8%", transform: "rotate(8deg)" }} />
+        <Creature id="sneezel" size={78} className="c1" />
+        <Creature id="gunky" size={78} className="c2" />
+        <Creature id="smudge" size={84} className="c3" />
+        <Creature id="prickle" size={84} className="c4" />
         <Creature id="scrubby" size={210} className="hero" />
       </div>
+      <b className="loading-name" aria-hidden="true">Scrubble</b>
+      <span className="loading-tag" aria-hidden="true">Wash. Fight. <b>Win.</b></span>
       <p className="loading-tip">{tip}</p>
       <div className="loading-bar" aria-hidden="true"><i style={{ width: `${pct}%` }} /><b className="num">{pct}%</b></div>
     </div>
