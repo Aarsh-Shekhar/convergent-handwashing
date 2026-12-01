@@ -337,3 +337,4 @@ a.move { text-decoration: none; } .move .grow { flex: 1; min-width: 0; }
 .area.part .track i { background: #e7b93a; }
 .fg-routines .fg-title { font: 800 30px/1.1 var(--display); color: var(--navy); }
 .fg-routines .rows { padding: 4px 14px; } .fg-routines .row { min-height: 68px; gap: 14px; } .fg-routines .row .sub { display: block; color: var(--ink-2); font-size: 14px; }
+.fg-latest { flex-wrap: wrap; } .fg-latest .grow { flex: 1 1 140px; min-width: 0; } .fg-latest .pill { white-space: normal; }

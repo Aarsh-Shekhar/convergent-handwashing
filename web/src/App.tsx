@@ -12,6 +12,7 @@ import { go, Link, usePath } from "./router";
 import KidGerms from "./pages/kid/KidGerms";
 import KidHome from "./pages/kid/KidHome";
 import KidProgress from "./pages/kid/KidProgress";
+import KidLast from "./pages/kid/KidLast";
 import KidLive from "./pages/kid/KidLive";
 import KidMap from "./pages/kid/KidMap";
 import KidBuddy from "./pages/kid/KidBuddy";
@@ -40,6 +41,7 @@ function Screen({ path }: { path: string }): ReactNode {
     case "/kid/buddy": return <KidBuddy />;
     case "/kid/learn": return <KidLearn />;
     case "/kid/progress": return <KidProgress />;
+    case "/kid/last": return <KidLast />;
     case "/": return <Overview />;
     case "/washes": return <Washes />;
     case "/insights": return <Insights />;
