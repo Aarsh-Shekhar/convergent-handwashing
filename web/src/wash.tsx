@@ -1,4 +1,5 @@
 // Small pieces every wash list shares: how a wash's result and origin are worded.
+import { useBoard } from "./mode";
 import { useEffect, useRef } from "react";
 import type { Clip, WashDetail, WashSource } from "./api";
 import { Creature } from "./components/Creature";
@@ -60,6 +61,8 @@ export function ClipPlayer({ url, rate = 1, label, note }: { url: string; rate?:
 
 /** What a wash opened on the map. Only shown for the wash that reached a place's wash count. */
 export function Opened({ wash, kid }: { wash: Pick<WashDetail, "opened" | "level">; kid?: boolean }) {
+  // the map is not on the design board, so the phone leaves this card out
+  if (useBoard()) return null;
   if (!wash.opened) return null;
   const o = wash.opened;
   return (

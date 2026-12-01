@@ -10,7 +10,7 @@ import { Bar, Button, EmptyState, Pending, Stars } from "../../components/ui";
 import { GERM_NAMES } from "../../germs";
 import { useLive, useWashStage } from "../../live";
 import { useBoard, useMode } from "../../mode";
-import { ViewSwitch } from "../../components/Nav";
+import { ViewPill, ViewSwitch } from "../../components/Nav";
 import { go, Link } from "../../router";
 import { currentPlace, placePath } from "./KidMap";
 
@@ -39,7 +39,7 @@ export default function KidHome() {
     <div className="page">
       <header className={layout === "phone" ? "fg-top" : "fg-top wide"}>
         <span><small>{new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</small><h1>Hi {kid?.name ?? "there"}!</h1></span>
-        {board ? <Link to="/kid/buddy" className="btn small fg-mode">Kid Mode</Link> : layout === "phone" && <ViewSwitch />}
+        {board ? <ViewPill /> : layout === "phone" && <ViewSwitch />}
       </header>
 
       {kids && kids.length > 1 && (

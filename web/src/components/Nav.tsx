@@ -22,7 +22,7 @@ export const PARENT_MORE: readonly Item[] = [["/extensions", "grid", "Extensions
 
 /** The nav item a path belongs to (a wash's page sits under Washes, a kid's wash result under Home). */
 export function currentItem(path: string, view: View): string {
-  if (view === "kid") return path.startsWith("/kid/routines") ? "/kid/routines" : path.startsWith("/kid/learn") ? "/kid/germs" : [...KID_NAV, ...KID_TABS].map(([p]) => p).filter((p) => p !== "/kid").find((p) => path.startsWith(p)) ?? "/kid";
+  if (view === "kid") return path.startsWith("/kid/learn") ? "/kid/germs" : [...KID_NAV, ...KID_TABS].map(([p]) => p).filter((p) => p !== "/kid").find((p) => path.startsWith(p)) ?? "/kid";
   if (path.startsWith("/washes")) return "/washes";
   return [...PARENT_NAV, ...PARENT_MORE].some(([p]) => p === path) ? path : "/";
 }
@@ -35,6 +35,14 @@ export function Brand({ plain }: { plain?: boolean }) {
 }
 
 /** Kid or grown-up. Going to the grown-up side asks for the parent PIN when one is set. */
+/** One pill that goes to the other side of the app (the design board's "Kid Mode" pill). Going to the grown-up side asks for the PIN if one is set. */
+export function ViewPill() {
+  const { view } = useMode();
+  const gate = useParentGate();
+  const to = view === "kid" ? "Grown-up" : "Kid Mode";
+  return <button type="button" className="btn small fg-mode" onClick={async () => { if (view === "kid" && !(await gate.ask())) return; go(view === "kid" ? "/" : "/kid"); }}>{to}</button>;
+}
+
 export function ViewSwitch() {
   const { view } = useMode();
   const gate = useParentGate();
@@ -85,7 +93,7 @@ export function BottomTabs({ path }: { path: string }) {
   const current = currentItem(path, view);
   return (
     <nav className="tabs" aria-label="Main">
-      {(view === "kid" ? (board ? KID_TABS.map((t) => (t[0] === "/settings" ? (["/kid/routines", t[1], t[2]] as const) : t)) : KID_TABS) : PARENT_NAV).map(([to, icon, label]) => (
+      {(view === "kid" ? (board ? KID_TABS.map((t) => (t[0] === "/settings" ? (["/kid/live", "live", "Live"] as const) : t)) : KID_TABS) : PARENT_NAV).map(([to, icon, label]) => (
         <Link key={to} to={to} aria-current={current === to ? "page" : undefined}><Icon name={icon} size={22} />{label}</Link>
       ))}
     </nav>
