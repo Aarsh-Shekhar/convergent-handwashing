@@ -1,6 +1,5 @@
 import { send, useApi, ZONE_MOVES, ZONE_NAMES, type Adventure, type Child, type Home, type Insights, type Quest, type WeekProgress } from "../../api";
 import { Delta, Hex } from "../../components/board";
-import { ViewSwitch } from "../../components/Nav";
 import { plainSummary } from "../../tracking";
 import { BayScene } from "../../art/scenes";
 import { useState } from "react";
@@ -10,7 +9,8 @@ import { Icon } from "../../components/icons";
 import { Bar, Button, EmptyState, Pending, Stars } from "../../components/ui";
 import { GERM_NAMES } from "../../germs";
 import { useLive, useWashStage } from "../../live";
-import { useMode } from "../../mode";
+import { useBoard, useMode } from "../../mode";
+import { ViewSwitch } from "../../components/Nav";
 import { go, Link } from "../../router";
 import { currentPlace, placePath } from "./KidMap";
 
@@ -28,6 +28,7 @@ export default function KidHome() {
   const { stage } = useWashStage();
   const { layout } = useMode();
   const { data: ins } = useApi<Insights>("/api/v1/app/insights?days=7");
+  const board = useBoard();
   const [poked, setPoked] = useState(0);
   const kid = h?.child;
   const todayIdx = (new Date().getDay() + 6) % 7;
@@ -38,7 +39,7 @@ export default function KidHome() {
     <div className="page">
       <header className={layout === "phone" ? "fg-top" : "fg-top wide"}>
         <span><small>{new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</small><h1>Hi {kid?.name ?? "there"}!</h1></span>
-        {layout === "phone" && <ViewSwitch />}
+        {board ? <Link to="/kid/buddy" className="btn small fg-mode">Kid Mode</Link> : layout === "phone" && <ViewSwitch />}
       </header>
 
       {kids && kids.length > 1 && (
@@ -51,7 +52,7 @@ export default function KidHome() {
         </div>
       )}
 
-      {stage !== "off" && (
+      {!board && stage !== "off" && (
         <Link to="/kid/live" className="banner">
           <Creature id="bubbles" size={40} />
           <span className="grow">{stage === "scrubbing" ? "Washing right now!" : stage === "result" ? "Wash done!" : "The sink station is on"}<small>Watch it live</small></span>
@@ -99,6 +100,7 @@ export default function KidHome() {
                 {practise ? <span className="pill pink">Missed {ZONE_NAMES[practise].toLowerCase()}</span> : w.stars > 0 ? <span className="pill green">All spots</span> : null}
               </Link>
             )}
+            {!board && <>
             <nav className="fg-quick" aria-label="More to do">
               <Link to="/kid/live"><Icon name="live" size={22} />Live</Link><Link to="/kid/map"><Icon name="map" size={22} />Map</Link><Link to="/kid/rewards"><Icon name="gift" size={22} />Rewards</Link>
             </nav>
@@ -156,9 +158,10 @@ export default function KidHome() {
                 </div>
               </section>
             )}
+            </>}
           </div>
 
-          <div className="stack">
+          {!board && <div className="stack">
             {w ? (
               <section className="card">
                 <h2 className="h2">Your last wash</h2>
@@ -183,7 +186,7 @@ export default function KidHome() {
                 <span className="muted">Scrub your {ZONE_NAMES[h.boss.zone].toLowerCase()} to beat it</span>
               </span>
             </Link>
-          </div>
+          </div>}
         </div>
       )}
     </div>

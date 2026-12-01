@@ -65,7 +65,9 @@ export default function KidProgress() {
         );
       })() : (() => {
         const s = span(d30), p = null as ReturnType<typeof before> | null;
-        const first = new Date(now.getFullYear(), now.getMonth(), 1), len = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+        // in the first week of a month there is nothing to show yet, so the last full month is shown
+        const back = now.getDate() <= 7 ? 1 : 0;
+        const first = new Date(now.getFullYear(), now.getMonth() - back, 1), len = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
         const days = Array.from({ length: len }, (_, i) => { const date = iso(new Date(first.getFullYear(), first.getMonth(), i + 1)); return d30.per_day.find((x) => x.date === date) ?? { date, washes: 0, avg_score: null }; });
         return (
           <div className="stack" style={{ marginTop: 14 }}>
@@ -73,7 +75,7 @@ export default function KidProgress() {
               <div className="card"><span>Avg wash time</span><b className="num">{s.scrub_s === null ? "–" : `${Math.round(s.scrub_s)}s`}</b>{p && p.scrub_s !== null && s.scrub_s !== null && <Delta value={s.scrub_s - p.scrub_s} unit="s" />}<small>{p && p.scrub_s !== null ? `vs ${Math.round(p.scrub_s)}s the 30 days before` : "last 30 days"}</small></div>
               <div className="card"><span>Avg completion</span><b className="num">{pct(s.finished)}</b>{p && p.finished !== null && s.finished !== null && <Delta value={(s.finished - p.finished) * 100} unit="%" />}<small>{p && p.finished !== null ? `vs ${pct(p.finished)} the 30 days before` : "last 30 days"}</small></div>
             </div>
-            <p className="when small">{now.toLocaleDateString(undefined, { month: "long", year: "numeric" })}</p>
+            <p className="when small">{first.toLocaleDateString(undefined, { month: "long", year: "numeric" })}</p>
             <MonthRings days={days} goal={h?.goal ?? d30.goal} today={today} />
             <p className="muted center">Outer ring: washes against the daily goal. Inner ring: the day's average score.</p>
           </div>

@@ -20,6 +20,11 @@ function saved(): Device {
 
 const Ctx = createContext<Mode>({ view: "parent", layout: "phone", canPickDevice: false, device: "desktop", setDevice: () => {}, framed: false });
 export const useMode = () => useContext(Ctx);
+/** On a phone the app shows only what is on the design team's board. `scrubble.full` = "1" brings every screen back (the tests use it). */
+export function useBoard(): boolean {
+  const { layout } = useMode();
+  try { return layout === "phone" && localStorage.getItem("scrubble.full") !== "1"; } catch { return layout === "phone"; }
+}
 export const viewOf = (path: string): View => (path === "/kid" || path.startsWith("/kid/") ? "kid" : "parent");
 
 export function ModeProvider({ children }: { children: ReactNode }) {

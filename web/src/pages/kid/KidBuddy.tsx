@@ -1,5 +1,7 @@
 // Dress up (the design team's page, in our world): pick a buddy and what it wears.
 // A locker: every item opens from real washing (stars earned, germs caught, days in a row). Nothing is bought.
+import { Link } from "../../router";
+import { useBoard } from "../../mode";
 import { useEffect, useState } from "react";
 import { send, useApi, type ApiError, type Home, type Wardrobe, type WearItem } from "../../api";
 import { BayScene } from "../../art/scenes";
@@ -19,6 +21,7 @@ export default function KidBuddy() {
   const [saved, setSaved] = useState(false);
   const [failed, setFailed] = useState<ApiError | null>(null);
   useEffect(() => { if (w) { setWearing(w.wearing); setBuddy(w.buddy); } }, [w]);
+  const board = useBoard();
   const { data: home } = useApi<Home>("/api/v1/app/home");
   const kid = home?.child;
   if (!w) return <div className="page"><Pending error={error} retry={reload} /></div>;
@@ -28,7 +31,7 @@ export default function KidBuddy() {
   const save = () => send("PUT", "/api/v1/app/wardrobe", { wearing, buddy }).then(() => { setFailed(null); setSaved(true); refresh(); }, setFailed);
   return (
     <div className="page">
-      <div className="fg-ready"><b>Ready for today's wash{kid ? `, ${kid.name}` : ""}?</b>{home && <span className="coin num" aria-label={`${home.points} points`}><Icon name="coin" size={18} />{home.points.toLocaleString()}</span>}</div>
+      <div className="fg-ready"><b>Ready for today's wash{kid ? `, ${kid.name}` : ""}?</b>{board ? <Link to="/kid" className="btn small fg-mode">Grown-up</Link> : home && <span className="coin num" aria-label={`${home.points} points`}><Icon name="coin" size={18} />{home.points.toLocaleString()}</span>}</div>
       <header className="dress-stage">
         <BayScene />
         <Buddy id={buddy} look={wearing} size={190} bob label={`Your buddy wearing ${wearing.length ? wearing.map((x) => w.items.find((i) => i.id === x)?.name.toLowerCase()).join(", ") : "nothing yet"}`} />

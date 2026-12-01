@@ -2,7 +2,7 @@
 import { useApi, type Child } from "../api";
 import bubbles from "../assets/scrubby.png";
 import { useLive } from "../live";
-import { useMode, type View } from "../mode";
+import { useBoard, useMode, type View } from "../mode";
 import { useParentGate } from "../parent";
 import { go, Link } from "../router";
 import { send } from "../api";
@@ -22,7 +22,7 @@ export const PARENT_MORE: readonly Item[] = [["/extensions", "grid", "Extensions
 
 /** The nav item a path belongs to (a wash's page sits under Washes, a kid's wash result under Home). */
 export function currentItem(path: string, view: View): string {
-  if (view === "kid") return path.startsWith("/kid/learn") ? "/kid/germs" : [...KID_NAV, ...KID_TABS].map(([p]) => p).filter((p) => p !== "/kid").find((p) => path.startsWith(p)) ?? "/kid";
+  if (view === "kid") return path.startsWith("/kid/routines") ? "/kid/routines" : path.startsWith("/kid/learn") ? "/kid/germs" : [...KID_NAV, ...KID_TABS].map(([p]) => p).filter((p) => p !== "/kid").find((p) => path.startsWith(p)) ?? "/kid";
   if (path.startsWith("/washes")) return "/washes";
   return [...PARENT_NAV, ...PARENT_MORE].some(([p]) => p === path) ? path : "/";
 }
@@ -81,10 +81,11 @@ export function KidPicker() {
 
 export function BottomTabs({ path }: { path: string }) {
   const { view } = useMode();
+  const board = useBoard();
   const current = currentItem(path, view);
   return (
     <nav className="tabs" aria-label="Main">
-      {(view === "kid" ? KID_TABS : PARENT_NAV).map(([to, icon, label]) => (
+      {(view === "kid" ? (board ? KID_TABS.map((t) => (t[0] === "/settings" ? (["/kid/routines", t[1], t[2]] as const) : t)) : KID_TABS) : PARENT_NAV).map(([to, icon, label]) => (
         <Link key={to} to={to} aria-current={current === to ? "page" : undefined}><Icon name={icon} size={22} />{label}</Link>
       ))}
     </nav>

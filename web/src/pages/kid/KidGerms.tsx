@@ -3,6 +3,7 @@ import { send, useApi, ZONE_MOVES, ZONE_NAMES, ZONES, type ApiError, type Child,
 import { go, Link } from "../../router";
 import { Creature } from "../../components/Creature";
 import { Playground } from "../../components/Playground";
+import { useBoard } from "../../mode";
 import { Icon } from "../../components/icons";
 import { Bar, Button, InlineError, Pending, Sheet } from "../../components/ui";
 import { GERM_NAMES, HIDES, RARITY, WHY } from "../../germs";
@@ -43,6 +44,7 @@ export default function KidGerms() {
   const { data: dex, error, reload } = useApi<Dex>("/api/v1/app/germdex");
   const { data: shop } = useApi<GermShop>("/api/v1/app/rewards");
   const { data: kids } = useApi<Child[]>("/api/v1/app/children");
+  const board = useBoard();
   const { data: ins } = useApi<Insights>("/api/v1/app/insights?days=14");
   const [open, setOpen] = useState<string | null>(null);
   const level = (z: Zone) => { const x = ins?.zones.find((y) => y.zone === z); if (!x || !x.n) return ["new", "Not tried yet"] as const; const r = x.full / x.n; return r >= 0.7 ? ["mastered", "Mastered"] as const : r <= 0.35 ? ["practice", "Needs practice"] as const : ["learning", "Practicing"] as const; };
@@ -75,6 +77,7 @@ export default function KidGerms() {
             ))}
           </div>
 
+          {!board && <>
           <section className="card boss boss-panel">
             <Creature id={dex.boss.germ} size={104} />
             <div className="grow">
@@ -106,6 +109,7 @@ export default function KidGerms() {
             ))}
           </ul>
           <p className="muted center" style={{ marginTop: 14 }}>"Zapped" counts the washes where that germ's part of the hand got its full scrub.</p>
+          </>}
         </>
       )}
       {picked && <GermSheet g={picked} shop={shop} onClose={() => setOpen(null)} />}
