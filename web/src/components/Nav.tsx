@@ -129,7 +129,7 @@ export function TopBar({ path }: { path: string }) {
     <header className="topbar">
       <Brand />
       <nav className="topnav" aria-label="Main">
-        {[...PARENT_NAV, PARENT_MORE[0]].map(([to, icon, label]) => (
+        {PARENT_NAV.map(([to, icon, label]) => (
           <Link key={to} to={to} aria-current={current === to ? "page" : undefined}><Icon name={icon} size={17} />{label}</Link>
         ))}
       </nav>

@@ -136,7 +136,6 @@ function Shell() {
           <Brand />
           <span style={{ display: "inline-flex", alignItems: "center", gap: 2 }}>
             <ViewSwitch />
-            {view === "parent" && <Link to="/extensions" className="icon-btn" aria-label="Extensions" aria-current={path === "/extensions" ? "page" : undefined}><Icon name="grid" size={22} /></Link>}
             {view === "parent" && <Link to="/settings" className="icon-btn" aria-label="Settings" aria-current={path === "/settings" ? "page" : undefined}><Icon name="gear" size={22} /></Link>}
           </span>
         </header>
