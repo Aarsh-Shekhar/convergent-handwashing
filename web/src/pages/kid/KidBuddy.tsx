@@ -12,7 +12,7 @@ import { useLive } from "../../live";
 const how = (i: WearItem) => i.goal === "stars" ? `Earn ${i.target} stars` : i.goal === "germs" ? `Catch ${i.target} germs` : i.goal === "streak" ? `${i.target} days in a row` : "";
 const RARITY = { common: "Common", rare: "Rare", epic: "Epic", legendary: "Legendary" } as const;
 
-export default function KidBuddy() {
+export default function KidBuddy({ onClose }: { onClose?: () => void } = {}) {
   const { data: w, error, reload } = useApi<Wardrobe>("/api/v1/app/wardrobe");
   const { refresh } = useLive();
   const [wearing, setWearing] = useState<string[]>([]);
@@ -30,7 +30,7 @@ export default function KidBuddy() {
   const save = () => send("PUT", "/api/v1/app/wardrobe", { wearing, buddy }).then(() => { setFailed(null); setSaved(true); refresh(); }, setFailed);
   return (
     <div className="page">
-      <div className="fg-ready"><b>Ready for today's wash{kid ? `, ${kid.name}` : ""}?</b>{home && <span className="coin num" aria-label={`${home.points} points`}><Icon name="coin" size={18} />{home.points.toLocaleString()}</span>}</div>
+      <div className="fg-ready"><b>{onClose ? `${kid?.name ?? "Your"}'s Scrubby` : `Ready for today's wash${kid ? `, ${kid.name}` : ""}?`}</b>{home && <span className="coin num" aria-label={`${home.points} points`}><Icon name="coin" size={18} />{home.points.toLocaleString()}</span>}{onClose && <button type="button" className="icon-btn peek-x" aria-label="Close dress up" onClick={onClose}><Icon name="close" size={22} /></button>}</div>
       <header className={board ? "dress-stage garden" : "dress-stage"}>
         {board ? <Garden /> : <BayScene />}
         <Buddy key={board ? `${buddy}-${wearing.join()}` : "b"} id={buddy} look={wearing} size={190} bob label={`Your buddy wearing ${wearing.length ? wearing.map((x) => w.items.find((i) => i.id === x)?.name.toLowerCase()).join(", ") : "nothing yet"}`} />

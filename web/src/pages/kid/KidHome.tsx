@@ -10,7 +10,7 @@ import { Bar, Button, EmptyState, Pending, Stars } from "../../components/ui";
 import { GERM_NAMES } from "../../germs";
 import { useLive, useWashStage } from "../../live";
 import { useBoard, useMode } from "../../mode";
-import { ViewPill, ViewSwitch } from "../../components/Nav";
+import { ViewSwitch } from "../../components/Nav";
 import { go, Link } from "../../router";
 import { currentPlace, placePath } from "./KidMap";
 
@@ -38,11 +38,11 @@ export default function KidHome() {
   return (
     <div className="page">
       <header className={layout === "phone" ? "fg-top" : "fg-top wide"}>
-        <span><small>{new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</small><h1>Hi {kid?.name ?? "there"}!</h1></span>
-        {board ? <ViewPill /> : layout === "phone" && <ViewSwitch />}
+        <span><small>{new Date().toLocaleDateString(undefined, { weekday: "short", month: "short", day: "numeric" })}</small><h1>{board ? `${kid?.name ?? "Your child"}'s washing` : `Hi ${kid?.name ?? "there"}!`}</h1></span>
+        {!board && layout === "phone" && <ViewSwitch />}
       </header>
 
-      {kids && kids.length > 1 && (
+      {!board && kids && kids.length > 1 && (
         <div className="kidpills" role="radiogroup" aria-label="Who is washing">
           {kids.map((k) => (
             <button key={k.id} type="button" role="radio" aria-checked={!!k.active} className="kidpill" onClick={() => !k.active && send("POST", `/api/v1/app/children/${k.id}/activate`).then(refresh, refresh)}>
@@ -75,7 +75,7 @@ export default function KidHome() {
                 <svg width="0" height="0" aria-hidden="true"><defs><linearGradient id="fg-ring" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stopColor="#7fe3e0" /><stop offset="1" stopColor="#58b565" /></linearGradient></defs></svg>
               </section>
             )}
-            {ins && (
+            {!board && ins && (
               <section className="card fg-summary">
                 <div className="sec" style={{ marginTop: 0 }}><h2 className="h2" style={{ margin: 0 }}>{kid?.name ?? "Your"}'s summary</h2><span className="muted">Last 7 days</span></div>
                 <ul>
@@ -92,7 +92,17 @@ export default function KidHome() {
                 </ul>
               </section>
             )}
-            {ins && <Link to="/kid/progress" className="btn wide fg-details">See {kid?.name ?? "your"}'s details <Icon name="next" size={18} /></Link>}
+            {!board && ins && <Link to="/kid/progress" className="btn wide fg-details">See {kid?.name ?? "your"}'s details <Icon name="next" size={18} /></Link>}
+            {board && ins && (() => {
+              const weak = [...ins.zones].filter((z) => z.n > 0).sort((a, b) => a.full / a.n - b.full / b.n)[0];
+              return (
+                <div className="fg-tiles">
+                  <div className="card"><span className="ic green"><Icon name="drop" size={22} /></span><b className="num">{h.today}<small>/{h.goal}</small></b><span>Washes today</span></div>
+                  <div className="card"><span className="ic fire"><Icon name="flame" size={22} /></span><b className="num">{h.streak}</b><span>Day streak</span></div>
+                  {weak && <div className="card"><Creature id={germFor(weak.zone)} size={40} /><b className="word">{ZONE_NAMES[weak.zone]}</b><span>Missed most</span></div>}
+                </div>
+              );
+            })()}
             {w && (
               <Link to={`/kid/wash/${encodeURIComponent(w.wash_id)}`} className="card fg-latest" aria-label={`Latest wash: ${w.label}, ${w.time}. Open it`}>
                 <Creature id={practise ? germFor(practise) : kid?.buddy ?? "bubbles"} size={50} />

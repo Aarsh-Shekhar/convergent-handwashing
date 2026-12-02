@@ -360,3 +360,43 @@ a.move { text-decoration: none; } .move .grow { flex: 1; min-width: 0; }
 .fg-sheet.clean .buddy-pick[aria-checked="true"] { border-width: 3.5px; background: #c6e0fa; opacity: 1; box-shadow: 0 4px 0 var(--navy); transform: translateY(-2px); }
 .fg-sheet.clean .btn { min-height: 62px; font-size: 21px; }
 .fg-sheet.clean .wear { flex-basis: 82px; } .fg-sheet.clean .wear b { font-size: 13px; white-space: nowrap; }
+
+/* ---------- grown-up phone app: picture tiles, play limit, the peeking germ ---------- */
+.fg-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.fg-tiles .card { display: grid; justify-items: center; gap: 2px; padding: 14px 6px 12px; text-align: center; }
+.fg-tiles .ic { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; } .fg-tiles .ic.green { background: var(--mint-tint); color: #17703c; } .fg-tiles .ic.fire { background: #ffe6cc; color: #e07a1c; }
+.fg-tiles b { font: 800 30px/1.1 var(--display); color: var(--navy); } .fg-tiles b small { font-size: 17px; color: var(--ink-3); } .fg-tiles b.word { font-size: 17px; line-height: 1.75; }
+.fg-tiles span:last-child { font: 500 12.5px/1.2 "Inter Variable", sans-serif; color: var(--ink-2); }
+.fg-limit .card { margin-bottom: 12px; }
+.lim-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; } .lim-top small { display: block; font: 500 13px/1.3 "Inter Variable", sans-serif; color: var(--ink-2); } .lim-top b { display: block; font: 800 44px/1 var(--display); color: var(--navy); }
+.lim-chart { position: relative; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; height: 170px; margin: 16px 0 6px; padding-bottom: 22px; }
+.lim-chart span { position: relative; display: flex; align-items: flex-end; justify-content: center; font: 500 12.5px/1 "Inter Variable", sans-serif; color: var(--ink-2); }
+.lim-chart span i { width: 100%; max-width: 30px; min-height: 3px; border-radius: 9px 9px 3px 3px; background: var(--ring-green); margin-bottom: 0; } .lim-chart span.over i { background: var(--ring-pink); }
+.lim-chart span { padding-bottom: 0; } .lim-chart span::after { content: ""; } .lim-chart span { flex-direction: column-reverse; justify-content: flex-start; gap: 6px; height: 100%; } .lim-chart span i { flex: none; }
+.lim-chart .line { position: absolute; left: 0; right: 0; height: 0; border-top: 2.5px dashed var(--navy); z-index: 1; margin-bottom: 20px; } .lim-chart .line b { position: absolute; right: 0; bottom: 4px; padding: 1px 7px; border-radius: 999px; background: var(--navy); color: #fff; font: 600 11.5px/1.5 "Inter Variable", sans-serif; }
+.lim-set { display: flex; align-items: center; gap: 10px; } .lim-set .grow { flex: 1; min-width: 0; } .lim-set b { display: block; font: 700 16px/1.3 "Inter Variable", sans-serif; color: var(--ink); } .lim-set small { font: 400 13px/1.3 "Inter Variable", sans-serif; color: var(--ink-2); }
+.lim-set .big { font: 800 26px/1 var(--display); color: var(--navy); min-width: 58px; text-align: center; }
+.icon-btn.round { width: 44px; height: 44px; border-radius: 50%; background: var(--aqua-tile); color: var(--navy); } .icon-btn.round:disabled { opacity: 0.4; }
+.shieldic { width: 44px; height: 44px; flex: none; border-radius: 12px; background: var(--navy); color: #fff; display: grid; place-items: center; }
+.btn.lim-pause { min-height: 56px; gap: 8px; font: 700 16px/1.2 "Inter Variable", sans-serif; }
+
+.peek { position: fixed; right: -30px; bottom: calc(118px + env(safe-area-inset-bottom)); z-index: 40; width: 96px; height: 84px; padding: 0; border: 0; background: none; cursor: pointer; transition: right 0.2s; }
+.peek:hover, .peek:focus-visible { right: -14px; }
+.peek .creature { transform-origin: 70% 90%; animation: peekwave 1.6s ease-in-out infinite; filter: drop-shadow(0 6px 10px rgba(39, 73, 107, 0.3)); }
+@keyframes peekwave { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(4deg) translateX(-6px); } }
+.peek i { position: absolute; right: 74px; top: 6px; padding: 5px 10px; border-radius: 12px 12px 2px 12px; background: var(--navy); color: #fff; font: 700 12px/1.2 "Inter Variable", sans-serif; font-style: normal; white-space: nowrap; animation: peeksay 3.2s ease-in-out infinite; }
+@keyframes peeksay { 0%, 12%, 88%, 100% { transform: scale(0); } 22%, 78% { transform: scale(1); } }
+.peek-back { position: fixed; inset: 0; z-index: 80; background: rgba(20, 40, 62, 0.5); display: grid; align-items: end; animation: peekdim 0.2s both; }
+@keyframes peekdim { from { background: rgba(20, 40, 62, 0); } }
+.peek-sheet { height: 80%; overflow-y: auto; border-radius: 30px 30px 0 0; background: #fff7ea; box-shadow: 0 -10px 40px rgba(20, 40, 62, 0.35); animation: peekup 0.38s cubic-bezier(0.2, 1.1, 0.3, 1) both; scrollbar-width: none; } .peek-sheet::-webkit-scrollbar { display: none; }
+@keyframes peekup { from { transform: translateY(100%); } }
+.peek-sheet .page { padding-top: 0 !important; padding-bottom: 20px; min-height: 0; }
+.peek-sheet .fg-ready { margin-top: 0; padding-top: 14px; border-radius: 30px 30px 0 0; position: sticky; top: 0; z-index: 3; } .peek-sheet .fg-ready b { margin-right: auto; font: 800 20px/1.2 var(--display); }
+.peek-sheet .fg-ready .peek-x { margin-right: -8px; }
+.app[data-layout="phone"] .peek-sheet .fg-ready + .dress-stage.garden { height: 210px; } .peek-sheet .dress-stage.garden .buddy-wear { margin-bottom: 30px; transform: scale(0.82); transform-origin: 50% 100%; animation: none; }
+.peek-sheet .fg-sheet.clean { padding-top: 18px; } .peek-sheet .fg-sheet.clean .fg-title { font-size: 26px; }
+@media (prefers-reduced-motion: reduce) { .peek .creature, .peek i, .peek-sheet, .peek-back { animation: none; } .peek i { transform: scale(1); } }
+.peek { top: calc(2px + env(safe-area-inset-top)); bottom: auto; right: -24px; width: 84px; height: 72px; } .peek .creature { width: 68px !important; height: 68px !important; }
+.peek i { right: 66px; top: 22px; border-radius: 12px 2px 12px 12px; }
+.lim-chart span { flex-direction: column; justify-content: flex-end; } .lim-chart { padding-bottom: 0; } .lim-chart .line { margin-bottom: 19px; }
+.lim-chart { margin-top: 30px; }
