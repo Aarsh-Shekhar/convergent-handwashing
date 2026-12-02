@@ -24,7 +24,7 @@ export const PARENT_MORE: readonly Item[] = [["/extensions", "grid", "Extensions
 
 /** The nav item a path belongs to (a wash's page sits under Washes, a kid's wash result under Home). */
 export function currentItem(path: string, view: View): string {
-  if (view === "kid") return path.startsWith("/kid/limit") ? "/kid/limit" : path.startsWith("/kid/last") || path.startsWith("/kid/wash") ? "/kid/last" : path.startsWith("/kid/learn") ? "/kid/germs" : [...KID_NAV, ...KID_TABS].map(([p]) => p).filter((p) => p !== "/kid").find((p) => path.startsWith(p)) ?? "/kid";
+  if (view === "kid") return path.startsWith("/kid/limit") ? "/kid/limit" : path.startsWith("/kid/last") ? "/kid/last" : path.startsWith("/kid/learn") ? "/kid/germs" : [...KID_NAV, ...KID_TABS].map(([p]) => p).filter((p) => p !== "/kid").find((p) => path.startsWith(p)) ?? "/kid";
   if (path.startsWith("/washes")) return "/washes";
   return [...PARENT_NAV, ...PARENT_MORE].some(([p]) => p === path) ? path : "/";
 }
