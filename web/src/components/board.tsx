@@ -161,3 +161,20 @@ export function BoardHand({ side, picked, weak, weakLabel, onPick }: { side: "pa
     </div></div>
   );
 }
+
+/** A day's colour from its average score: green is good, yellow is okay, red needs work, none is no washes. */
+export type DayTone = "good" | "ok" | "low" | "none";
+export const dayTone = (avg: number | null): DayTone => (avg === null ? "none" : avg >= 70 ? "good" : avg >= 50 ? "ok" : "low");
+export const TONE_WORD: Record<DayTone, string> = { good: "Great", ok: "Okay", low: "Needs work", none: "No washes" };
+
+/** A few plain sentences, each with a badge. `lines` come from tracking.plainSummary, so every number is the backend's. */
+export function Plain({ lines }: { lines: { tone: "good" | "watch" | "info"; text: string }[] }) {
+  return (
+    <ul className="fg-plain">
+      {lines.map((l, i) => {
+        const [lead, ...rest] = l.text.split(": ");
+        return <li key={i}><Hex tone={l.tone === "info" ? "best" : l.tone === "good" ? (i === 0 ? "good" : "info") : "watch"} icon={l.tone === "info" ? "crown" : l.tone === "good" ? "check" : "close"} /><span>{rest.length ? <><b>{lead}</b>: {rest.join(": ")}</> : l.text}</span></li>;
+      })}
+    </ul>
+  );
+}

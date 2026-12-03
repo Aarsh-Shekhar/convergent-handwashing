@@ -1,7 +1,8 @@
 // The board's progress page: Day, Week and Month. All numbers come from the insights endpoint.
 import { useState } from "react";
-import { useApi, type Home, type Insights, type WashView } from "../../api";
-import { AreaRows, before, Delta, MonthRings, pct, span, TripleRing, WeekBars } from "../../components/board";
+import { useApi, ZONE_NAMES, type Home, type Insights, type WashView } from "../../api";
+import { plainSummary } from "../../tracking";
+import { AreaRows, Plain, before, Delta, MonthRings, pct, span, TripleRing, WeekBars } from "../../components/board";
 import { Icon } from "../../components/icons";
 import { Pending, SegmentedTabs } from "../../components/ui";
 import { Link } from "../../router";
@@ -47,6 +48,7 @@ export default function KidProgress() {
         const score = (date: string) => d14.per_day.find((x) => x.date === date)?.avg_score ?? null;
         return (
           <div className="stack" style={{ marginTop: 14 }}>
+            <section className="card"><h2 className="h2">This week in plain words</h2><Plain lines={plainSummary(d7, name === "Your" ? "your child" : name).slice(0, 4)} /></section>
             <div className="fg-stats three">
               <div className="card"><span>Avg wash time</span><b className="num">{s.scrub_s === null ? "–" : `${Math.round(s.scrub_s)}s`}</b>{p.scrub_s !== null && s.scrub_s !== null && <Delta value={s.scrub_s - p.scrub_s} unit="s" />}<small>{p.scrub_s === null ? "no week before" : `vs ${Math.round(p.scrub_s)}s last week`}</small></div>
               <div className="card mid"><span>Streak</span><b className="num">{h?.streak ?? 0}</b><i aria-hidden="true"><Icon name="flame" size={22} /></i></div>
@@ -56,10 +58,12 @@ export default function KidProgress() {
               <div className="sec" style={{ marginTop: 0 }}><h2 className="h2" style={{ margin: 0 }}>This week vs last week</h2><span className="fg-key"><i />This<i className="last" />Last</span></div>
               <p className="muted">Average score by day</p>
               <WeekBars now={Array.from({ length: 7 }, (_, i) => (dayOf(i) > today ? null : score(dayOf(i))))} last={Array.from({ length: 7 }, (_, i) => score(dayOf(i - 7)))} />
+              {(() => { const sc = Array.from({ length: 7 }, (_, i) => (dayOf(i) > today ? null : score(dayOf(i)))); const best = sc.reduce<number | null>((b, v, i) => (v !== null && (b === null || v > sc[b]!) ? i : b), null); return best !== null && <p className="fg-say">Best day so far: <b>{["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][best]}</b>, with an average score of {Math.round(sc[best]!)}. Dark bars are this week, light bars are last week.</p>; })()}
             </section>
             <section className="card">
               <div className="sec" style={{ marginTop: 0 }}><h2 className="h2" style={{ margin: 0 }}>By hand area</h2><span className="muted"><b className="tickkey" /> last week</span></div>
               <AreaRows now={s} last={p.n > 0 ? p : null} how={() => <Link to="/kid/learn" className="how-link">Watch how <Icon name="next" size={15} /></Link>} />
+              {(() => { const zs = (Object.entries(s.zones) as [keyof typeof s.zones, number | null][]).filter(([, v]) => v !== null).sort((x, y) => x[1]! - y[1]!); const lo = zs[0], hi = zs[zs.length - 1]; return lo && hi && <p className="fg-say"><b>{ZONE_NAMES[lo[0]]}</b> got a full scrub in {Math.round(lo[1]! * 100)}% of washes, the lowest. <b>{ZONE_NAMES[hi[0]]}</b> are the strongest at {Math.round(hi[1]! * 100)}%. Each bar is how often that area got its full 3 seconds.</p>; })()}
             </section>
           </div>
         );

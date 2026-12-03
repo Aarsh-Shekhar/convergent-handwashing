@@ -14,6 +14,7 @@ import KidHome from "./pages/kid/KidHome";
 import KidProgress from "./pages/kid/KidProgress";
 import KidLast from "./pages/kid/KidLast";
 import KidLimit from "./pages/kid/KidLimit";
+import KidCalendar from "./pages/kid/KidCalendar";
 import { Peek } from "./components/Peek";
 import KidLive from "./pages/kid/KidLive";
 import KidMap from "./pages/kid/KidMap";
@@ -45,6 +46,7 @@ function Screen({ path }: { path: string }): ReactNode {
     case "/kid/progress": return <KidProgress />;
     case "/kid/last": return <KidLast />;
     case "/kid/limit": return <KidLimit />;
+    case "/kid/calendar": return <KidCalendar />;
     case "/": return <Overview />;
     case "/washes": return <Washes />;
     case "/insights": return <Insights />;

@@ -25,7 +25,7 @@ export default function KidLearn() {
   const pick = (z: Zone) => { setZone(z); if (z === "backs") setSide("back"); else if (z === "palms" || z === "between_fingers") setSide("palm"); };
   return (
     <div className="page fg-learn">
-      <header className="fg-head"><Link to="/kid/germs" aria-label="Back to the Germ-dex"><Icon name="back" size={22} /></Link><h1>Learn to scrub</h1></header>
+      <header className="fg-head"><Link to="/kid" aria-label="Back to home"><Icon name="back" size={22} /></Link><h1>Learn to scrub</h1></header>
       <p className="muted center" style={{ marginBottom: 12 }}>Tap a spot on the hand to see how to scrub it.</p>
       <div className="center"><SegmentedTabs label="Side of the hand" value={side} onChange={setSide} options={[["palm", "Palm side"], ["back", "Back side"]]} /></div>
       <div className="kid-grid" style={{ marginTop: 12 }}>

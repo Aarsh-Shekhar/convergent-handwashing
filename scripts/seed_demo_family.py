@@ -52,8 +52,12 @@ def score_for(seconds: dict[str, float], c: ScoringConfig) -> WashScore:
                      next_step=next((st.technique for st in steps if not st.done), None), points=points, stars=stars)
 
 
-def washes_for(kid: str, tz: ZoneInfo, now: datetime, rng: random.Random, cfg: ScoringConfig) -> list[WashRecord]:
-    plan = list(PLAN[kid])
+def washes_for(kid: str, tz: ZoneInfo, now: datetime, rng: random.Random, cfg: ScoringConfig, history: int = 0) -> list[WashRecord]:
+    # --history adds earlier days (made up like the rest) so a month view has something to show. Good and bad days are mixed on purpose.
+    old = random.Random(f"{kid}-history")
+    extra = [old.choice([1, 2, 2, 3, 3, 4]) for _ in range(history)]
+    mood = [old.choice([0.3, 0.6, 1.0, 1.0, 1.6, 2.4]) for _ in range(history)]
+    plan = extra + list(PLAN[kid])
     local_now = now.astimezone(tz)
     today = local_now.replace(hour=0, minute=0, second=0, microsecond=0)
     # today only gets the routine times that have already passed; the rest of today's share moves to the first day
@@ -64,10 +68,14 @@ def washes_for(kid: str, tz: ZoneInfo, now: datetime, rng: random.Random, cfg: S
     out: list[WashRecord] = []
     for back, count in zip(range(len(plan) - 1, -1, -1), plan, strict=True):
         day = today - timedelta(days=back)
-        hours = sorted(rng.sample(passed if back == 0 else ROUTINE_HOURS, count))
+        hours = sorted((old if back >= len(PLAN[kid]) else rng).sample(passed if back == 0 else ROUTINE_HOURS, count))
         for h in hours:
             ended = (day + timedelta(hours=h, minutes=rng.randint(0, 9))).astimezone(UTC)
-            seconds = {t: 0.0 if rng.random() < SKIP[kid][t] else round(rng.uniform(3.0, 5.5), 1) for t in STEPS}
+            if back >= len(PLAN[kid]):
+                m = mood[len(plan) - 1 - back]
+                seconds = {t: 0.0 if old.random() < min(SKIP[kid][t] * m, 0.95) else round(old.uniform(3.0, 5.5), 1) for t in STEPS}
+            else:
+                seconds = {t: 0.0 if rng.random() < SKIP[kid][t] else round(rng.uniform(3.0, 5.5), 1) for t in STEPS}
             if sum(seconds.values()) == 0:
                 seconds["palm_to_palm"] = 3.4
             took = round(sum(seconds.values()) + rng.uniform(6, 14), 1)   # hands in view: scrubbing plus rinsing
@@ -86,6 +94,7 @@ def main() -> int:
     ap.add_argument("--timezone", default="America/Chicago")
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--reset", action="store_true", help="empty the demo backend's app tables first")
+    ap.add_argument("--history", type=int, default=0, help="extra earlier days of made-up washes, for month views")
     args = ap.parse_args()
 
     token = load_settings().api_token
@@ -119,7 +128,7 @@ def main() -> int:
         sent = {}
         for kid, buddy, age in (("Leo", "minty", "7-8"), ("Mia", "scrubby", "5-6")):   # Mia last, so she is the active child
             call("POST", "/api/v1/app/children", {"name": kid, "buddy": buddy, "age_band": age})
-            records = sorted(washes_for(kid, tz, now, rng, cfg), key=lambda r: r.ended_utc)
+            records = sorted(washes_for(kid, tz, now, rng, cfg, args.history), key=lambda r: r.ended_utc)
             for rec in records:
                 call("POST", "/api/v1/washes", rec.model_dump(mode="json"))
             sent[kid] = len(records)
@@ -136,7 +145,7 @@ def main() -> int:
         home, trip = call("GET", "/api/v1/app/home"), call("GET", "/api/v1/app/adventure")
     print(f"seeded {args.url}: Mia {sent['Mia']} washes, Leo {sent['Leo']} washes (all made up)")
     print(f"Mia: {home['points']} points, {home['zaps']} zaps, {home['streak']}-day streak, next on the map: "
-          f"{trip['next']['name']} in {trip['next']['washes_left']} wash(es)")
+          + (f"{trip['next']['name']} in {trip['next']['washes_left']} wash(es)" if trip["next"] else "every place is open"))
     return 0
 
 

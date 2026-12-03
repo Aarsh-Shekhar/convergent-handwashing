@@ -1,10 +1,10 @@
 // Last wash: the same picture as the live screen, for the wash that already happened.
 // A child does not hold a phone at the sink, so this is where they look afterwards.
-import { useApi, type WashDetail, type WashView, type Zone } from "../../api";
+import { useApi, ZONE_MOVES, type WashDetail, type WashView, type Zone } from "../../api";
 import { Creature, germFor } from "../../components/Creature";
 import { Icon } from "../../components/icons";
 import { EmptyState, Pending, Ring, Stars } from "../../components/ui";
-import { go } from "../../router";
+import { go, Link } from "../../router";
 import { ClipPlayer, when } from "../../wash";
 
 const STEPS: [technique: string, label: string, zone: Zone][] = [
@@ -55,6 +55,21 @@ export default function KidLast() {
             })}
           </div>
         </section>
+        {(() => {
+          const todo = STEPS.filter(([t]) => !(w.steps.find((x) => x.technique === t)?.done)).filter(([, , z], i, all) => all.findIndex((y) => y[2] === z) === i).slice(0, 2);
+          return todo.length > 0 && (
+            <section className="card fg-next">
+              <h2 className="h2">Next steps</h2>
+              {todo.map(([t, label, zone]) => (
+                <Link key={t} to={`/kid/learn?move=${zone}`} className="next-row">
+                  <Creature id={germFor(zone)} size={44} />
+                  <span className="grow"><b>Practice {label.toLowerCase()}</b><small>{ZONE_MOVES[zone][0].toUpperCase() + ZONE_MOVES[zone].slice(1)}, and count to three.</small></span>
+                  <Icon name="next" size={18} />
+                </Link>
+              ))}
+            </section>
+          );
+        })()}
         <button type="button" className="btn quiet wide" onClick={() => go(`/kid/wash/${encodeURIComponent(w.wash_id)}`)}>See every camera angle</button>
       </div>
       <p className="muted center" style={{ marginTop: 14 }}>Seconds are scrubbing the station recognized. The score measures motion time, not how clean the hands are.</p>

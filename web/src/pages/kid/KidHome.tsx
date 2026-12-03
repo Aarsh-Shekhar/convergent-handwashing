@@ -1,5 +1,5 @@
-import { send, useApi, ZONE_MOVES, ZONE_NAMES, type Adventure, type Child, type Home, type Insights, type Quest, type WeekProgress } from "../../api";
-import { Delta, Hex } from "../../components/board";
+import { send, useApi, ZONE_MOVES, ZONE_NAMES, type Adventure, type Child, type Home, type Insights, type Quest, type WashView, type WeekProgress } from "../../api";
+import { dayTone, Delta, Hex } from "../../components/board";
 import { plainSummary } from "../../tracking";
 import { BayScene } from "../../art/scenes";
 import { useState } from "react";
@@ -30,6 +30,7 @@ export default function KidHome() {
   const { data: ins } = useApi<Insights>("/api/v1/app/insights?days=7");
   const board = useBoard();
   const [poked, setPoked] = useState(0);
+  const { data: washes } = useApi<WashView[]>(board ? "/api/v1/app/washes" : null);
   const kid = h?.child;
   const todayIdx = (new Date().getDay() + 6) % 7;
   const w = h?.latest;
@@ -101,6 +102,12 @@ export default function KidHome() {
                   <div className="card"><span className="ic fire"><Icon name="flame" size={22} /></span><b className="num">{h.streak}</b><span>Day streak</span></div>
                   {weak && <div className="card"><Creature id={germFor(weak.zone)} size={40} /><b className="word">{ZONE_NAMES[weak.zone]}</b><span>Missed most</span></div>}
                 </div>
+                {washes && (
+                  <Link to="/kid/calendar" className="card fg-week" aria-label="This week, day by day. Open the calendar">
+                    <span className="sec" style={{ margin: 0 }}><b>This week</b><span className="how-link" style={{ minHeight: 0 }}>Calendar <Icon name="next" size={15} /></span></span>
+                    <span className="dots">{Array.from({ length: 7 }, (_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); const day = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; const ws = washes.filter((x) => x.day === day); const t = dayTone(ws.length ? ws.reduce((q, x) => q + x.points, 0) / ws.length : null); return <span key={day}><i className={t}>{ws.length || ""}</i>{d.toLocaleDateString(undefined, { weekday: "narrow" })}</span>; })}</span>
+                  </Link>
+                )}
                 {weak && weak.missed > 0 && (
                   <section className="card fg-tip">
                     <Creature id={germFor(weak.zone)} size={64} />
@@ -109,6 +116,7 @@ export default function KidHome() {
                       <b>Practice {ZONE_NAMES[weak.zone].toLowerCase()} together</b>
                       <p>{ZONE_MOVES[weak.zone][0].toUpperCase() + ZONE_MOVES[weak.zone].slice(1)}, and count to three.</p>
                       <span className="pill pink">Missed in {weak.missed} of {weak.n} washes</span>
+                      <Link to={`/kid/learn?move=${weak.zone}`} className="btn small fg-show">Show the move <Icon name="next" size={16} /></Link>
                     </div>
                   </section>
                 )}

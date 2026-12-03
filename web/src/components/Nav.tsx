@@ -16,7 +16,7 @@ export const KID_NAV: readonly Item[] = [["/kid", "home", "Home"], ["/kid/live",
 /** The phone tab bar follows the design team's board. Live, Map and Rewards are one tap from Home. */
 export const KID_TABS: readonly Item[] = [["/kid", "home", "Home"], ["/kid/progress", "chart", "Progress"], ["/kid/buddy", "kid", "Profile"], ["/kid/germs", "germ", "Germ-dex"], ["/settings", "gear", "Settings"]];
 /** On a phone the app is the grown-up app from the design board: four tabs, and the child's dress-up behind the peeking germ. */
-export const BOARD_TABS: readonly Item[] = [["/kid", "home", "Home"], ["/kid/last", "clock", "Last wash"], ["/kid/progress", "chart", "Progress"], ["/kid/limit", "shield", "Play limit"]];
+export const BOARD_TABS: readonly Item[] = [["/kid", "home", "Home"], ["/kid/calendar", "calendar", "Calendar"], ["/kid/last", "clock", "Last wash"], ["/kid/progress", "chart", "Progress"], ["/kid/limit", "shield", "Limit"]];
 export const PARENT_NAV: readonly Item[] = [["/", "home", "Overview"], ["/washes", "list", "Washes"], ["/insights", "chart", "Insights"], ["/rewards", "gift", "Rewards"], ["/station", "station", "Station"]];
 
 /** Reached from the side bar on desktop and from the top strip on a phone. */
@@ -24,7 +24,7 @@ export const PARENT_MORE: readonly Item[] = [["/extensions", "grid", "Extensions
 
 /** The nav item a path belongs to (a wash's page sits under Washes, a kid's wash result under Home). */
 export function currentItem(path: string, view: View): string {
-  if (view === "kid") return path.startsWith("/kid/limit") ? "/kid/limit" : path.startsWith("/kid/last") ? "/kid/last" : path.startsWith("/kid/learn") ? "/kid/germs" : [...KID_NAV, ...KID_TABS].map(([p]) => p).filter((p) => p !== "/kid").find((p) => path.startsWith(p)) ?? "/kid";
+  if (view === "kid") return path.startsWith("/kid/limit") ? "/kid/limit" : path.startsWith("/kid/calendar") ? "/kid/calendar" : path.startsWith("/kid/last") ? "/kid/last" : path.startsWith("/kid/learn") ? "/kid/germs" : [...KID_NAV, ...KID_TABS].map(([p]) => p).filter((p) => p !== "/kid").find((p) => path.startsWith(p)) ?? "/kid";
   if (path.startsWith("/washes")) return "/washes";
   return [...PARENT_NAV, ...PARENT_MORE].some(([p]) => p === path) ? path : "/";
 }
