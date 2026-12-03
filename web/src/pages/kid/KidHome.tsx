@@ -95,12 +95,24 @@ export default function KidHome() {
             {!board && ins && <Link to="/kid/progress" className="btn wide fg-details">See {kid?.name ?? "your"}'s details <Icon name="next" size={18} /></Link>}
             {board && ins && (() => {
               const weak = [...ins.zones].filter((z) => z.n > 0).sort((a, b) => a.full / a.n - b.full / b.n)[0];
-              return (
+              return (<>
                 <div className="fg-tiles">
                   <div className="card"><span className="ic green"><Icon name="drop" size={22} /></span><b className="num">{h.today}<small>/{h.goal}</small></b><span>Washes today</span></div>
                   <div className="card"><span className="ic fire"><Icon name="flame" size={22} /></span><b className="num">{h.streak}</b><span>Day streak</span></div>
                   {weak && <div className="card"><Creature id={germFor(weak.zone)} size={40} /><b className="word">{ZONE_NAMES[weak.zone]}</b><span>Missed most</span></div>}
                 </div>
+                {weak && weak.missed > 0 && (
+                  <section className="card fg-tip">
+                    <Creature id={germFor(weak.zone)} size={64} />
+                    <div>
+                      <small>Try this tonight</small>
+                      <b>Practice {ZONE_NAMES[weak.zone].toLowerCase()} together</b>
+                      <p>{ZONE_MOVES[weak.zone][0].toUpperCase() + ZONE_MOVES[weak.zone].slice(1)}, and count to three.</p>
+                      <span className="pill pink">Missed in {weak.missed} of {weak.n} washes</span>
+                    </div>
+                  </section>
+                )}
+              </>
               );
             })()}
             {w && (

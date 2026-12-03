@@ -400,3 +400,6 @@ a.move { text-decoration: none; } .move .grow { flex: 1; min-width: 0; }
 .peek i { right: 66px; top: 22px; border-radius: 12px 2px 12px 12px; }
 .lim-chart span { flex-direction: column; justify-content: flex-end; } .lim-chart { padding-bottom: 0; } .lim-chart .line { margin-bottom: 19px; }
 .lim-chart { margin-top: 30px; }
+.fg-tip { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 14px; align-items: center; background: #fff7ea; border-color: #f1e2c4; }
+.fg-tip small { font: 700 12.5px/1.3 "Inter Variable", sans-serif; color: #946200; } .fg-tip b { display: block; font: 800 19px/1.2 var(--display); color: var(--navy); margin: 1px 0 3px; }
+.fg-tip p { font: 400 14px/1.4 "Inter Variable", sans-serif; color: var(--ink); margin-bottom: 8px; }
