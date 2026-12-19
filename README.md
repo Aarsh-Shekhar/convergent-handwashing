@@ -8,9 +8,9 @@ A camera watches a child's hands and recognizes each step of the World Health Or
 
 ## Demo
 
-<a href="docs/demo/scrubby-demo.mp4"><img src="docs/demo/scrubby-demo.gif" width="100%" alt="Germs projected onto hands at a real sink, then a tour of the app"></a>
+<a href="https://cdn.jsdelivr.net/gh/Aarsh-Shekhar/convergent-handwashing@main/docs/demo/scrubby-demo.mp4"><img src="docs/demo/scrubby-demo.gif" width="100%" alt="Germs projected onto hands at a real sink, then a tour of the app"></a>
 
-**[▶ Watch the full demo (45 seconds)](docs/demo/scrubby-demo.mp4)**
+**[▶ Watch the full demo (45 seconds)](https://cdn.jsdelivr.net/gh/Aarsh-Shekhar/convergent-handwashing@main/docs/demo/scrubby-demo.mp4)**
 
 <sub>The sink footage is real. The step names on screen were labeled by hand, and the score came from running our pipeline on the recorded wash afterward. The family in the app is made up.</sub>
 
