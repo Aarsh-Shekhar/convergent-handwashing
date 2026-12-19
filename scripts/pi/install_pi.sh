@@ -3,7 +3,7 @@
 #
 #   bash scripts/pi/install_pi.sh <LAPTOP_IP> <DEVICE_TOKEN>
 #
-# <LAPTOP_IP>    the laptop's LAN IP printed by START_LAPTOP.command
+# <LAPTOP_IP>    the laptop's LAN IP printed by launch/START_LAPTOP.command
 # <DEVICE_TOKEN> the CONVERGENT_DEVICE_TOKEN value from the laptop's .env
 #
 # Installs apt packages (picamera2 stack), creates .venv-pi, writes ~/pi_agent.yaml and
@@ -43,7 +43,7 @@ if ! grep -q '^dtoverlay=ov5647' "$CFG"; then
   sudo sed -i 's/^camera_auto_detect=1/camera_auto_detect=0/' "$CFG"
   grep -q '^camera_auto_detect=0' "$CFG" || echo 'camera_auto_detect=0' | sudo tee -a "$CFG" >/dev/null
   echo 'dtoverlay=ov5647' | sudo tee -a "$CFG" >/dev/null
-  echo "added dtoverlay=ov5647 to $CFG (reboot required). For motorized focus follow docs/PI_SETUP.md §4 (Arducam VCM overlay)."
+  echo "added dtoverlay=ov5647 to $CFG (reboot required). For motorized focus follow docs/hardware/PI_SETUP.md §4 (Arducam VCM overlay)."
 else
   echo "ov5647 overlay already present"
 fi
@@ -73,5 +73,5 @@ Pi setup finished.
   * If the overlay was just added: sudo reboot   (then: rpicam-hello --list-cameras  must show ov5647)
   * Start now:        sudo systemctl start convergent-agent     logs: journalctl -u convergent-agent -f
   * Run in foreground: set -a; . /etc/convergent.env; set +a; .venv-pi/bin/python -m convergent.pi_agent --config ~/pi_agent.yaml
-  * Laptop must be running START_LAPTOP.command (gateway ws://${LAPTOP_IP}:8765).
+  * Laptop must be running launch/START_LAPTOP.command (gateway ws://${LAPTOP_IP}:8765).
 EOF

@@ -1,6 +1,6 @@
 # Pitch deck material
 
-Raw material for the pitch deck, not slides. Sources are in `RESEARCH.md` (2026-11-17 round) unless noted. Tags: [E] study or published data, [M] manufacturer claim, [R] reviews or press. Check every number against its source before it goes on a slide.
+Raw material for the pitch deck, not slides. Sources are in `docs/notes/RESEARCH.md` (2026-11-17 round) unless noted. Tags: [E] study or published data, [M] manufacturer claim, [R] reviews or press. Check every number against its source before it goes on a slide.
 
 ## One-liner
 

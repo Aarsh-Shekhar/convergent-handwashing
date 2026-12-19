@@ -8,7 +8,7 @@ What was in the repository before the companion-app work, read from the source. 
 | Branch | Head | What it holds |
 | --- | --- | --- |
 | `main` | `1ac5ebe` (Andrew, Nov 15) | Recognition pipeline, projection, backend, Pi agent |
-| `bryan` | `082f206` (Bryan, Nov 17) | `main` plus research and pitch notes (`RESEARCH.md`, `NOTES.md`, `docs/PITCH_INFO.md`) |
+| `bryan` | `082f206` (Bryan, Nov 17) | `main` plus research and pitch notes (`docs/notes/RESEARCH.md`, `docs/notes/NOTES.md`, `docs/notes/PITCH_INFO.md`) |
 | `andrew` | `ceab9da` (Andrew, Nov 24 01:33) | `bryan` plus a parent app: backend tables and API, and a React + Vite web app |
 | `scrubble-companion` | this work | Branched from `andrew`. Nothing on the other branches was changed. |
 
@@ -36,7 +36,7 @@ duplicate a backend). Aarsh confirmed this choice.
    `/ws/v1/observations`. The web app refetches on that message.
 
 `_end_wash` is the finalization point. The only pipeline change in this work is there: the wash now goes
-to a durable queue instead of a blocking HTTP call (see `docs/session-contract.md`).
+to a durable queue instead of a blocking HTTP call (see `docs/app/session-contract.md`).
 
 ## What a wash record contains (and does not)
 
@@ -63,5 +63,5 @@ results, and never a "germs zapped 12/14" figure.
 - Any run on the real Pi, camera or projector. Nothing in this work was tested on hardware.
 - Andrew's local `.env` and port. `web/vite.config.ts` proxies to 8010; `configs/development.yaml` points the
   pipeline at 8000. The runbook uses 8000 for the real run.
-- Rights to the character art (see `docs/art-manifest.md`).
+- Rights to the character art (see `docs/app/art-manifest.md`).
 - Competition rules on AI-assisted code. The team must check them.

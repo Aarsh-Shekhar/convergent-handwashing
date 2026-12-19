@@ -162,7 +162,7 @@ hyper-parameters, each fold trains on only 3 of the 5 groups and early-stops on 
 Reading: on an unseen sink/camera placement (and very likely unseen washer) the model is at
 ~60–92 % frame accuracy depending on how different the location is, with only 60 % of the data
 to train on per fold. That is the number to expect on *our* faucet camera before any of our own
-recordings are added – and the reason `docs/HARDWARE_DAY_RUNBOOK.md` §4 asks for them on day one.
+recordings are added – and the reason `docs/hardware/HARDWARE_DAY_RUNBOOK.md` §4 asks for them on day one.
 
 Artifacts: `runs/lstm_sweep/{sweep,summary}.json`, `runs/lstm_crossval/crossval.json`,
 `models/skia_temporal/current/{meta,history}.json` (git-ignored `runs/`; the installed artifact is
@@ -182,13 +182,13 @@ committed).
 
 ## 5. macOS run (2026-11-07, MacBook Apple M3, macOS 26.5.2)
 
-`bash SETUP_MAC.command`: uv 0.13.7 → Python 3.11 + arm64 wheels (cv2 4.11.0, mediapipe 0.10.21,
+`bash launch/SETUP_MAC.command`: uv 0.13.7 → Python 3.11 + arm64 wheels (cv2 4.11.0, mediapipe 0.10.21,
 torch 2.6.0), `.env` written, MediaPipe `hand_landmarker.task` downloaded (so the tracker uses the
 `tasks` backend there), all artifacts found; pytest 118 passed + the replay-regression test, which
 had compared against the Linux (`solutions` backend) fingerprint – now one fingerprint per backend.
 Live pipeline on the M3: ~23 FPS on the sample video, tracker 34–52 ms/frame.
 
-## 6. Not verified (see IMPLEMENTATION_STATUS.md)
+## 6. Not verified (see docs/notes/IMPLEMENTATION_STATUS.md)
 
 webcam path; Picamera2 capture, B0176 focus control, `/dev/fb0`
 rendering, RIF6 HDMI mode, Wi-Fi throughput on the Pi 3 A+; accuracy of any model on our

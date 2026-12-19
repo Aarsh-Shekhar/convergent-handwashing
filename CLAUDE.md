@@ -2,9 +2,9 @@
 
 A faucet-mounted handwashing trainer for children ages 4 to 10, built by the Texas Convergent tech team. A camera watches the child's hands. A laptop recognizes the washing motions and scores them. A projector shows germs that disappear as the child washes.
 
-This repo holds the recognition pipeline and the Scrubble app (`web/`, served by the backend): a kid view with the game and a grown-up view with the numbers. Start a demo of the app with `bash START_SCRUBBLE_DEMO.command`. App docs: `docs/SCRUBBLE_APP.md`.
+This repo holds the recognition pipeline and the Scrubble app (`web/`, served by the backend): a kid view with the game and a grown-up view with the numbers. Start a demo of the app with `bash launch/START_SCRUBBLE_DEMO.command`. App docs: `docs/app/SCRUBBLE_APP.md`.
 
-Dated history, measurements, decisions and the next-work list are in `NOTES.md`. Read it before planning work. Add a dated entry there when something is built, measured or decided, and compress it every few weeks (rules at its top). Keep this file to stable, everyday facts.
+Dated history, measurements, decisions and the next-work list are in `docs/notes/NOTES.md`. Read it before planning work. Add a dated entry there when something is built, measured or decided, and compress it every few weeks (rules at its top). Keep this file to stable, everyday facts.
 
 ## Environment: Bryan's Windows laptop (this branch)
 
@@ -85,7 +85,7 @@ Training and evaluation commands are in `docs/RECORDING_GUIDE.md`, `scripts/trai
 - Two germ scenes, `projector.graphics.mode`: `coverage` (default, 20 germs per hand side, any order) and `dinos` (the first scene, one dino per hand region).
 - `green_only` (off) draws hand graphics in projector green and removes it from the tracker's picture. `lead_ms` stays 0 until latency is measured.
 - `camera --auto-wash` splits a run into washes (`washes.jsonl`).
-- Details in `docs/PROJECTION_GRAPHICS.md` and `NOTES.md`.
+- Details in `docs/PROJECTION_GRAPHICS.md` and `docs/notes/NOTES.md`.
 
 ## Known limits (state these honestly)
 
@@ -117,7 +117,7 @@ Pick the model per agent by how much judgment the task needs:
 - `sonnet`: the default for web research, comparing products, ideation, codebase exploration that needs judgment.
 - `opus`: only when a wrong answer is costly or the reasoning is hard: legal or regulatory reading, architecture decisions, tricky debugging.
 
-Research agents return their reports, and the main session saves them to `RESEARCH.md` (rules at its top) with sources, then puts the short takeaways in `NOTES.md`. Parallel agents don't write to the same file directly.
+Research agents return their reports, and the main session saves them to `docs/notes/RESEARCH.md` (rules at its top) with sources, then puts the short takeaways in `docs/notes/NOTES.md`. Parallel agents don't write to the same file directly.
 
 ### Teaching Claude Code
 

@@ -16,7 +16,7 @@ install: ## create .venv from uv.lock (laptop: inference + backend + yolo + dev)
 install-legacy: ## add the optional TensorFlow extra for the S-Kia legacy checkpoint
 	$(UV) sync --extra backend --extra yolo --extra dev --extra skia-legacy
 
-install-pi: ## on the Raspberry Pi: minimal agent dependencies (see docs/PI_SETUP.md)
+install-pi: ## on the Raspberry Pi: minimal agent dependencies (see docs/hardware/PI_SETUP.md)
 	python3 -m venv --system-site-packages .venv-pi && .venv-pi/bin/pip install -e ".[pi]" --no-deps && .venv-pi/bin/pip install "websockets>=13.1,<15" "pillow>=10.4,<12" "psutil>=6" "pyyaml>=6"
 
 models: ## fetch/derive upstream model artifacts into models/ (hash-checked)
@@ -56,8 +56,8 @@ train-lstm: ## extract landmarks from DATA (Step_* folders) and run the temporal
 	$(PY) scripts/extract_landmark_sequences.py --root $(or $(DATA),data/HandWashDataset) --out data/landmark_sequences
 	$(PY) scripts/sweep_lstm.py --data data/landmark_sequences --out runs/lstm_sweep --epochs 80
 
-start: ## hardware day: backend + device gateway + pipeline (same as START_LAPTOP.command)
-	bash START_LAPTOP.command
+start: ## hardware day: backend + device gateway + pipeline (same as launch/START_LAPTOP.command)
+	bash launch/START_LAPTOP.command
 
 test: ## run the whole test-suite
 	$(PY) -m pytest -q

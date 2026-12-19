@@ -1,17 +1,17 @@
 #!/bin/bash
 # Hardware-day start for the LAPTOP: backend + device gateway + CV pipeline in one go.
-#   double-click in Finder, or:   bash START_LAPTOP.command
-# Stops cleanly with Ctrl-C. Needs SETUP_MAC.command to have run once (creates .venv and .env).
+#   double-click in Finder, or:   bash launch/START_LAPTOP.command
+# Stops cleanly with Ctrl-C. Needs launch/SETUP_MAC.command to have run once (creates .venv and .env).
 #
 # What it does:
 #   1. prints the laptop's LAN IP (put it in the Pi's pi_agent.yaml laptop_url)
 #   2. starts the FastAPI backend on :8000 (SQLite) in the background and waits for /health
 #   3. starts the pipeline on the Pi stream: device gateway ws://0.0.0.0:8765, results saved to runs/,
 #      predictions/events/regions persisted through the backend
-cd "$(dirname "$0")" || exit 1
+cd "$(dirname "$0")/.." || exit 1
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:$PATH"
-[ -x .venv/bin/python ] || { echo "no .venv – run SETUP_MAC.command first"; exit 1; }
-[ -f .env ] || { echo "no .env – run SETUP_MAC.command first"; exit 1; }
+[ -x .venv/bin/python ] || { echo "no .venv – run launch/SETUP_MAC.command first"; exit 1; }
+[ -f .env ] || { echo "no .env – run launch/SETUP_MAC.command first"; exit 1; }
 set -a; . ./.env; set +a
 
 TIMEOUT="${CONVERGENT_FRAME_TIMEOUT:-900}"   # seconds to wait for the first/next Pi frame before the session ends

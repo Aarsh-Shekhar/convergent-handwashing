@@ -3,7 +3,7 @@
 # Run with:   bash ~/Downloads/convergent-handwashing/SETUP_MAC.command
 # Everything is logged to setup_log.txt next to this file.
 
-cd "$(dirname "$0")" || exit 1
+cd "$(dirname "$0")/.." || exit 1
 LOG="$PWD/setup_log.txt"
 exec > >(tee "$LOG") 2>&1
 set -o pipefail
@@ -48,7 +48,11 @@ step "5. tests"
 .venv/bin/python -m pytest -q --timeout 300 || fail "tests"
 
 step "6. replay the sample video through the whole pipeline"
-.venv/bin/python -m convergent.cli replay --video data/samples/handwashing_missing_step.mp4 --save-results --backend inprocess || fail "replay"
+if [ -f data/samples/handwashing_missing_step.mp4 ]; then
+  .venv/bin/python -m convergent.cli replay --video data/samples/handwashing_missing_step.mp4 --save-results --backend inprocess || fail "replay"
+else
+  echo "sample video not in git, skipped (get it with: make samples UPSTREAM=...)"
+fi
 
 step "DONE"
 echo "Setup finished successfully. Log: $LOG"

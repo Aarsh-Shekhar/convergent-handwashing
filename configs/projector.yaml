@@ -1,6 +1,6 @@
 # RIF6 Cube pico projector (fixed hardware). The logical canvas is the native panel resolution;
 # the HDMI mode the projector negotiates with the Pi (possibly 720p) is handled by the Pi renderer
-# with letterboxing and must be confirmed on hardware (docs/CALIBRATION.md).
+# with letterboxing and must be confirmed on hardware (docs/hardware/CALIBRATION.md).
 projector:
   model: RIF6 Cube
   logical_width: 854

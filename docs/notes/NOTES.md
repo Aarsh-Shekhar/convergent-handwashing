@@ -1,6 +1,6 @@
 # Project notes
 
-The detailed log behind `CLAUDE.md`: measurements, design decisions with dates, and the next-work list. Full research with sources is in `RESEARCH.md`, and this file keeps the short takeaways.
+The detailed log behind `CLAUDE.md`: measurements, design decisions with dates, and the next-work list. Full research with sources is in `docs/notes/RESEARCH.md`, and this file keeps the short takeaways.
 
 Upkeep:
 - Add a dated entry when something is built, measured or decided. Put the newest info in the right section, not at the bottom.
@@ -11,7 +11,7 @@ Upkeep:
 
 The parent/home version comes first (main audience, decided 2026-11-17). The school/daycare version waits.
 
-1. **Privacy setup, with Andrew and an advisor.** Decide where frames are processed (the Pi 3 A+ is too weak for recognition, but streaming images is the main legal risk), what is stored, and the parent consent flow. See `RESEARCH.md` section C.
+1. **Privacy setup, with Andrew and an advisor.** Decide where frames are processed (the Pi 3 A+ is too weak for recognition, but streaming images is the main legal risk), what is stored, and the parent consent flow. See `docs/notes/RESEARCH.md` section C.
 2. **Recognition accuracy.** Record more own rounds (`docs/RECORDING_GUIDE.md`), ideally 2 to 3 teammates with a few rounds each and varied technique. Retrain and benchmark with a different person held out. Three rounds of Andrew gave 48% credited time on a held-out round, and the model memorizes training rounds. Every feature below makes recognition errors more visible.
 3. **Audio coach prototype on the laptop.** Quiet by default, a one-step hint after 4 to 5 s with no recognized step, quiet mode for kids who do 3+ steps unprompted, optional washing song. Build on `WashScore` and events, don't re-implement validation.
 4. **On-device progression on the projector.**
@@ -34,7 +34,7 @@ Deferred, school/daycare version:
 
 Parked: motion sensor wake-up. The camera already starts washes (`--auto-wash`). Revisit only if battery life is a problem.
 
-## Findings for ideation (2026-11-17, details in `RESEARCH.md`)
+## Findings for ideation (2026-11-17, details in `docs/notes/RESEARCH.md`)
 
 - **Retention ceiling:** no kids' hygiene gadget has shown engagement beyond about 2 months, and gains fade once the device is removed. Plan to measure 8-week use ourselves.
 - **Quality, not frequency:** the closest study (day care sink animation) raised soaping time 62% but not how often kids washed. Footprints and arrows to the sink raised how often (4% to 74%).
@@ -62,29 +62,29 @@ Parked: motion sensor wake-up. The camera already starts washes (`--auto-wash`).
 ### 2026-11-28: pitch demo with the recorded sink wash, grown-up view redrawn (Aarsh)
 
 - Hardware clips from the prototype (18 s, three views) run through the pipeline: overhead phone clip gives palm to palm 2.8 s, back of hand 5.8 s, 32 points, 1 star. The station's own screen recording gives nothing (10 fps, no step named). So recognition from the faucet camera is still the open problem.
-- `scripts/replay_clip.py` plays a clip through the pipeline into the app at the clip's speed, or plays back the saved output (`docs/demo/feed_demo18.json`). Such washes are tagged "Recorded clip". `PLAY_DEMO_WASH.command` does it for the demo.
+- `scripts/replay_clip.py` plays a clip through the pipeline into the app at the clip's speed, or plays back the saved output (`docs/demo/feed_demo18.json`). Such washes are tagged "Recorded clip". `launch/PLAY_DEMO_WASH.command` does it for the demo.
 - The clip plays inside the kid Live screen during the replay. A wash knows its map level and the place it opened, shown on the kid result and on the grown-up Overview's new "Latest wash" card. In the demo family the clip is level 25 and opens Soap Canyon.
 - Grown-up view redrawn with the characters and brand colours (family band with child tabs). Tests: pytest 306, vitest 11, Playwright 20.
 
 ### 2026-11-26: Andrew's app and the two-view app merged, now on `main` (Aarsh)
 
-- `main` had Andrew's single-view parent app (PR 2). `scrubble-companion` had the two-view app on the same backend. They are now one: the two views are the base and every screen of his has a place in them. The table is in `docs/SCRUBBLE_APP.md`.
+- `main` had Andrew's single-view parent app (PR 2). `scrubble-companion` had the two-view app on the same backend. They are now one: the two views are the base and every screen of his has a place in them. The table is in `docs/app/SCRUBBLE_APP.md`.
 - Brought over from his last commit: the germ playground, "coming soon" germ slots, the live camera check in onboarding, scrub rules and "Run setup again" in settings, the coaching tip.
-- `main` also gets Bryan's commits (this file, `RESEARCH.md`, `docs/PITCH_INFO.md`, the Windows fixes), which were not on `main` before.
+- `main` also gets Bryan's commits (this file, `docs/notes/RESEARCH.md`, `docs/notes/PITCH_INFO.md`, the Windows fixes), which were not on `main` before.
 - Tests: Playwright 20. Others as below.
 
 ### 2026-11-24: Scrubble companion app, two views (branch `scrubble-companion`, Aarsh)
 
-- Built on Andrew's backend and web app. Kid view (`/kid`, game) and grown-up view (`/`, tables, charts, hand heatmap), with Phone / Desktop layout switch. Details: `docs/SCRUBBLE_APP.md`, `docs/design-spec.md`.
+- Built on Andrew's backend and web app. Kid view (`/kid`, game) and grown-up view (`/`, tables, charts, hand heatmap), with Phone / Desktop layout switch. Details: `docs/app/SCRUBBLE_APP.md`, `docs/app/design-spec.md`.
 - Station page shows how a wash gets from the sink to the app: live feed, what is sent and not sent, the record, a sync log with the delay per wash.
 - Washes upload through a queue file (`backend/outbox.py`) so none is lost when the backend is down.
 - Tested in a Linux container only: pytest 300 passed, vitest 7, Playwright 17 in Chrome. Not tested: camera, Pi, projector, Safari, a real phone.
 - Third pass the same day: kid view back to the dark ocean colours but flat, grown-up view with no characters. Map places are tappable, each rewarded wash is a level, three daily quests (no extra rewards). Extensions page: summary for a doctor, saved doctor contact, calendar file, CSV. Partner ideas are listed as not built. Tests now: pytest 304, vitest 11, Playwright 19.
-- Run it: `bash START_SCRUBBLE_DEMO.command` (demo family, made-up history tagged Demo).
+- Run it: `bash launch/START_SCRUBBLE_DEMO.command` (demo family, made-up history tagged Demo).
 
 ### 2026-11-17: gameplay loop research, parent version first
 
-- Three research agents: comparable products, child coaching and rewards, US/Texas data rules. Full reports in `RESEARCH.md`, takeaways above.
+- Three research agents: comparable products, child coaching and rewards, US/Texas data rules. Full reports in `docs/notes/RESEARCH.md`, takeaways above.
 - Decisions: parent/home version first, school version deferred, motion sensor parked.
 
 ### 2026-11-17: Windows setup (Bryan)

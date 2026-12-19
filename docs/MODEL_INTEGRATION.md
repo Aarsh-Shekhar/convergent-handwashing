@@ -76,7 +76,7 @@ Facts to keep in mind when reading the metrics:
 * In the Kaggle videos the two hands overlap so much that MediaPipe finds **one** hand in ~97 % of
   frames (raw MediaPipe, not our tracker – verified). The model therefore mostly learns from one
   hand's 21 landmarks over time plus *which* hand is visible. Our faucet camera will see the hands
-  differently; record our own clips before trusting any number (`docs/HARDWARE_DAY_RUNBOOK.md` §4).
+  differently; record our own clips before trusting any number (`docs/hardware/HARDWARE_DAY_RUNBOOK.md` §4).
 * "Session" is the only identity the file names carry. Sessions in the same sink group may well
   be the same person, which is why the sink-group cross-validation is reported as well.
 * Side semantics (`2lt` vs `2rt`) remain `unresolved` in `configs/labels.yaml` until someone looks

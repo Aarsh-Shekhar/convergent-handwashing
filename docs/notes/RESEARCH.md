@@ -1,6 +1,6 @@
 # Research
 
-Full findings from research rounds, with sources. `NOTES.md` holds the short takeaways that feed planning.
+Full findings from research rounds, with sources. `docs/notes/NOTES.md` holds the short takeaways that feed planning.
 
 Upkeep:
 - Research agents return their reports and the main session saves them here. Parallel agents don't write to this file directly, so their edits can't overwrite each other.

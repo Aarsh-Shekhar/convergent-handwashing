@@ -6,7 +6,7 @@
   transport/render path can be exercised on the laptop (``convergent pi-emulator``).
 
 Focus control: the B0176 exposes its VCM through libcamera's ``LensPosition`` control once the
-``ov5647`` overlay with VCM support is enabled (docs/PI_SETUP.md). ``set_focus`` is a thin
+``ov5647`` overlay with VCM support is enabled (docs/hardware/PI_SETUP.md). ``set_focus`` is a thin
 wrapper; it is NOT verified on hardware yet.
 
 Dependencies on the Pi: numpy, Pillow (JPEG encode fallback) and the system

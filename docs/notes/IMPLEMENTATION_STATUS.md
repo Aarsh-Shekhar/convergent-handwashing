@@ -2,11 +2,11 @@
 
 Last updated: 2026-11-14 (model v1.0 frozen: temporal_v2 + side resolver + wash score + live feed; `docs/MODEL_CARD.md`). 2026-11-07: v1 LSTM trained on Kaggle. Verification
 environment: Linux x86_64 container, Python 3.11.14 (uv), CPU only (2 cores). macOS install is
-verified on a MacBook (Apple M3, macOS 26.5, `SETUP_MAC.command`): uv sync, cv2 4.11 / mediapipe 0.10.21 /
+verified on a MacBook (Apple M3, macOS 26.5, `launch/SETUP_MAC.command`): uv sync, cv2 4.11 / mediapipe 0.10.21 /
 torch 2.6.0 arm64 wheels, MediaPipe `tasks` bundle downloaded, 119 tests pass (the replay regression
 fingerprint is per MediaPipe backend: `solutions` on Linux without the bundle, `tasks` on the Mac).
 Hardware (Pi Zero 2 W (or 3 A+), Arducam B0176, RIF6) has **not** arrived: everything Pi/projector-specific is
-"implemented, awaiting hardware"; `docs/HARDWARE_DAY_RUNBOOK.md` + `START_LAPTOP.command` +
+"implemented, awaiting hardware"; `docs/hardware/HARDWARE_DAY_RUNBOOK.md` + `launch/START_LAPTOP.command` +
 `scripts/pi/install_pi.sh` are the bring-up path.
 
 Legend: ✅ implemented & tested here · 🟡 implemented, awaiting model artifacts or validation data ·

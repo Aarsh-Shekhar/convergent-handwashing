@@ -171,7 +171,7 @@ def reset_app_data(db: DbSession) -> None:
 # ---- parent PIN
 # Parent-only actions (managing rewards, deciding requests, deleting history, removing a child) need the PIN
 # once one is set. Until then the app is open, as it is on a fresh install. This keeps a child out of the
-# parent screens on a shared tablet; it is not account security (see docs/SCRUBBLE_APP.md).
+# parent screens on a shared tablet; it is not account security (see docs/app/SCRUBBLE_APP.md).
 PIN_ITERATIONS = 200_000
 UNLOCK_S = 15 * 60
 MAX_TRIES, TRY_WINDOW_S = 5, 60.0

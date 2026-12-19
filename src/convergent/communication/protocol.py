@@ -22,7 +22,7 @@ Transport: one WebSocket connection per device. Two message families:
 ``hello`` / ``hello_ack``, ``status`` (device health), ``render`` (laptop -> Pi diagnostic
 drawing), ``render_ack``, ``ping``/``pong``, ``error``, ``bye``.
 
-Bandwidth/latency (documented trade-off, see docs/PI_SETUP.md): 640x480 JPEG @ q=80 is
+Bandwidth/latency (documented trade-off, see docs/hardware/PI_SETUP.md): 640x480 JPEG @ q=80 is
 roughly 35-60 KB/frame -> 4-7 Mbit/s at 15 FPS, well within 2.4/5 GHz Wi-Fi on the Pi 3 A+,
 with ~1-2 frames of encode+transport latency. H.264 would cut bandwidth ~10x at the cost of
 encoder latency and decode complexity; the encoding byte makes that switch possible without

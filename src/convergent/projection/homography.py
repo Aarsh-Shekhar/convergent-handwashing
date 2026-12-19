@@ -2,7 +2,7 @@
 
 A single planar homography maps camera pixels to projector pixels *for points on the
 calibration plane* (the sink/basin surface). Hands above that plane show parallax, so the
-mapping is approximate for raised hands; see docs/CALIBRATION.md. The transformation lives
+mapping is approximate for raised hands; see docs/hardware/CALIBRATION.md. The transformation lives
 behind :class:`HomographyResult` so a more advanced model can replace it without touching
 the detector, backend or message contracts.
 """

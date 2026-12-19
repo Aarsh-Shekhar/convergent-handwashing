@@ -1,18 +1,18 @@
 # Hardware arrival checklist (Pi Zero 2 W (or 3 A+), Arducam B0176, RIF6 Cube)
 
-The short version with exact commands is `docs/HARDWARE_DAY_RUNBOOK.md`. This is the full
+The short version with exact commands is `docs/hardware/HARDWARE_DAY_RUNBOOK.md`. This is the full
 tick-list; record results in `docs/TEST_RESULTS.md` (section "Hardware").
 
 ## A. Bench setup (laptop only, before touching the Pi)
-- [ ] `SETUP_MAC.command` ran to `Setup finished successfully` (`setup_log.txt`); Linux: `make install && make models && make test`.
+- [ ] `launch/SETUP_MAC.command` ran to `Setup finished successfully` (`setup_log.txt`); Linux: `make install && make models && make test`.
 - [ ] `.venv/bin/python -m convergent.cli models` shows `handhygiene` and `skia_temporal` loaded.
-- [ ] `bash START_LAPTOP.command` + `convergent pi-emulator` round trip works on the laptop (frames received, events, renders in `runs/pi_emulator_renders`).
+- [ ] `bash launch/START_LAPTOP.command` + `convergent pi-emulator` round trip works on the laptop (frames received, events, renders in `runs/pi_emulator_renders`).
 
 ## B. Raspberry Pi Zero 2 W (or 3 A+)
-- [ ] Flash Raspberry Pi OS Lite 64-bit (docs/PI_SETUP.md §1); SSH works over Wi-Fi.
+- [ ] Flash Raspberry Pi OS Lite 64-bit (docs/hardware/PI_SETUP.md §1); SSH works over Wi-Fi.
 - [ ] `bash scripts/pi/install_pi.sh <LAPTOP_IP> <DEVICE_TOKEN>` finished (`setup_pi_log.txt`), rebooted once, `systemctl status convergent-agent` is active.
 - [ ] Power from the onn. 10,000 mAh bank: `vcgencmd get_throttled` stays `0x0` under load (camera + Wi-Fi). If under-voltage flags appear, change cable/bank before blaming software.
-- [ ] Frames arrive at the laptop (`frames_received` increasing in the `START_LAPTOP.command` terminal); emulated-camera fallback: `python -m convergent.pi_agent --camera emulated --renderer image --url ws://<laptop>:8765 --max-frames 100`.
+- [ ] Frames arrive at the laptop (`frames_received` increasing in the `launch/START_LAPTOP.command` terminal); emulated-camera fallback: `python -m convergent.pi_agent --camera emulated --renderer image --url ws://<laptop>:8765 --max-frames 100`.
 - [ ] Measure idle memory (`free -m`) and agent RSS with the real camera; target < 150 MB RSS.
 
 ## C. Arducam B0176
@@ -28,11 +28,11 @@ tick-list; record results in `docs/TEST_RESULTS.md` (section "Hardware").
 - [ ] `FramebufferRenderer` test: send a chessboard pattern (`convergent calibrate pattern`, then a `pattern` RenderCommand) and confirm the projector shows it letterboxed correctly.
 - [ ] Brightness/keystone: find the mount distance/angle where the 854×480 canvas covers the washing area; note keystone (the homography absorbs it for the calibration plane).
 
-## E. Calibration (docs/CALIBRATION.md)
+## E. Calibration (docs/hardware/CALIBRATION.md)
 - [ ] Optional intrinsics from a printed chessboard (≥ 10 poses).
 - [ ] Project ArUco grid → capture → `convergent calibrate from-images` → RMSE ≤ 4 px, inliers ≥ 50 %; profile stored in the backend and active.
 - [ ] Visual check: crosshairs on fingertips while hands rest on the basin plane; note parallax when hands are raised.
-- [ ] Record profile id/version in TEST_RESULTS.md; re-run after re-mounting.
+- [ ] Record profile id/version in docs/TEST_RESULTS.md; re-run after re-mounting.
 
 ## F. End-to-end
 - [ ] `convergent network --backend http --save-results` with real Pi stream: events persist (`GET /api/v1/sessions/{id}/events`), region evidence present, render acks increase, latency p90 recorded.
@@ -41,7 +41,7 @@ tick-list; record results in `docs/TEST_RESULTS.md` (section "Hardware").
 
 ## G. Data for the models (unblocks the 🟡 items)
 - [x] Kaggle hand-wash dataset → `scripts/extract_landmark_sequences.py` → `scripts/sweep_lstm.py` → `models/skia_temporal/current` (done; metrics in docs/TEST_RESULTS.md §3).
-- [ ] Record our own labelled washes on the real camera and evaluate (`docs/HARDWARE_DAY_RUNBOOK.md` §4); retrain on Kaggle + ours if accuracy is poor.
+- [ ] Record our own labelled washes on the real camera and evaluate (`docs/hardware/HARDWARE_DAY_RUNBOOK.md` §4); retrain on Kaggle + ours if accuracy is poor.
 - [ ] Train YOLOv5 (`scripts/train_yolo.py`, GPU recommended) and register the checkpoint hash.
 - [ ] Resolve side semantics in `configs/labels.yaml`.
 - [ ] Fit calibrators and fusion weights on held-out recordings; run `scripts/evaluate_models.py --ablation`.

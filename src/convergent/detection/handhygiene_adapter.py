@@ -22,7 +22,7 @@ What is fixed:
   tracker's explicit missing-hand representation (a hand is present or it is ``None``).
 * the full probability distribution is exposed, not only the winning class.
 
-Compatibility caveat (recorded in IMPLEMENTATION_STATUS.md): because the upstream training
+Compatibility caveat (recorded in docs/notes/IMPLEMENTATION_STATUS.md): because the upstream training
 CSV was produced with the order-based assignment bug in two-hand frames, the pretrained
 artifacts' behaviour with *correct* identity handling is unverified. The training script
 ``scripts/train_handhygiene.py`` reproduces the upstream training recipe on correctly

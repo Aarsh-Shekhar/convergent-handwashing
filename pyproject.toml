@@ -70,7 +70,7 @@ dev = [
     "psycopg[binary]>=3.2,<4",
 ]
 # Raspberry Pi agent: deliberately tiny. picamera2 comes from apt on Pi OS
-# (python3-picamera2) and must NOT be pip-installed; see docs/PI_SETUP.md.
+# (python3-picamera2) and must NOT be pip-installed; see docs/hardware/PI_SETUP.md.
 pi = [
     "numpy>=1.26,<2.0",
     "websockets>=13.1,<15",

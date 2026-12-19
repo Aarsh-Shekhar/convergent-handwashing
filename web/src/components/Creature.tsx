@@ -1,4 +1,4 @@
-// The team's characters (art from the design team's Figma export, see docs/art-manifest.md).
+// The team's characters (art from the design team's Figma export, see docs/app/art-manifest.md).
 // Bubbles is the soap-bubble hero; each germ lives on one part of the hands.
 import type { CSSProperties } from "react";
 import type { Zone } from "../api";
@@ -18,7 +18,7 @@ const BASE: Record<string, Look> = {
   sneezel: { art: sneezel, ratio: 344 / 360 },
 };
 // Kings and the rainbow germ are colour shifts of a base germ plus a crown drawn here,
-// until the design team draws their own (listed as an art gap in docs/art-manifest.md).
+// until the design team draws their own (listed as an art gap in docs/app/art-manifest.md).
 const LOOKS: Record<string, Look> = {
   ...BASE,
   king_prickle: { ...BASE.prickle, filter: "saturate(1.25) hue-rotate(-24deg)", crown: true },

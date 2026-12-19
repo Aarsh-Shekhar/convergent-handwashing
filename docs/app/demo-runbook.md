@@ -12,7 +12,7 @@ family is made up and tagged "Demo data".
 
 ## A. Demo family (no camera)
 
-Shortcut: double-click `START_SCRUBBLE_DEMO.command` (or `bash START_SCRUBBLE_DEMO.command`). It builds the app, starts a demo
+Shortcut: double-click `launch/START_SCRUBBLE_DEMO.command` (or `bash launch/START_SCRUBBLE_DEMO.command`). It builds the app, starts a demo
 backend on port 8010, seeds the family, opens the browser and prints the developer links. The manual steps:
 
 Terminal 1:
@@ -41,7 +41,7 @@ Terminal app (the camera needs its permission):
     .venv/bin/python -m convergent.cli camera --device 1 --show --game --auto-wash --save-results --backend http
 
 `--backend http` uses `backend.base_url` in `configs/development.yaml` (port 8000). The Pi, calibration and
-projector steps are unchanged: `docs/HARDWARE_DAY_RUNBOOK.md`.
+projector steps are unchanged: `docs/hardware/HARDWARE_DAY_RUNBOOK.md`.
 
 Wash. Four seconds after the hands leave, the wash is saved. Expected in the open app, with no reload:
 
@@ -65,22 +65,22 @@ For the pitch video and for talking over a recording. Uses the 18 s clips record
 (`demo18_angle1.mp4` overhead, `demo18_angle2.mp4` side, `demo18_screen.mp4` the station's screen). Put them in
 `demo_clips/` (not in git: a real participant is in them).
 
-1. `bash START_SCRUBBLE_DEMO.command`
+1. `bash launch/START_SCRUBBLE_DEMO.command`
 2. Open the Kid view on Live, in Phone layout.
-3. In a second Terminal tab: `bash PLAY_DEMO_WASH.command`. The Live screen fills for 18 s, then the result shows.
+3. In a second Terminal tab: `bash launch/PLAY_DEMO_WASH.command`. The Live screen fills for 18 s, then the result shows.
 4. Switch to Grown-up, Desktop. The top wash is tagged "Recorded clip". Open it: the clips, the score arithmetic,
    the zones.
 
 The clip plays inside the Live screen while it is analysed. This wash is Mia's level 25, so it opens Soap Canyon:
 the result shows "New place unlocked", and the grown-up Overview opens with the same wash, its clip and
-"This wash opened Soap Canyon". For a 39 second video use `SCRUBBLE_SPEED=3 bash PLAY_DEMO_WASH.command`
+"This wash opened Soap Canyon". For a 39 second video use `SCRUBBLE_SPEED=3 bash launch/PLAY_DEMO_WASH.command`
 (the screen says "3x speed").
 
 What is true about this wash, say it this way:
 
 - The numbers are our pipeline's real output for the overhead clip: palm to palm 2.8 s, back of hand 5.8 s,
   32 points, 1 star. The clip is 18 s, so a finished wash (20 s, 5 steps) is not possible in it.
-- `PLAY_DEMO_WASH.command` sends the saved output of that run so the timing is steady. `--analyse` runs the pipeline
+- `launch/PLAY_DEMO_WASH.command` sends the saved output of that run so the timing is steady. `--analyse` runs the pipeline
   on the clip again.
 - On the station's own camera in this recording (`demo18_screen.mp4`) the recognizer ran at 10 fps and named no
   step. The projected germs and the check mark are real. Recognition from the faucet camera is not working yet.
@@ -99,7 +99,7 @@ Desktop layout on the laptop, or Phone layout to show the phone frame. Start in 
 | 26 to 30 s | Extensions. The summary for the doctor. | "The parent sends it. We have no clinic partner yet." |
 
 Do not say: clean, germ-free, bacteria removed, clinically, detects soap. The score is recognized scrubbing
-time. Accuracy for Q&A is in `docs/PITCH_INFO.md`.
+time. Accuracy for Q&A is in `docs/notes/PITCH_INFO.md`.
 
 ## If something fails
 

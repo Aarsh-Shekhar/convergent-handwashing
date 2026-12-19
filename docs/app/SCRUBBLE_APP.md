@@ -1,7 +1,7 @@
 # Scrubble companion app
 
 The app for the sink station, in two views: a game for the kid and the numbers for the grown-up.
-Switch between them, and between phone and desktop layout, inside the app (`docs/design-spec.md`).
+Switch between them, and between phone and desktop layout, inside the app (`docs/app/design-spec.md`).
 Extends Andrew's parent app (`andrew` branch). AI-assisted (Claude); review before relying on it.
 
     camera -> laptop pipeline -> WashRecord -> wash queue (SQLite file) -> POST /api/v1/washes
@@ -9,7 +9,7 @@ Extends Andrew's parent app (`andrew` branch). AI-assisted (Claude); review befo
 
 ## Run
 
-See `docs/demo-runbook.md`. Development with hot reload: backend on 8010, then `cd web && npm run dev` (port 5173).
+See `docs/app/demo-runbook.md`. Development with hot reload: backend on 8010, then `cd web && npm run dev` (port 5173).
 
 ## Where Andrew's app lives now
 
@@ -48,7 +48,7 @@ which the two views replace. The name on screen is Scrubble. His build said Scru
 | Sync log and the newest wash record | `GET /api/v1/app/sync` |
 | Map levels and daily quests | `progression.adventure()`, `progression.quests()`, `GET /api/v1/app/adventure` |
 | Doctor contact (Extensions) | `GET` and `PUT /api/v1/app/care`, migration `0004_care.py` |
-| A recorded clip through the real pipeline, at the clip's speed | `scripts/replay_clip.py`, `PLAY_DEMO_WASH.command`, saved output `docs/demo/feed_demo18.json` |
+| A recorded clip through the real pipeline, at the clip's speed | `scripts/replay_clip.py`, `launch/PLAY_DEMO_WASH.command`, saved output `docs/demo/feed_demo18.json` |
 | Clips next to a wash (demo only, copied by hand) | `settings.clips_dir` (`runs/clips`), `GET /clips/<wash>.<kind>.mp4`, `clips` in wash detail |
 | Dress-up and buddy choice | `progression.wardrobe()`, `GET` and `PUT /api/v1/app/wardrobe`, `web/src/pages/kid/KidBuddy.tsx`, migration `0005_look_and_sick_days.py` |
 | Sick days a parent marks | `GET` and `PUT /api/v1/app/sick-days`, calendar in `pages/parent/Tracking.tsx` |

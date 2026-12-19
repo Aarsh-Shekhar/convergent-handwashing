@@ -14,9 +14,9 @@ repo. Do the "before the hardware arrives" part now; the day-of part is three co
 
 1. Clone the repo and run the one-shot setup (installs `uv`, Python 3.11, all packages, writes
    `.env` with random tokens, fetches model artifacts, runs the 119-test suite and a full sample
-   replay). Double-click `SETUP_MAC.command` in Finder, or:
+   replay). Double-click `launch/SETUP_MAC.command` in Finder, or:
    ```bash
-   bash ~/Downloads/convergent-handwashing/SETUP_MAC.command
+   bash ~/Downloads/convergent-handwashing/launch/SETUP_MAC.command
    ```
    Read the last lines of `setup_log.txt`: it must end with `Setup finished successfully`.
 2. Confirm the trained models are picked up:
@@ -27,24 +27,24 @@ repo. Do the "before the hardware arrives" part now; the day-of part is three co
    (YOLO is optional; the system runs on the two landmark branches).
 3. Dry-run the whole Pi path **without a Pi** (two terminals):
    ```bash
-   bash START_LAPTOP.command                                  # terminal 1: backend + gateway + pipeline
+   bash launch/START_LAPTOP.command                                  # terminal 1: backend + gateway + pipeline
    .venv/bin/python -m convergent.cli pi-emulator --url ws://127.0.0.1:8765 --video data/samples/handwashing_missing_step.mp4 --max-frames 300   # terminal 2
    ```
    Terminal 1 prints frames received, fused labels and validated events; `runs/<session>/` and the
    SQLite DB fill up. Ctrl-C in terminal 1 stops everything.
 4. Flash the microSD now (Raspberry Pi Imager → Raspberry Pi OS Lite 64-bit, hostname
    `convergent-pi`, user `pi`, your Wi-Fi, SSH enabled). You do not need the Pi for this.
-5. Print one chessboard or ArUco pattern for calibration (`docs/CALIBRATION.md`), or plan to
+5. Print one chessboard or ArUco pattern for calibration (`docs/hardware/CALIBRATION.md`), or plan to
    project the pattern from the Pi.
 
 ## 1. Day of – laptop (1 command)
 
 ```bash
-bash START_LAPTOP.command
+bash launch/START_LAPTOP.command
 ```
 It prints the laptop's LAN IP and starts: backend (`http://127.0.0.1:8000/docs`), device gateway
 (`ws://<LAN_IP>:8765`), CV pipeline waiting for the Pi (15 min frame timeout; tune with
-`CONVERGENT_FRAME_TIMEOUT=3600 bash START_LAPTOP.command`). Allow TCP 8765 through the macOS
+`CONVERGENT_FRAME_TIMEOUT=3600 bash launch/START_LAPTOP.command`). Allow TCP 8765 through the macOS
 firewall if prompted. Laptop and Pi must be on the same Wi-Fi network.
 
 ## 2. Day of – Raspberry Pi (2 commands)
@@ -78,9 +78,9 @@ device stats (`frames_received`, `frames_dropped`, render acks).
 | 3 | Frame rate / drops | laptop summary `frames_received`, Pi status `frames_dropped` | ≈15 FPS, drops < 5 % on 5 GHz |
 | 4 | Handedness convention | hold up only the **right** hand → `runs/<session>/frames.jsonl` shows `hands.right` | if `left` instead: set `tracker.swap_handedness: false` in `configs/development.yaml` and note it in `configs/labels.yaml` |
 | 5 | Field of view | both hands fit while washing with the camera clipped to the faucet | adjust mount angle, not hardware |
-| 6 | Focus | `Picamera2Camera.set_focus(None)` vs manual `LensPosition` (docs/PI_SETUP.md §4) | sharp landmarks at 30–50 cm; record the lens position |
+| 6 | Focus | `Picamera2Camera.set_focus(None)` vs manual `LensPosition` (docs/hardware/PI_SETUP.md §4) | sharp landmarks at 30–50 cm; record the lens position |
 | 7 | Projector mode | Pi: `cat /sys/class/graphics/fb0/virtual_size` | 854×480 or 1280×720 (renderer letterboxes either) |
-| 8 | Calibration | `docs/CALIBRATION.md`: project pattern → capture → `convergent calibrate from-images` | RMSE ≤ 4 px, inliers ≥ 50 %; crosshairs land on fingertips |
+| 8 | Calibration | `docs/hardware/CALIBRATION.md`: project pattern → capture → `convergent calibrate from-images` | RMSE ≤ 4 px, inliers ≥ 50 %; crosshairs land on fingertips |
 | 9 | End-to-end persistence | `curl -s http://127.0.0.1:8000/api/v1/sessions \| head` then `/api/v1/sessions/{id}/events` | events + region evidence rows present |
 | 10 | Reconnect | toggle Pi Wi-Fi off/on | agent reconnects, pipeline continues, no crash |
 | 11 | 15-min soak | status `mem_available_mb` (Pi), summary `resources.rss_mb_max` (laptop) | flat memory |
@@ -92,7 +92,7 @@ camera will look different, so the most valuable thing to do with the first work
 **record a few labelled washes** (adult volunteers, no children, no faces in frame):
 
 ```bash
-# laptop, while START_LAPTOP.command is running in another terminal: results already go to runs/<session>/
+# laptop, while launch/START_LAPTOP.command is running in another terminal: results already go to runs/<session>/
 # afterwards, label the step boundaries (seconds) in a JSON next to the recording like
 # data/fixtures/handwashing_missing_step.reference.json, then:
 .venv/bin/python scripts/evaluate_models.py --config configs/evaluation.yaml --video <our.mp4> --reference <our.json> --ablation --out runs/eval_ours.json
@@ -103,8 +103,8 @@ as the Kaggle set), re-run `scripts/extract_landmark_sequences.py` on both datas
 
 ## 5. If something does not work
 
-* Agent "keeps reconnecting" → laptop not running `START_LAPTOP.command`, wrong `laptop_url`
+* Agent "keeps reconnecting" → laptop not running `launch/START_LAPTOP.command`, wrong `laptop_url`
   in `~/pi_agent.yaml`, firewall, or token mismatch (`unauthorized` stops the agent on purpose).
-* `camera_ok: false` → `docs/PI_SETUP.md` §4 and §8.
+* `camera_ok: false` → `docs/hardware/PI_SETUP.md` §4 and §8.
 * No hands tracked but frames arrive → lighting/focus; look at JPEGs the laptop saves in `runs/<session>/`.
-* Anything else: `docs/PI_SETUP.md` §8 troubleshooting table, `logs/` on the laptop, `journalctl` on the Pi.
+* Anything else: `docs/hardware/PI_SETUP.md` §8 troubleshooting table, `logs/` on the laptop, `journalctl` on the Pi.

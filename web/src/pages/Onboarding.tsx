@@ -128,7 +128,7 @@ export default function Onboarding() {
           {(station?.devices ?? []).filter((d) => d.status !== "unknown").map((d) => (
             <div className="card check ok" key={d.device_id}><b>{d.device_id}</b><p>Sink device, {d.status}.</p></div>
           ))}
-          <p className="muted">Pairing by code is not built yet. The laptop, camera and projector are set up from docs/HARDWARE_DAY_RUNBOOK.md.</p>
+          <p className="muted">Pairing by code is not built yet. The laptop, camera and projector are set up from docs/hardware/HARDWARE_DAY_RUNBOOK.md.</p>
         </div>
       );
       action = <Button wide onClick={next}>Continue</Button>;
