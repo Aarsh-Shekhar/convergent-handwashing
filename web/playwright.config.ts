@@ -22,6 +22,8 @@ export default defineConfig({
     viewport: { width: 390, height: 844 },
     timezoneId: process.env.E2E_TZ ?? "America/Chicago",
     trace: "retain-on-failure",
+    // the tests cover every screen; on a phone the app otherwise shows only the design board's screens
+    storageState: { cookies: [], origins: [{ origin: `http://127.0.0.1:${PORT}`, localStorage: [{ name: "scrubble.full", value: "1" }] }] },
   },
   webServer: {
     command: `../.venv/bin/python -m convergent.cli backend --port ${PORT}`,

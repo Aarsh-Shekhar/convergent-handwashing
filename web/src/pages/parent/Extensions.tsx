@@ -49,7 +49,7 @@ export default function Extensions() {
       <div className="grid-main">
         <section className="card">
           <h2 className="h2">Share a summary</h2>
-          <p className="note" style={{ margin: "0 0 12px" }}>Useful at a check-up, or when your child keeps getting sick and the doctor asks about hygiene at home. You send it yourself. Scrubble sends nothing.</p>
+          <p className="note" style={{ margin: "0 0 12px" }}>Useful at a check-up, or when your child keeps getting sick and the doctor asks about hygiene at home. You send it yourself. Scrubby sends nothing.</p>
           <div className="tools-row">
             <SegmentedTabs label="Send to" options={TO} value={to} onChange={setTo} />
             <SegmentedTabs label="Period" options={PERIODS} value={period} onChange={setPeriod} />
@@ -84,7 +84,7 @@ export default function Extensions() {
                 {saved.phone && <a className="btn quiet" href={`tel:${saved.phone.replace(/[^0-9+]/g, "")}`}>Call {saved.phone}</a>}
               </div>
             )}
-            <p className="note">"Book a visit" opens your doctor's own booking page. Scrubble does not book for you and shares nothing with the practice.</p>
+            <p className="note">"Book a visit" opens your doctor's own booking page. Scrubby does not book for you and shares nothing with the practice.</p>
           </section>
 
           <section className="card">

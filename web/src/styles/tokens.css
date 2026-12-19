@@ -1,4 +1,4 @@
-/* Scrubble has two looks that share one set of names.
+/* Scrubby has two looks that share one set of names.
    Kid view: a night-ocean game world, flat panels, gold for what you can press.
    Grown-up view: a neutral white workspace for reading numbers. */
 :root {
@@ -62,7 +62,7 @@
 }
 
 [data-view="parent"] {
-  /* the same Scrubble world in daylight: ocean header, white cards, the characters stay */
+  /* the same Scrubby world in daylight: ocean header, white cards, the characters stay */
   --font: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: "Nunito Variable", "Nunito", ui-rounded, system-ui, sans-serif;
   --bg: #f2f4fc;

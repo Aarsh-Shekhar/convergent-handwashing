@@ -2,7 +2,7 @@
 import { useApi, type Child } from "../api";
 import bubbles from "../assets/scrubby.png";
 import { useLive } from "../live";
-import { useMode, type View } from "../mode";
+import { useBoard, useMode, type View } from "../mode";
 import { useParentGate } from "../parent";
 import { go, Link } from "../router";
 import { send } from "../api";
@@ -13,6 +13,10 @@ import { StationStatus } from "./ui";
 
 type Item = readonly [path: string, icon: IconName, label: string];
 export const KID_NAV: readonly Item[] = [["/kid", "home", "Home"], ["/kid/live", "live", "Live"], ["/kid/map", "map", "Map"], ["/kid/germs", "germ", "Germs"], ["/kid/rewards", "gift", "Rewards"]];
+/** The phone tab bar follows the design team's board. Live, Map and Rewards are one tap from Home. */
+export const KID_TABS: readonly Item[] = [["/kid", "home", "Home"], ["/kid/progress", "chart", "Progress"], ["/kid/buddy", "kid", "Profile"], ["/kid/germs", "germ", "Germ-dex"], ["/settings", "gear", "Settings"]];
+/** On a phone the app is the grown-up app from the design board: four tabs, and the child's dress-up behind the peeking germ. */
+export const BOARD_TABS: readonly Item[] = [["/kid", "home", "Home"], ["/kid/calendar", "calendar", "Calendar"], ["/kid/last", "clock", "Last wash"], ["/kid/progress", "chart", "Progress"], ["/kid/limit", "shield", "Limit"]];
 export const PARENT_NAV: readonly Item[] = [["/", "home", "Overview"], ["/washes", "list", "Washes"], ["/insights", "chart", "Insights"], ["/rewards", "gift", "Rewards"], ["/station", "station", "Station"]];
 
 /** Reached from the side bar on desktop and from the top strip on a phone. */
@@ -20,7 +24,7 @@ export const PARENT_MORE: readonly Item[] = [["/extensions", "grid", "Extensions
 
 /** The nav item a path belongs to (a wash's page sits under Washes, a kid's wash result under Home). */
 export function currentItem(path: string, view: View): string {
-  if (view === "kid") return KID_NAV.map(([p]) => p).filter((p) => p !== "/kid").find((p) => path.startsWith(p)) ?? "/kid";
+  if (view === "kid") return path.startsWith("/kid/limit") ? "/kid/limit" : path.startsWith("/kid/calendar") ? "/kid/calendar" : path.startsWith("/kid/last") ? "/kid/last" : path.startsWith("/kid/learn") ? "/kid/germs" : [...KID_NAV, ...KID_TABS].map(([p]) => p).filter((p) => p !== "/kid").find((p) => path.startsWith(p)) ?? "/kid";
   if (path.startsWith("/washes")) return "/washes";
   return [...PARENT_NAV, ...PARENT_MORE].some(([p]) => p === path) ? path : "/";
 }
@@ -28,11 +32,19 @@ export function currentItem(path: string, view: View): string {
 /** The kid view carries the mascot. The grown-up view and the preview bar carry a plain wordmark. */
 export function Brand({ plain }: { plain?: boolean }) {
   const { view } = useMode();
-  if (plain && view === "parent") return <span className="brand plain"><img src={bubbles} alt="" width={30} height={23} />Scrubble</span>;
-  return <span className="brand"><img src={bubbles} alt="" width={30} height={23} />Scrubble</span>;
+  if (plain && view === "parent") return <span className="brand plain"><img src={bubbles} alt="" width={30} height={23} />Scrubby</span>;
+  return <span className="brand"><img src={bubbles} alt="" width={30} height={23} />Scrubby</span>;
 }
 
 /** Kid or grown-up. Going to the grown-up side asks for the parent PIN when one is set. */
+/** One pill that goes to the other side of the app (the design board's "Kid Mode" pill). Going to the grown-up side asks for the PIN if one is set. */
+export function ViewPill() {
+  const { view } = useMode();
+  const gate = useParentGate();
+  const to = view === "kid" ? "Grown-up" : "Kid Mode";
+  return <button type="button" className="btn small fg-mode" onClick={async () => { if (view === "kid" && !(await gate.ask())) return; go(view === "kid" ? "/" : "/kid"); }}>{to}</button>;
+}
+
 export function ViewSwitch() {
   const { view } = useMode();
   const gate = useParentGate();
@@ -79,10 +91,11 @@ export function KidPicker() {
 
 export function BottomTabs({ path }: { path: string }) {
   const { view } = useMode();
+  const board = useBoard();
   const current = currentItem(path, view);
   return (
     <nav className="tabs" aria-label="Main">
-      {(view === "kid" ? KID_NAV : PARENT_NAV).map(([to, icon, label]) => (
+      {(view === "kid" ? (board ? BOARD_TABS : KID_TABS) : PARENT_NAV).map(([to, icon, label]) => (
         <Link key={to} to={to} aria-current={current === to ? "page" : undefined}><Icon name={icon} size={22} />{label}</Link>
       ))}
     </nav>
@@ -92,7 +105,7 @@ export function BottomTabs({ path }: { path: string }) {
 export function SideBar({ path }: { path: string }) {
   const { view } = useMode();
   const current = currentItem(path, view);
-  const items: readonly Item[] = view === "kid" ? KID_NAV : [...PARENT_NAV, ...PARENT_MORE];
+  const items: readonly Item[] = view === "kid" ? [...KID_NAV, ["/kid/progress", "chart", "Progress"], ["/kid/buddy", "kid", "Dress up"], ["/kid/learn", "hand", "Learn to scrub"]] : [...PARENT_NAV, ...PARENT_MORE];
   return (
     <aside className="side">
       <Brand />
@@ -118,7 +131,7 @@ export function TopBar({ path }: { path: string }) {
     <header className="topbar">
       <Brand />
       <nav className="topnav" aria-label="Main">
-        {[...PARENT_NAV, PARENT_MORE[0]].map(([to, icon, label]) => (
+        {PARENT_NAV.map(([to, icon, label]) => (
           <Link key={to} to={to} aria-current={current === to ? "page" : undefined}><Icon name={icon} size={17} />{label}</Link>
         ))}
       </nav>

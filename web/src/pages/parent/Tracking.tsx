@@ -51,7 +51,7 @@ export function MonthCalendar() {
           );
         })}
       </div>
-      <p className="note">Ring = washes against the daily goal of {ins.goal}. Click a day your child was sick to mark it. Sick days go into the doctor summary in Extensions. They are kept with the child and nothing is worked out from them.</p>
+      <p className="note">Ring = washes against the daily goal of {ins.goal}. Click a day your child was sick to mark it. They are kept with the child and nothing is worked out from them.</p>
     </section>
   );
 }

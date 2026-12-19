@@ -108,7 +108,7 @@ details > summary { cursor: pointer; color: var(--accent); font-weight: 500; min
 .tip-line { margin-top: 12px; padding: 10px 12px; border-radius: 6px; background: var(--sunken); border-left: 3px solid var(--accent); font-size: 13px; color: var(--ink-2); }
 .tip-line b { color: var(--ink); font-weight: 600; }
 
-/* ================= grown-up theme: Scrubble in daylight ================= */
+/* ================= grown-up theme: Scrubby in daylight ================= */
 .app[data-view="parent"][data-layout="desktop"] { display: block; background: var(--bg); }
 body:has(.app[data-view="parent"]) { background: #f2f4fc; }
 .app[data-view="parent"][data-layout="desktop"] .page { max-width: 1180px; margin: 0 auto; padding: 26px 28px 64px; }

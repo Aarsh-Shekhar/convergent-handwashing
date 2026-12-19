@@ -119,7 +119,7 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
       headers: { "Content-Type": "application/json", ...(parentToken ? { "X-Parent-Token": parentToken } : {}), ...init?.headers },
     });
   } catch {
-    throw new ApiError("Can't reach Scrubble on this network", 0);
+    throw new ApiError("Can't reach Scrubby on this network", 0);
   }
   if (!r.ok) {
     const body = await r.json().catch(() => null) as { error?: string } | null;

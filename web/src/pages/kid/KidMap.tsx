@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useApi, type Adventure, type Stage } from "../../api";
-import { WorldMap } from "../../art/WorldMap";
+import { placeOrigin, WorldMap } from "../../art/WorldMap";
 import { Bar, Pending } from "../../components/ui";
 import { Icon } from "../../components/icons";
 import { go, Link, useQuery } from "../../router";
@@ -13,12 +13,17 @@ export default function KidMap() {
   const { data: a, error, reload } = useApi<Adventure>("/api/v1/app/adventure");
   // Tapping a place flies the camera into it, then opens it (straight away when motion is turned down).
   const [zoom, setZoom] = useState<Stage["id"] | null>(null);
+  const [iris, setIris] = useState<{ left: number; top: number } | null>(null);
   const timer = useRef(0);
   const fly = (id: Stage["id"]) => {
     if (zoom) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return go(placePath(id));
+    // the camera pushes into the place, and the place's own colour opens from that spot to fill the screen
+    const box = document.querySelector(".worldmap")?.getBoundingClientRect();
+    const [ox, oy] = placeOrigin(id).split(" ").map(parseFloat);
+    if (box) setIris({ left: box.left + (box.width * ox) / 100, top: box.top + (box.height * oy) / 100 });
     setZoom(id);
-    timer.current = window.setTimeout(() => go(placePath(id)), 760);
+    timer.current = window.setTimeout(() => go(placePath(id)), 820);
   };
   // /kid/map?zoom=soap_canyon: arrive on the whole map, then fly into the place (used after a wash opens one)
   const auto = useQuery("zoom") as Stage["id"] | null;
@@ -31,6 +36,7 @@ export default function KidMap() {
   useEffect(() => () => clearTimeout(timer.current), []);
   return (
     <div className="page">
+      {zoom && iris && <i className="iris" data-place={zoom} style={iris} aria-hidden="true" />}
       <h1 className="h1" style={{ marginBottom: 4 }}>Adventure map</h1>
       <p className="muted" style={{ marginBottom: 12 }}>Tap a place to go in. Every wash at the sink is one level.</p>
       {!a ? <Pending error={error} retry={reload} /> : (

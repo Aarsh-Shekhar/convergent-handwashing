@@ -6,11 +6,16 @@ import { Loading } from "./components/Loading";
 import { BottomTabs, Brand, DeviceSwitch, FamilyBand, SideBar, TopBar, ViewSwitch } from "./components/Nav";
 import { Button, EmptyState } from "./components/ui";
 import { LiveProvider, useLive } from "./live";
-import { FRAMED, ModeProvider, useMode } from "./mode";
+import { FRAMED, ModeProvider, useBoard, useMode } from "./mode";
 import { ParentProvider } from "./parent";
 import { go, Link, usePath } from "./router";
 import KidGerms from "./pages/kid/KidGerms";
 import KidHome from "./pages/kid/KidHome";
+import KidProgress from "./pages/kid/KidProgress";
+import KidLast from "./pages/kid/KidLast";
+import KidLimit from "./pages/kid/KidLimit";
+import KidCalendar from "./pages/kid/KidCalendar";
+import { Peek } from "./components/Peek";
 import KidLive from "./pages/kid/KidLive";
 import KidMap from "./pages/kid/KidMap";
 import KidBuddy from "./pages/kid/KidBuddy";
@@ -38,6 +43,10 @@ function Screen({ path }: { path: string }): ReactNode {
   switch (path) {
     case "/kid/buddy": return <KidBuddy />;
     case "/kid/learn": return <KidLearn />;
+    case "/kid/progress": return <KidProgress />;
+    case "/kid/last": return <KidLast />;
+    case "/kid/limit": return <KidLimit />;
+    case "/kid/calendar": return <KidCalendar />;
     case "/": return <Overview />;
     case "/washes": return <Washes />;
     case "/insights": return <Insights />;
@@ -105,7 +114,10 @@ function PhonePreview({ path }: { path: string }) {
   return (
     <div className="preview">
       <div className="preview-bar"><Brand plain /><p>Phone preview. This is the same app a phone would show.</p><DeviceSwitch /></div>
-      <div className="phone"><iframe title="Scrubble on a phone" src={`${start}?frame=1`} /></div>
+      <div className="phone">
+        <div className="phone-bar" aria-hidden="true"><b>{new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/i, "")}</b><i className="island" /><span><i className="sig" /><i className="batt" /></span></div>
+        <iframe title="Scrubby on a phone" src={`${start}?frame=1`} />
+      </div>
     </div>
   );
 }
@@ -113,6 +125,7 @@ function PhonePreview({ path }: { path: string }) {
 function Shell() {
   const path = usePath();
   const { view, layout, canPickDevice, device } = useMode();
+  const board = useBoard();
   useFirstLoad();
   // inside the phone outline: tell the outer page where we are, so a reload comes back to the same screen
   useEffect(() => { if (FRAMED && window.parent !== window) window.parent.postMessage({ scrubblePath: path }, window.location.origin); }, [path]);
@@ -124,12 +137,11 @@ function Shell() {
   return (
     <div className="app" data-view={view} data-layout={layout}>
       <Loading />
-      {layout === "desktop" ? (view === "parent" ? <TopBar path={path} /> : <SideBar path={path} />) : (
+      {layout === "desktop" ? (view === "parent" ? <TopBar path={path} /> : <SideBar path={path} />) : view === "kid" ? null : (
         <header className="strip">
           <Brand />
           <span style={{ display: "inline-flex", alignItems: "center", gap: 2 }}>
             <ViewSwitch />
-            {view === "parent" && <Link to="/extensions" className="icon-btn" aria-label="Extensions" aria-current={path === "/extensions" ? "page" : undefined}><Icon name="grid" size={22} /></Link>}
             {view === "parent" && <Link to="/settings" className="icon-btn" aria-label="Settings" aria-current={path === "/settings" ? "page" : undefined}><Icon name="gear" size={22} /></Link>}
           </span>
         </header>
@@ -137,6 +149,7 @@ function Shell() {
       {view === "parent" && <FamilyBand />}
       <main><Screen path={path} /></main>
       <WashToast />
+      {board && view === "kid" && <Peek />}
       {layout === "phone" && <BottomTabs path={path} />}
     </div>
   );
