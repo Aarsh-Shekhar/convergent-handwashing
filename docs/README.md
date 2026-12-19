@@ -28,4 +28,5 @@ New here? Read [ARCHITECTURE.md](ARCHITECTURE.md), then [MODEL_CARD.md](MODEL_CA
 | [app/](app) | Kid and parent app: [overview](app/SCRUBBLE_APP.md), [design spec](app/design-spec.md), [demo runbook](app/demo-runbook.md), [wash contract](app/session-contract.md), [art sources](app/art-manifest.md) |
 | [hardware/](hardware) | Raspberry Pi, camera and projector: [Pi setup](hardware/PI_SETUP.md), [calibration](hardware/CALIBRATION.md), [arrival checklist](hardware/HARDWARE_ARRIVAL_CHECKLIST.md), [bring-up runbook](hardware/HARDWARE_DAY_RUNBOOK.md) |
 | [notes/](notes) | Dated working notes, some out of date: [decision log](notes/NOTES.md), [user research](notes/RESEARCH.md), [status](notes/IMPLEMENTATION_STATUS.md), [team handoff](notes/TEAM_HANDOFF.md), [pitch material](notes/PITCH_INFO.md), [repo audit](notes/scrubble-repo-audit.md) |
+| [demo/](demo) | [Demo video](demo/scrubby-demo.mp4), its preview, the team photo, and saved pipeline output from recorded washes |
 | [qa/screens/](qa/screens) | App screenshots written by the browser tests |

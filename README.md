@@ -4,13 +4,26 @@
 
 A camera watches a child's hands and recognizes each step of the World Health Organization (WHO) handwashing routine in real time. A projector shines cartoon germs onto their hands, and the germs pop as each step gets scrubbed. Parents see how every wash went in a companion app.
 
-🏆 **Best Overall, Texas Convergent Demo Day, December 2026**
+🏆 **[Best Overall, Texas Convergent Demo Day, December 2026](#team)**
 
-<p>
-  <img src="docs/qa/screens/kid-map-1280.png" width="49%" alt="Kid view: an adventure map where each wash is one level">
-  <img src="docs/qa/screens/parent-insights-1280.png" width="49%" alt="Parent view: a heatmap of which parts of the hands get scrubbed">
+## Demo
+
+<a href="docs/demo/scrubby-demo.mp4"><img src="docs/demo/scrubby-demo.gif" width="100%" alt="Germs projected onto hands at a real sink, then a tour of the app"></a>
+
+**[▶ Watch the full demo (45 seconds)](docs/demo/scrubby-demo.mp4)**
+
+<sub>The sink footage is real. The step names on screen were labeled by hand, and the score came from running our pipeline on the recorded wash afterward. The family in the app is made up.</sub>
+
+## The app
+
+<p align="center">
+  <img src="docs/qa/screens/kid-home-390.png" width="24%" alt="Home: this week's score and what to work on">
+  <img src="docs/qa/screens/kid-map-390.png" width="24%" alt="Adventure map: every wash is one level">
+  <img src="docs/qa/screens/kid-learn-390.png" width="24%" alt="Learn to scrub: the spots a child misses most">
+  <img src="docs/qa/screens/kid-progress-390.png" width="24%" alt="Progress: technique, wash time and washes for the day">
 </p>
-<p align="center"><em>Left: each wash moves the child along the map. Right: parents see which parts of the hands get missed.<br>Screens show made-up demo data and the app's working name, Scrubble.</em></p>
+
+Kids get a map, germs to collect and a character to dress up. Parents get scores, missed spots and progress over time.
 
 ## How it works
 
@@ -103,6 +116,11 @@ Linux, Windows, Raspberry Pi and training commands are in the [development guide
 | [`docs/`](docs) | [Architecture](docs/ARCHITECTURE.md), [model card](docs/MODEL_CARD.md), [API](docs/API.md) and more |
 
 ## Team
+
+<p align="center">
+  <img src="docs/demo/team-best-overall.jpg" width="80%" alt="The Scrubby team holding the Best Overall prize check">
+  <br><em>The Scrubby team after winning Best Overall, December 8, 2026.</em>
+</p>
 
 Built by a [Texas Convergent](https://txconvergent.org) team at UT Austin. Code in this repository is by:
 
